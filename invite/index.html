@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You are invited to the table — Straddle</title>
+<meta name="description" content="You are invited to the table.">
+<meta name="theme-color" content="#061611">
+
+<!-- The share preview: a link to this page renders in Messages as the framed card itself. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Straddle">
+<meta property="og:title" content="Straddle — Private TestFlight">
+<meta property="og:description" content="You are invited to the table.">
+<meta property="og:url" content="https://playstraddle.com/invite">
+<meta property="og:image" content="https://playstraddle.com/invite/framed-invite.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1600">
+<meta property="og:image:alt" content="You are invited to the table. Straddle, a Private TestFlight.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Straddle — Private TestFlight">
+<meta name="twitter:description" content="You are invited to the table.">
+<meta name="twitter:image" content="https://playstraddle.com/invite/framed-invite.png">
+
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0a231b 0%, #081c15 46%, #061611 100%);
+    color: #e2ece7;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 40px 20px 48px;
+  }
+  .card { width: 100%; max-width: 460px; height: auto; display: block; border-radius: 18px; }
+  .join {
+    margin-top: 32px;
+    display: inline-block;
+    background: #1e6b4b; color: #ffffff;
+    font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
+    text-decoration: none;
+    padding: 15px 34px; border-radius: 999px;
+  }
+  .join:active { background: #0a6b4b; }
+  .thesis { margin-top: 26px; font-size: 15px; color: #b4c6be; text-align: center; }
+</style>
+</head>
+<body>
+
+<img class="card" src="framed-invite.png" width="1200" height="1600" alt="You are invited to the table. Straddle, a Private TestFlight.">
+
+<!-- The button leads to the TestFlight join link. That address lives in exactly
+     one place, the JOIN_URL constant below; the button's own href carries the same
+     address so the page still points the right way with scripts off.
+     TIED IN Dec 26, 2026: both addresses carry the real public link of the
+     "Private TestFlight" external group on app 6841004025. See TIE-IN-RECORD.md. -->
+<a class="join" id="join" href="https://testflight.apple.com/join/nzn6e66M">Join the Private TestFlight</a>
+
+<p class="thesis">Straddle. The poker game that teaches you to win.</p>
+
+<script>
+  const JOIN_URL = "https://testflight.apple.com/join/nzn6e66M";
+  document.getElementById("join").href = JOIN_URL;
+</script>
+
+</body>
+</html>
