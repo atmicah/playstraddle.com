@@ -26,43 +26,59 @@
 <style>
   :root { color-scheme: dark; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
   body {
-    min-height: 100vh;
+    /* The framed card's own surround is this same dark green, so the page
+       behind it carries the gradient and the invitation reads as one
+       full-page presentation, edge to edge. */
     background: linear-gradient(180deg, #0a231b 0%, #081c15 46%, #061611 100%);
     color: #e2ece7;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-    display: flex; flex-direction: column; align-items: center;
-    padding: 40px 20px 48px;
+    overflow: hidden;
   }
-  .card { width: 100%; max-width: 460px; height: auto; display: block; border-radius: 18px; }
+  /* Full page, Dec 28, 2026, on Micah's order: the invitation fills the
+     viewport instead of sitting small in the centre of an empty page.
+     The card art is shown whole (contain), never cropped. */
+  .cardlink { position: fixed; inset: 0; display: block; }
+  .card {
+    display: block;
+    width: 100vw; height: 100vh; height: 100dvh;
+    object-fit: contain;
+  }
   .join {
-    margin-top: 32px;
+    position: fixed;
+    left: 50%; transform: translateX(-50%);
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 2;
     display: inline-block;
     background: #1e6b4b; color: #ffffff;
     font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
-    text-decoration: none;
+    text-decoration: none; white-space: nowrap;
     padding: 15px 34px; border-radius: 999px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
   }
   .join:active { background: #0a6b4b; }
-  .thesis { margin-top: 26px; font-size: 15px; color: #b4c6be; text-align: center; }
 </style>
 </head>
 <body>
 
-<img class="card" src="framed-invite.png" width="1200" height="1600" alt="You are invited to the table. Straddle, a Private TestFlight.">
-
-<!-- The button leads to the TestFlight join link. That address lives in exactly
-     one place, the JOIN_URL constant below; the button's own href carries the same
-     address so the page still points the right way with scripts off.
+<!-- The whole invitation is the tap target, and the button below it leads to
+     the same place: the TestFlight join link. That address lives in exactly
+     one place, the JOIN_URL constant in the script; both anchors carry the
+     same address as their href so the page still points the right way with
+     scripts off.
      TIED IN Dec 26, 2026: both addresses carry the real public link of the
      "Private TestFlight" external group on app 6841004025. See TIE-IN-RECORD.md. -->
-<a class="join" id="join" href="https://testflight.apple.com/join/nzn6e66M">Join the Private TestFlight</a>
+<a class="cardlink" id="cardlink" href="https://testflight.apple.com/join/nzn6e66M">
+  <img class="card" src="framed-invite.png" width="1200" height="1600" alt="You are invited to the table. Straddle, a Private TestFlight.">
+</a>
 
-<p class="thesis">Straddle. The poker game that teaches you to win.</p>
+<a class="join" id="join" href="https://testflight.apple.com/join/nzn6e66M">Join the Private TestFlight</a>
 
 <script>
   const JOIN_URL = "https://testflight.apple.com/join/nzn6e66M";
   document.getElementById("join").href = JOIN_URL;
+  document.getElementById("cardlink").href = JOIN_URL;
 </script>
 
 </body>
