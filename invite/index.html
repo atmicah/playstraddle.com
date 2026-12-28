@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You are invited to the table — Straddle</title>
 <meta name="description" content="You are invited to the table.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#F4F2EC">
 
 <!-- The share preview: a link to this page renders in Messages as the framed card itself. -->
 <meta property="og:type" content="website">
@@ -28,10 +28,12 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; }
   body {
-    /* White background, Dec 28, 2026, on Micah's order: the page behind the
-       card is white so it blends in with the white invitation card. */
-    background: #ffffff;
-    color: #10201a;
+    /* One invitation, Dec 28, 2026, on Micah's order: everything on the page
+       matches the card's own cotton (#F4F2EC, sampled from the card art), the
+       green is gone, and the only accent left is the gold framing. The page
+       background is the card's cotton so the whole page reads as the invite. */
+    background: #F4F2EC;
+    color: #0B120F;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     overflow: hidden;
   }
@@ -50,13 +52,16 @@
     bottom: calc(16px + env(safe-area-inset-bottom));
     z-index: 2;
     display: inline-block;
-    background: #1e6b4b; color: #ffffff;
+    /* The button wears the invitation's own colours: the card's cotton, the
+       card's ink, and the brass of the art's frame (#947C4E). No green. */
+    background: #F4F2EC; color: #0B120F;
+    border: 1px solid #947C4E;
     font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
     text-decoration: none; white-space: nowrap;
     padding: 15px 34px; border-radius: 999px;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 6px 24px rgba(11, 18, 15, 0.25);
   }
-  .join:active { background: #0a6b4b; }
+  .join:active { background: #E9E4D8; }
 </style>
 </head>
 <body>
