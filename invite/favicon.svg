@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="feltGrad" cx="50%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#11382B"/>
+      <stop offset="56%" stop-color="#0A231B"/>
+      <stop offset="100%" stop-color="#061611"/>
+    </radialGradient>
+    <linearGradient id="emeraldCrown" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#109A6B"/>
+    </linearGradient>
+    <linearGradient id="ivorySpade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E7EFEA"/>
+    </linearGradient>
+    <filter id="softElev" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020B08" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+
+  <!-- Full-bleed Apple HIG App Store square (iOS applies the squircle mask automatically) -->
+  <rect width="1024" height="1024" fill="url(#feltGrad)"/>
+
+  <!-- Subtle architectural card-room frame hairline (dissolves smoothly into felt) -->
+  <rect x="44" y="44" width="936" height="936" rx="190" fill="none" stroke="#6EE7B7" stroke-opacity="0.09" stroke-width="3"/>
+
+  <g filter="url(#softElev)">
+    <!-- Elevated Straddle Peak (the second blind raised above the spade) -->
+    <path d="M512 162 L714 356 C726 368 724 388 710 399 L668 432 C658 440 643 439 633 430 L512 312 L391 430 C381 439 366 440 356 432 L314 399 C300 388 298 368 310 356 Z"
+          fill="url(#emeraldCrown)"/>
+
+    <!-- Unified Seamless Architectural Spade + Flared Pedestal Stem (single continuous path, zero seam) -->
+    <path d="M512 362
+             C568 422 718 552 718 650
+             C718 725 659 774 590 774
+             C561 774 538 763 526 746
+             C535 786 556 826 588 854
+             C594 860 590 870 581 870
+             L443 870
+             C434 870 430 860 436 854
+             C468 826 489 786 498 746
+             C486 763 463 774 434 774
+             C365 774 306 725 306 650
+             C306 552 456 422 512 362 Z"
+          fill="url(#ivorySpade)"/>
+  </g>
+</svg>

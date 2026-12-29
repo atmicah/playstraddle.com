@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Straddle</title>
 <meta name="theme-color" content="#F4F2EC" id="themeColorMeta">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Straddle">
 <meta property="og:title" content="Straddle — Private TestFlight">
@@ -1496,6 +1501,30 @@
   html.force-reduced-motion .card-face--back { opacity: 0; z-index: 1; pointer-events: none; }
   html.force-reduced-motion .card.is-back-facing .card-face--front { opacity: 0; z-index: 1; pointer-events: none; }
   html.force-reduced-motion .card.is-back-facing .card-face--back { opacity: 1; z-index: 2; pointer-events: auto; }
+
+  /* Corner mark: the Straddle logo, bottom-right, flipped (black) state only.
+     Owner ruling Dec 29, 2026: balances the card on the left when flipped. */
+  .corner-mark {
+    position: fixed; right: 28px; bottom: 28px;
+    width: 104px; height: 104px;
+    z-index: 2; pointer-events: none;
+    border-radius: 23.5%; overflow: hidden;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(208, 182, 120, 0.14);
+    opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1) 90ms,
+                transform 620ms cubic-bezier(0.22, 1, 0.36, 1) 90ms,
+                visibility 0s linear 720ms;
+  }
+  body.is-world-dark .corner-mark {
+    opacity: 1; visibility: visible; transform: translateY(0);
+    transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1) 260ms,
+                transform 620ms cubic-bezier(0.22, 1, 0.36, 1) 260ms,
+                visibility 0s;
+  }
+  .corner-mark svg { display: block; width: 100%; height: 100%; }
+  @media (max-width: 760px) {
+    .corner-mark { right: 16px; bottom: 16px; width: 62px; height: 62px; }
+  }
 </style>
 <noscript><style>.card-ply, .card-face--back, .reverso-slip, .deconstructed-stage, .fallback-webbing { display: none !important; } .card-face--front { transform: none !important; -webkit-transform: none !important; } .noscript-link { position: absolute; inset: 0; z-index: 10; display: block; }</style></noscript>
 </head>
@@ -4569,5 +4598,53 @@
   };
 })();
 </script>
+
+  <div class="corner-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="feltGrad" cx="50%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#11382B"/>
+      <stop offset="56%" stop-color="#0A231B"/>
+      <stop offset="100%" stop-color="#061611"/>
+    </radialGradient>
+    <linearGradient id="emeraldCrown" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#109A6B"/>
+    </linearGradient>
+    <linearGradient id="ivorySpade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E7EFEA"/>
+    </linearGradient>
+    <filter id="softElev" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020B08" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+
+  
+  <rect width="1024" height="1024" fill="url(#feltGrad)"/>
+
+  
+  <rect x="44" y="44" width="936" height="936" rx="190" fill="none" stroke="#6EE7B7" stroke-opacity="0.09" stroke-width="3"/>
+
+  <g filter="url(#softElev)">
+    
+    <path d="M512 162 L714 356 C726 368 724 388 710 399 L668 432 C658 440 643 439 633 430 L512 312 L391 430 C381 439 366 440 356 432 L314 399 C300 388 298 368 310 356 Z"
+          fill="url(#emeraldCrown)"/>
+
+    
+    <path d="M512 362
+             C568 422 718 552 718 650
+             C718 725 659 774 590 774
+             C561 774 538 763 526 746
+             C535 786 556 826 588 854
+             C594 860 590 870 581 870
+             L443 870
+             C434 870 430 860 436 854
+             C468 826 489 786 498 746
+             C486 763 463 774 434 774
+             C365 774 306 725 306 650
+             C306 552 456 422 512 362 Z"
+          fill="url(#ivorySpade)"/>
+  </g>
+</svg></div>
 </body>
 </html>
