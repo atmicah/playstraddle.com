@@ -108,6 +108,11 @@
   }
   body:not(.has-webgl-scene) .fallback-webbing { display: block; }
   body:not(.has-webgl-scene).is-world-dark .fallback-webbing { opacity: 1; }
+  /* Non-WebGL2 compositor-only fallback webbing pulse */
+  .fallback-webbing {
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+  }
 
   html.is-debug-instant *, html.is-debug-instant body {
     transition: none !important;
@@ -166,10 +171,13 @@
   .sc-chip {
     display: inline-block;
     width: 0.92em; height: 0.92em;
+    margin: 0 0.36em;
     vertical-align: -0.14em;
     color: var(--sc-mint);
     flex: none;
   }
+  .d2-replay-title .sc-chip { margin: 0 0.16em; }
+  .m-d2-pot .sc-chip { margin: 0 0.32em 0 0.12em; }
   .sc-spade-icon {
     display: inline-block;
     width: 0.92em; height: 0.92em;
@@ -593,7 +601,7 @@
     background: linear-gradient(90deg, #B94A45 0%, #EE847E 100%);
   }
   .d2-fill--wins {
-    width: 55.17%; /* exact 20.4 / 28.1 * 76% = 55.17% */
+    width: 51.4%; /* exact 15.0 / 22.2 * 76% = 51.35% (51.4%) */
     background: linear-gradient(90deg, #1A6B50 0%, #5FDEAA 100%);
     box-shadow: 0 0 12px rgba(95, 222, 170, 0.30);
   }
@@ -656,7 +664,7 @@
   .d2-scrub-fill {
     position: absolute;
     left: 0; top: 0; bottom: 0;
-    width: 68%;
+    width: 89%;
     border-radius: 999px;
     background: linear-gradient(90deg, #1A6B50 0%, #5FDEAA 100%);
     transform-origin: 0% 50%;
@@ -664,13 +672,13 @@
   }
   .d2-scrub-knob {
     position: absolute;
-    left: 68%; top: 50%;
+    left: 0; top: 50%;
     width: 11px; height: 11px;
     border-radius: 50%;
     background: #8BF7CC;
     border: 2px solid #070808;
     box-shadow: 0 0 12px rgba(95, 222, 170, 0.72);
-    transform: translate(-50%, -50%);
+    transform: translate3d(0, -50%, 0);
     will-change: transform, opacity;
   }
   .d2-stepper {
@@ -729,7 +737,7 @@
     color: var(--sc-bone);
     line-height: 1.05;
   }
-  .d3-pot-val .sc-chip { width: 20px; height: 20px; vertical-align: 0; }
+  .d3-pot-val .sc-chip { width: 20px; height: 20px; vertical-align: 0; margin: 0 2px 0 0; }
 
   /* Rosa active bet capsule + peeking burgundy card backs */
   .d3-rosa {
@@ -776,7 +784,7 @@
     align-items: center;
     gap: 4px;
     height: 22px;
-    padding: 0 8px;
+    padding: 0 9px;
     border-radius: 999px;
     background: #081510;
     border: 1px solid rgba(95, 222, 170, 0.55);
@@ -784,6 +792,7 @@
     font-weight: 700;
     color: var(--sc-bone);
   }
+  .d3-rosa-bet .sc-chip { margin: 0 2px 0 0; }
 
   /* Sculptural Turn Board Arc */
   .d3-board {
@@ -996,6 +1005,184 @@
     margin-right: 6px;
   }
 
+
+  /* =========================================================================
+     BOTTOM-RIGHT QUADRANT — TABLE READ (OPPONENT RANGE & LINE)
+     Open-ground Straddle instrument: hairline rule, brass vertical accent bar,
+     miniature opponent backs, and three GPU-composited range bars (zero box!).
+     ========================================================================= */
+  .sc-read {
+    position: absolute;
+    left: var(--flank-r-x);
+    top: var(--read-top, 508px);
+    width: var(--flank-r-w);
+    background: transparent;
+    padding-top: 12px;
+    border-top: 1px solid rgba(214, 188, 132, 0.22);
+    will-change: transform, opacity;
+  }
+  .sc-read-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .sc-read-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sc-read-backs {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    margin-right: 1px;
+  }
+  .sc-read-card {
+    width: 11px;
+    height: 15px;
+    border-radius: 2.2px;
+    border: 0.75px solid #D6AFA7;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.11) 0 1px, transparent 1px 3px),
+      #6F1B2A;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.50);
+  }
+  .sc-read-card:first-child { transform: rotate(-8deg) translateY(0.5px); }
+  .sc-read-card:last-child  { transform: rotate(8deg) translateY(0.5px); margin-left: -2px; }
+  .sc-read-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 620;
+    color: var(--sc-sage);
+    white-space: nowrap;
+  }
+  .sc-read-tag .sc-chip {
+    width: 12px;
+    height: 12px;
+    margin: 0 1px;
+    vertical-align: -0.15em;
+  }
+  .sc-read-voice {
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 10px;
+  }
+  .sc-read-bar {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    bottom: 2px;
+    width: 3.5px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #F0D59E 0%, #B89A60 60%, #7C6233 100%);
+    box-shadow: 0 0 14px rgba(224, 188, 128, 0.34);
+    transform-origin: 50% 0%;
+    will-change: transform;
+  }
+  .sc-read-title {
+    font-size: 14.4px;
+    font-weight: 680;
+    letter-spacing: -0.024em;
+    line-height: 1.27;
+    color: var(--sc-bone);
+    white-space: nowrap;
+  }
+  .sc-read-line {
+    margin-top: 2.5px;
+    font-size: 11.5px;
+    color: var(--sc-quiet);
+    letter-spacing: -0.005em;
+    line-height: 1.28;
+  }
+  .sc-read-mix {
+    display: flex;
+    flex-direction: column;
+    gap: 7.5px;
+  }
+  .sc-read-row-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.8px;
+    line-height: 1.22;
+    margin-bottom: 3.5px;
+  }
+  .sc-read-bucket {
+    color: var(--sc-sage);
+    font-weight: 520;
+  }
+  .sc-read-examples {
+    margin-left: 5px;
+    font-size: 11px;
+    color: var(--sc-quiet);
+    font-weight: 450;
+  }
+  .sc-read-pct {
+    font-weight: 700;
+    color: var(--sc-bone);
+    flex: none;
+  }
+  .sc-read-pct--coral { color: var(--sc-coral); }
+  .sc-read-pct--brass { color: var(--sc-brass); }
+  .sc-read-pct--mint  { color: var(--sc-mint); }
+  .sc-read-track {
+    position: relative;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .sc-read-fill {
+    height: 100%;
+    border-radius: 999px;
+    transform-origin: 0% 50%;
+    will-change: transform;
+  }
+  .sc-read-fill--coral {
+    background: linear-gradient(90deg, #A83E3A 0%, #EE847E 100%);
+  }
+  .sc-read-fill--brass {
+    background: linear-gradient(90deg, #9A7B42 0%, #ECCC92 100%);
+  }
+  .sc-read-fill--mint {
+    background: linear-gradient(90deg, #1A6B50 0%, #5FDEAA 100%);
+    box-shadow: 0 0 10px rgba(95, 222, 170, 0.28);
+  }
+  .sc-read-note {
+    margin-top: 9px;
+    padding-top: 7px;
+    border-top: 0.5px solid rgba(255, 255, 255, 0.08);
+    font-size: 11.8px;
+    line-height: 1.35;
+    color: var(--sc-sage);
+  }
+  .sc-read-note strong {
+    color: var(--sc-bone);
+    font-weight: 650;
+  }
+  /* Compact spacing for shorter laptop viewports (e.g. 1280x800) so clearance above .corner-mark stays generous */
+  @media (max-height: 830px) and (min-width: 761px) {
+    .sc-read { padding-top: 9px; }
+    .sc-read-head { margin-bottom: 5px; }
+    .sc-read-voice { margin-bottom: 6px; }
+    .sc-read-title { font-size: 12.8px; letter-spacing: -0.026em; }
+    .sc-read-line { font-size: 10.6px; margin-top: 1.5px; }
+    .sc-read-mix { gap: 5px; }
+    .sc-read-row-meta { font-size: 10.8px; margin-bottom: 2.5px; }
+    .sc-read-examples { font-size: 10px; }
+    .sc-read-track { height: 4px; }
+    .sc-read-note { margin-top: 6px; padding-top: 5px; font-size: 10.8px; line-height: 1.28; }
+  }
+  @media (max-height: 690px) and (min-width: 761px) {
+    .sc-read { display: none; }
+  }
+
+
   /* =========================================================================
      MOBILE COMPOSITIONS (390 x 844) — ZERO PANELS, BOTTOM-RIGHT 100% EMPTY!
      Bottom-left content strictly constrained to x <= 226 (14px clear of x=240!)
@@ -1071,7 +1258,7 @@
     background: rgba(255, 255, 255, 0.12);
   }
   .m-d2-scrub-fill {
-    width: 68%; height: 100%;
+    width: 89%; height: 100%;
     border-radius: 999px;
     background: linear-gradient(90deg, #1A6B50, #5FDEAA);
     transform-origin: 0% 50%;
@@ -1525,6 +1712,110 @@
   @media (max-width: 760px) {
     .corner-mark { right: 16px; bottom: 16px; width: 62px; height: 62px; }
   }
+
+  /* Gold Straddle Wordmark — Bottom-Middle Foot Signature
+     Horizontally centred on the composition's centre axis inside the centre column foot
+     (width: var(--card-w)) and vertically centred inside the foot band strictly below #card
+     ((H - cardH) / 2 = 46px at 1440x900) so it clears the card bottom (y = 854) and brass frame
+     without altering wordmark size, card geometry, or round five's uniform scale.
+     Supersedes .corner-mark on desktop (>760px) to eliminate double-spade duplication. */
+  .brand-wordmark {
+    position: fixed;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    bottom: max(10px, calc((100vh - var(--card-w) * 4 / 3) / 4 - 13px));
+    width: var(--card-w);
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 8px, 0);
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
+                transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
+                visibility 0s linear 480ms;
+    will-change: transform, opacity;
+  }
+  body.is-world-dark .brand-wordmark {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+                transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+                visibility 0s;
+  }
+  .brand-wordmark svg {
+    display: block;
+    height: 24px;
+    width: auto;
+    max-width: 100%;
+    filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 18px rgba(248, 228, 176, 0.16));
+  }
+  /* Supersede .corner-mark on desktop so the open-ground gold lockup is the sole brand signature */
+  @media (min-width: 761px) {
+    .corner-mark { display: none !important; }
+  }
+  @media (max-height: 830px) and (min-width: 761px) {
+    .brand-wordmark { height: 22px; }
+    .brand-wordmark svg { height: 20px; }
+  }
+  /* Mobile (<= 760px): compact square .corner-mark remains in bottom-right pocket */
+  @media (max-width: 760px) {
+    .brand-wordmark { display: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand-wordmark { transform: none !important; transition: opacity 240ms ease-out !important; }
+  }
+
+  /* Uniform Scale-to-Fit Composition Wrapper (desktop viewports smaller than 1440x900)
+     At 1440x900+ and mobile (<=760px), html.is-comp-scaled is absent and
+     .composition-frame uses display:contents so every box renders identically to round four. */
+  .composition-frame {
+    display: contents;
+  }
+  html.is-comp-scaled .composition-frame {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: var(--comp-w, 1440px);
+    height: var(--comp-h, 900px);
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    pointer-events: none;
+    transform: translate3d(-50%, -50%, 0) scale(var(--comp-scale, 1));
+    transform-origin: 50% 50%;
+  }
+  html.is-comp-scaled .composition-frame > .stage {
+    pointer-events: auto;
+  }
+  /* When uniformly scaling the full 1440x900 stage, neutralize legacy unscaled
+     short-viewport media-query overrides (max-height: 830px / 690px) and anchor
+     the wordmark bottom against the 900px stage height instead of 100vh. */
+  html.is-comp-scaled .sc-read {
+    display: block;
+    padding-top: 12px;
+  }
+  html.is-comp-scaled .sc-read-head { margin-bottom: 8px; }
+  html.is-comp-scaled .sc-read-voice { margin-bottom: 10px; }
+  html.is-comp-scaled .sc-read-title { font-size: 14.4px; letter-spacing: -0.024em; }
+  html.is-comp-scaled .sc-read-line { font-size: 11.5px; margin-top: 2.5px; }
+  html.is-comp-scaled .sc-read-mix { gap: 7.5px; }
+  html.is-comp-scaled .sc-read-row-meta { font-size: 11.8px; margin-bottom: 3.5px; }
+  html.is-comp-scaled .sc-read-examples { font-size: 11px; }
+  html.is-comp-scaled .sc-read-track { height: 5px; }
+  html.is-comp-scaled .sc-read-note { margin-top: 9px; padding-top: 7px; font-size: 11.8px; line-height: 1.35; }
+  html.is-comp-scaled .brand-wordmark {
+    bottom: max(10px, calc((var(--comp-h, 100vh) - var(--card-w) * 4 / 3) / 4 - 13px));
+    height: 26px;
+  }
+  html.is-comp-scaled .brand-wordmark svg {
+    height: 24px;
+  }
 </style>
 <noscript><style>.card-ply, .card-face--back, .reverso-slip, .deconstructed-stage, .fallback-webbing { display: none !important; } .card-face--front { transform: none !important; -webkit-transform: none !important; } .noscript-link { position: absolute; inset: 0; z-index: 10; display: block; }</style></noscript>
 </head>
@@ -1534,6 +1825,7 @@
 <svg class="fallback-webbing" id="fallbackWebbingSvg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
 
 <!-- DECONSTRUCTED BLACK-SIDE SCENES: Direction 2 (Hand 12, Corrected Open-Ground) + Direction 3 (Lesson 4, Felt Archipelago) -->
+<div class="composition-frame" id="compositionFrame">
 <div class="deconstructed-stage" id="deconstructedStage" aria-hidden="true">
 
   <!-- SCENE D2: THE LIVING HAND TIMELINE (HAND 12 — CORRECTED, ZERO BACKDROP PANELS) -->
@@ -1543,7 +1835,7 @@
         <div class="d2-head" data-d2="head">
           <div>
             <div class="sc-eyebrow">HAND 12<br>DECISIONS</div>
-            <div class="d2-head-sub">3 played well, and 1 was a turn mistake</div>
+            <div class="d2-head-sub">3 played well, and 1 was a river mistake</div>
           </div>
           <div class="d2-head-pills">
             <span class="sc-pill sc-pill--win">✓ 3 good</span>
@@ -1574,32 +1866,32 @@
             <p>You hit your king with a kicker worth betting.</p>
           </div>
 
-          <div class="d2-beat d2-beat--turn" data-d2="b3">
+          <div class="d2-beat" data-d2="b3">
+            <span class="d2-node"></span>
+            <div class="d2-beat-top">
+              <span class="d2-street-tag">3 of 4<br>Turn</span>
+              <span class="d2-good-inline">✓ Good decision</span>
+            </div>
+            <h3>Bet 75 on the turn</h3>
+          </div>
+
+          <div class="d2-beat d2-beat--turn" data-d2="b4">
             <span class="d2-node"></span>
             <div class="d2-turn-beam" data-d2="turnBeam"></div>
             <div class="d2-beat-top">
-              <span class="sc-eyebrow">3 of 4<br>Turn coach</span>
+              <span class="sc-eyebrow">4 of 4<br>River coach</span>
               <span class="sc-pill sc-pill--loss">× Mistake</span>
             </div>
             <div class="d2-split">
               <div class="d2-split-col d2-split-col--yours" data-d2="splitL">
                 <div class="d2-split-kicker">× Your play</div>
-                <div class="d2-split-val">Called 120</div>
+                <div class="d2-split-val">Called 200</div>
               </div>
               <div class="d2-split-col d2-split-col--best" data-d2="splitR">
                 <div class="d2-split-kicker">→ Best play</div>
                 <div class="d2-split-val">Fold</div>
               </div>
             </div>
-          </div>
-
-          <div class="d2-beat" data-d2="b4">
-            <span class="d2-node"></span>
-            <div class="d2-beat-top">
-              <span class="d2-street-tag">4 of 4<br>River</span>
-              <span class="d2-good-inline">✓ Good decision</span>
-            </div>
-            <h3>Checked and folded on the river</h3>
           </div>
         </div>
 
@@ -1610,8 +1902,8 @@
               <span class="d2-card-wrap"><span class="sc-card diamond " data-d2-card="0" aria-hidden="true"><span class="sc-rank">K</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0Q27 12 37 20Q27 28 20 40Q13 28 3 20Q13 12 20 0Z"/></svg></span></span>
               <span class="d2-card-wrap"><span class="sc-card club " data-d2-card="1" aria-hidden="true"><span class="sc-rank">9</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M18 29C12 38 1 34 1 25C1 18 8 14 14 17C6 9 12 1 20 1C28 1 34 9 26 17C32 14 39 18 39 25C39 34 28 38 22 29Q23 35 27 39H13Q17 35 18 29Z"/></svg></span></span>
               <span class="d2-card-wrap"><span class="sc-card spade " data-d2-card="2" aria-hidden="true"><span class="sc-rank">4</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 1C15 8 2 15 2 24C2 33 13 36 18 29Q17 35 13 39H27Q23 35 22 29C27 36 38 33 38 24C38 15 25 8 20 1Z"/></svg></span></span>
-              <span class="d2-card-wrap"><span class="d2-turn-tag">TURN</span><span class="sc-card heart sc-card--halo" data-d2-card="3" aria-hidden="true"><span class="sc-rank">7</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span></span>
-              <span class="d2-card-wrap"><span class="sc-card diamond " data-d2-card="4" aria-hidden="true"><span class="sc-rank">2</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0Q27 12 37 20Q27 28 20 40Q13 28 3 20Q13 12 20 0Z"/></svg></span></span>
+              <span class="d2-card-wrap"><span class="sc-card heart " data-d2-card="3" aria-hidden="true"><span class="sc-rank">9</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span></span>
+              <span class="d2-card-wrap"><span class="d2-turn-tag">RIVER</span><span class="sc-card diamond sc-card--halo" data-d2-card="4" aria-hidden="true"><span class="sc-rank">2</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0Q27 12 37 20Q27 28 20 40Q13 28 3 20Q13 12 20 0Z"/></svg></span></span>
             </div>
           </div>
           <div>
@@ -1627,26 +1919,26 @@
       <div class="d2-right">
         <div class="d2-odds" data-d2="odds">
           <div class="d2-odds-head">
-            <span class="sc-eyebrow">Turn odds<br>Priced in chips</span>
-            <span class="d2-pot-inline">Pot 307</span>
+            <span class="sc-eyebrow">River odds<br>Priced in chips</span>
+            <span class="d2-pot-inline">Pot 700</span>
           </div>
           <div class="d2-pct-grid">
             <div>
-              <div class="d2-pct-val d2-pct-val--asks">28.1%</div>
-              <div class="d2-pct-sub">The pot asks better than 1 in 4</div>
+              <div class="d2-pct-val d2-pct-val--asks">22.2%</div>
+              <div class="d2-pct-sub">The pot asks better than 1 in 5</div>
             </div>
             <div>
-              <div class="d2-pct-val d2-pct-val--wins">20.4%</div>
-              <div class="d2-pct-sub">Your hand wins 1 in 5</div>
+              <div class="d2-pct-val d2-pct-val--wins">15.0%</div>
+              <div class="d2-pct-sub">Your hand wins 1 in 7</div>
             </div>
           </div>
           <div class="d2-bars">
             <div>
-              <div class="d2-bar-meta"><span>Call price (120 into 307)</span><strong>28.1%</strong></div>
+              <div class="d2-bar-meta"><span>Call price (200 into 700)</span><strong>22.2%</strong></div>
               <div class="d2-track"><div class="d2-fill d2-fill--asks" data-d2="barAsks"></div></div>
             </div>
             <div>
-              <div class="d2-bar-meta"><span>Ace-King vs Rosa’s raise</span><strong>20.4%</strong></div>
+              <div class="d2-bar-meta"><span>Ace-King vs Rosa’s raise</span><strong>15.0%</strong></div>
               <div class="d2-track"><div class="d2-fill d2-fill--wins" data-d2="barWins"></div></div>
             </div>
             <div class="d2-breakeven" data-d2="breakeven"></div>
@@ -1656,8 +1948,8 @@
         <div class="d2-replay" data-d2="replay">
           <div class="d2-replay-head">
             <div class="d2-replay-bar" data-d2="replayBar"></div>
-            <div class="sc-eyebrow">Replay<br>Event 6 of 9</div>
-            <div class="d2-replay-title">Rosa raised to 120 <svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg> on the turn.</div>
+            <div class="sc-eyebrow">Replay<br>Event 8 of 9</div>
+            <div class="d2-replay-title">Rosa raised to 300 <svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg> on the river.</div>
           </div>
           <div class="d2-scrub-track">
             <div class="d2-scrub-fill" data-d2="scrubFill"></div>
@@ -1666,11 +1958,49 @@
           <div class="d2-stepper">
             <span class="d2-step-done">✓ Preflop</span>
             <span class="d2-step-done">✓ Flop</span>
-            <span class="d2-step-now"><span class="d2-step-dot"></span>Turn</span>
-            <span>River</span>
+            <span class="d2-step-done">✓ Turn</span>
+            <span class="d2-step-now"><span class="d2-step-dot"></span>River</span>
           </div>
           <div class="sc-btn-brass"><svg class="sc-spade-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 1C15 8 2 15 2 24C2 33 13 36 18 29Q17 35 13 39H27Q23 35 22 29C27 36 38 33 38 24C38 15 25 8 20 1Z"/></svg> Practice this spot</div>
         </div>
+      </div>
+      <div class="sc-read" data-d2="read">
+        <div class="sc-read-head">
+          <div class="sc-read-id">
+            <span class="sc-read-backs" aria-hidden="true"><span class="sc-read-card"></span><span class="sc-read-card"></span></span>
+            <span class="sc-eyebrow">Table read</span>
+          </div>
+          <span class="sc-read-tag">Raised <svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg> 300</span>
+        </div>
+        <div class="sc-read-voice">
+          <div class="sc-read-bar" data-d2="readBar"></div>
+          <div class="sc-read-title">Rosa called twice, then raised. I’d let it go.</div>
+          <div class="sc-read-line">Rosa called preflop, called the flop and turn, then raised the river.</div>
+        </div>
+        <div class="sc-read-mix">
+          <div>
+            <div class="sc-read-row-meta">
+              <span class="sc-read-bucket">Full houses &amp; quads<span class="sc-read-examples">K-9, 9-9, 4-4</span></span>
+              <span class="sc-read-pct sc-read-pct--coral">58%</span>
+            </div>
+            <div class="sc-read-track"><div class="sc-read-fill sc-read-fill--coral" style="width:58%;" data-d2-readbar="0"></div></div>
+          </div>
+          <div>
+            <div class="sc-read-row-meta">
+              <span class="sc-read-bucket">Trip nines<span class="sc-read-examples">9-8, 10-9</span></span>
+              <span class="sc-read-pct sc-read-pct--coral">27%</span>
+            </div>
+            <div class="sc-read-track"><div class="sc-read-fill sc-read-fill--coral" style="width:27%;" data-d2-readbar="1"></div></div>
+          </div>
+          <div>
+            <div class="sc-read-row-meta">
+              <span class="sc-read-bucket">Missed draws &amp; bluffs<span class="sc-read-examples">J-10, Q-J</span></span>
+              <span class="sc-read-pct sc-read-pct--brass">15%</span>
+            </div>
+            <div class="sc-read-track"><div class="sc-read-fill sc-read-fill--brass" style="width:15%;" data-d2-readbar="2"></div></div>
+          </div>
+        </div>
+        <p class="sc-read-note">Full houses, quads, and trip nines make up 85 of 100 raises like this one.</p>
       </div>
     </div>
 
@@ -1680,7 +2010,7 @@
         <div class="m-d2-coach">
           <div class="m-d2-beam" data-d2="mBeam"></div>
           <div class="m-d2-head">
-            <span class="sc-eyebrow">Hand 12<br>Turn coach</span>
+            <span class="sc-eyebrow">Hand 12<br>River coach</span>
             <div class="d2-head-pills">
               <span class="sc-pill sc-pill--win">✓ 3 good</span>
               <span class="sc-pill sc-pill--loss">× 1 mistake</span>
@@ -1689,7 +2019,7 @@
           <div class="m-d2-split">
             <div class="d2-split-col d2-split-col--yours">
               <div class="d2-split-kicker">× Your play</div>
-              <div class="d2-split-val">Called 120</div>
+              <div class="d2-split-val">Called 200</div>
             </div>
             <div class="d2-split-col d2-split-col--best">
               <div class="d2-split-kicker">→ Best play</div>
@@ -1698,8 +2028,9 @@
           </div>
           <div class="m-d2-scrub">
             <span class="d2-step-done">✓ Flop</span>
+            <span class="d2-step-done">✓ Turn</span>
             <div class="m-d2-scrub-bar"><div class="m-d2-scrub-fill" data-d2="mScrubFill"></div></div>
-            <span style="color:var(--sc-brass);font-weight:650;">● Turn</span>
+            <span style="color:var(--sc-brass);font-weight:650;">● River</span>
           </div>
         </div>
       </div>
@@ -1708,8 +2039,8 @@
           <span class="sc-card diamond " data-d2-mcard="0" aria-hidden="true"><span class="sc-rank">K</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0Q27 12 37 20Q27 28 20 40Q13 28 3 20Q13 12 20 0Z"/></svg></span>
           <span class="sc-card club " data-d2-mcard="1" aria-hidden="true"><span class="sc-rank">9</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M18 29C12 38 1 34 1 25C1 18 8 14 14 17C6 9 12 1 20 1C28 1 34 9 26 17C32 14 39 18 39 25C39 34 28 38 22 29Q23 35 27 39H13Q17 35 18 29Z"/></svg></span>
           <span class="sc-card spade " data-d2-mcard="2" aria-hidden="true"><span class="sc-rank">4</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 1C15 8 2 15 2 24C2 33 13 36 18 29Q17 35 13 39H27Q23 35 22 29C27 36 38 33 38 24C38 15 25 8 20 1Z"/></svg></span>
-          <span class="sc-card heart sc-card--halo" data-d2-mcard="3" aria-hidden="true"><span class="sc-rank">7</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span>
-          <span class="sc-card diamond " data-d2-mcard="4" aria-hidden="true"><span class="sc-rank">2</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0Q27 12 37 20Q27 28 20 40Q13 28 3 20Q13 12 20 0Z"/></svg></span>
+          <span class="sc-card heart " data-d2-mcard="3" aria-hidden="true"><span class="sc-rank">9</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span>
+          <span class="sc-card diamond sc-card--halo" data-d2-mcard="4" aria-hidden="true"><span class="sc-rank">2</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0Q27 12 37 20Q27 28 20 40Q13 28 3 20Q13 12 20 0Z"/></svg></span>
         </div>
         <div class="m-d2-lower">
           <div class="m-d2-hole">
@@ -1717,9 +2048,9 @@
             <span class="sc-card club " data-d2-mhole="1" aria-hidden="true"><span class="sc-rank">K</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M18 29C12 38 1 34 1 25C1 18 8 14 14 17C6 9 12 1 20 1C28 1 34 9 26 17C32 14 39 18 39 25C39 34 28 38 22 29Q23 35 27 39H13Q17 35 18 29Z"/></svg></span>
           </div>
           <div class="m-d2-odds">
-            <div class="m-d2-asks">Asks 28.1%</div>
-            <div class="m-d2-wins">Wins 20.4%</div>
-            <div class="m-d2-pot">Pot <svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg>307</div>
+            <div class="m-d2-asks">Asks 22.2%</div>
+            <div class="m-d2-wins">Wins 15.0%</div>
+            <div class="m-d2-pot">Pot <svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg>700</div>
           </div>
         </div>
       </div>
@@ -1743,23 +2074,23 @@
           </div>
 
           <div class="d3-board">
-            <span class="sc-card heart " data-d3-board="0" aria-hidden="true"><span class="sc-rank">K</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span>
-            <span class="sc-card spade " data-d3-board="1" aria-hidden="true"><span class="sc-rank">Q</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 1C15 8 2 15 2 24C2 33 13 36 18 29Q17 35 13 39H27Q23 35 22 29C27 36 38 33 38 24C38 15 25 8 20 1Z"/></svg></span>
-            <span class="sc-card diamond " data-d3-board="2" aria-hidden="true"><span class="sc-rank">9</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0Q27 12 37 20Q27 28 20 40Q13 28 3 20Q13 12 20 0Z"/></svg></span>
-            <span class="sc-card club " data-d3-board="3" aria-hidden="true"><span class="sc-rank">4</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M18 29C12 38 1 34 1 25C1 18 8 14 14 17C6 9 12 1 20 1C28 1 34 9 26 17C32 14 39 18 39 25C39 34 28 38 22 29Q23 35 27 39H13Q17 35 18 29Z"/></svg></span>
+            <span class="sc-card club " data-d3-board="0" aria-hidden="true"><span class="sc-rank">J</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M18 29C12 38 1 34 1 25C1 18 8 14 14 17C6 9 12 1 20 1C28 1 34 9 26 17C32 14 39 18 39 25C39 34 28 38 22 29Q23 35 27 39H13Q17 35 18 29Z"/></svg></span>
+            <span class="sc-card diamond " data-d3-board="1" aria-hidden="true"><span class="sc-rank">9</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0Q27 12 37 20Q27 28 20 40Q13 28 3 20Q13 12 20 0Z"/></svg></span>
+            <span class="sc-card spade " data-d3-board="2" aria-hidden="true"><span class="sc-rank">4</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 1C15 8 2 15 2 24C2 33 13 36 18 29Q17 35 13 39H27Q23 35 22 29C27 36 38 33 38 24C38 15 25 8 20 1Z"/></svg></span>
+            <span class="sc-card diamond " data-d3-board="3" aria-hidden="true"><span class="sc-rank">2</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0Q27 12 37 20Q27 28 20 40Q13 28 3 20Q13 12 20 0Z"/></svg></span>
             <span class="d3-river-slot" data-d3-board="4"><strong>?</strong><span>RIVER</span></span>
           </div>
 
           <div class="d3-hand-row">
             <div class="d3-hole">
-              <span class="sc-card spade " data-d3-hole="0" aria-hidden="true"><span class="sc-rank">A</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 1C15 8 2 15 2 24C2 33 13 36 18 29Q17 35 13 39H27Q23 35 22 29C27 36 38 33 38 24C38 15 25 8 20 1Z"/></svg></span>
-              <span class="sc-card heart " data-d3-hole="1" aria-hidden="true"><span class="sc-rank">J</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span>
+              <span class="sc-card spade " data-d3-hole="0" aria-hidden="true"><span class="sc-rank">10</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 1C15 8 2 15 2 24C2 33 13 36 18 29Q17 35 13 39H27Q23 35 22 29C27 36 38 33 38 24C38 15 25 8 20 1Z"/></svg></span>
+              <span class="sc-card heart " data-d3-hole="1" aria-hidden="true"><span class="sc-rank">8</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span>
             </div>
             <div data-d3="youInfo">
               <div class="sc-eyebrow sc-eyebrow--muted">You</div>
               <div class="d3-you-stack">6,250</div>
-              <div class="d3-hand-name">Ace-jack offsuit</div>
-              <div class="d3-outs-note">10 clean river outs</div>
+              <div class="d3-hand-name">Ten-eight offsuit</div>
+              <div class="d3-outs-note">8 clean river outs</div>
             </div>
           </div>
         </div>
@@ -1768,6 +2099,7 @@
           <div class="d3-coach" data-d3="coach">
             <div class="d3-beam" data-d3="beam"></div>
             <div class="sc-eyebrow">Turn coach<br>Call price 17.9%</div>
+            <h2>A seven or a queen still makes your straight.</h2>
           </div>
           <div class="d3-actions" data-d3="actions">
             <div class="sc-btn-call">Call <svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg>400</div>
@@ -1781,12 +2113,12 @@
           <div class="sc-eyebrow sc-eyebrow--mint" style="opacity:0.78;">River dealt</div>
           <div class="d3-river-top">
             <div class="d3-river-card-box">
-              <span class="sc-card heart sc-card--halo" data-d3="riverCard" aria-hidden="true"><span class="sc-rank">10</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span>
+              <span class="sc-card heart sc-card--halo" data-d3="riverCard" aria-hidden="true"><span class="sc-rank">Q</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span>
             </div>
             <div data-d3="payoff">
-              <span class="sc-pill sc-pill--win sc-pill--lg">✓ Broadway straight</span>
+              <span class="sc-pill sc-pill--win sc-pill--lg">✓ Queen-high straight</span>
               <div class="d3-win-amt">+1,840</div>
-              <div class="d3-win-sub">Ace-high straight takes the pot at showdown.</div>
+              <div class="d3-win-sub">Queen-high straight takes the pot at showdown.</div>
             </div>
           </div>
         </div>
@@ -1798,6 +2130,44 @@
           <div class="d3-math-row"><span>You got back</span><strong>2,240</strong></div>
           <div class="d3-math-row d3-math-row--total"><span>The difference was</span><strong>+1,840</strong></div>
         </div>
+      </div>
+      <div class="sc-read" data-d3="read">
+        <div class="sc-read-head">
+          <div class="sc-read-id">
+            <span class="sc-read-backs" aria-hidden="true"><span class="sc-read-card"></span><span class="sc-read-card"></span></span>
+            <span class="sc-eyebrow">Table read</span>
+          </div>
+          <span class="sc-read-tag">Bet <svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg> 400</span>
+        </div>
+        <div class="sc-read-voice">
+          <div class="sc-read-bar" data-d3="readBar"></div>
+          <div class="sc-read-title">Rosa bet 400 on the turn.</div>
+          <div class="sc-read-line">Rosa raised preflop, bet the flop, and bet 400 on the turn.</div>
+        </div>
+        <div class="sc-read-mix">
+          <div>
+            <div class="sc-read-row-meta">
+              <span class="sc-read-bucket">Top pair<span class="sc-read-examples">J-8, J-10</span></span>
+              <span class="sc-read-pct sc-read-pct--brass">52%</span>
+            </div>
+            <div class="sc-read-track"><div class="sc-read-fill sc-read-fill--brass" style="width:52%;" data-d3-readbar="0"></div></div>
+          </div>
+          <div>
+            <div class="sc-read-row-meta">
+              <span class="sc-read-bucket">Two pair and sets<span class="sc-read-examples">J-9, 9-9, 4-4</span></span>
+              <span class="sc-read-pct sc-read-pct--coral">30%</span>
+            </div>
+            <div class="sc-read-track"><div class="sc-read-fill sc-read-fill--coral" style="width:30%;" data-d3-readbar="1"></div></div>
+          </div>
+          <div>
+            <div class="sc-read-row-meta">
+              <span class="sc-read-bucket">Draws and bluffs<span class="sc-read-examples">10-7, 8-7</span></span>
+              <span class="sc-read-pct sc-read-pct--mint">18%</span>
+            </div>
+            <div class="sc-read-track"><div class="sc-read-fill sc-read-fill--mint" style="width:18%;" data-d3-readbar="2"></div></div>
+          </div>
+        </div>
+        <p class="sc-read-note">Your straight beats every hand she can hold here.</p>
       </div>
     </div>
 
@@ -1814,20 +2184,20 @@
             </div>
           </div>
           <div class="m-d3-river">
-            <span class="sc-card heart sc-card--halo" data-d3="mRiverCard" aria-hidden="true"><span class="sc-rank">10</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span>
+            <span class="sc-card heart sc-card--halo" data-d3="mRiverCard" aria-hidden="true"><span class="sc-rank">Q</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span>
           </div>
         </div>
       </div>
       <div class="m-bot-left">
         <div class="m-d3-bot-row">
           <div class="m-d3-hole">
-            <span class="sc-card spade " data-d3-mhole="0" aria-hidden="true"><span class="sc-rank">A</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 1C15 8 2 15 2 24C2 33 13 36 18 29Q17 35 13 39H27Q23 35 22 29C27 36 38 33 38 24C38 15 25 8 20 1Z"/></svg></span>
-            <span class="sc-card heart " data-d3-mhole="1" aria-hidden="true"><span class="sc-rank">J</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span>
+            <span class="sc-card spade " data-d3-mhole="0" aria-hidden="true"><span class="sc-rank">10</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 1C15 8 2 15 2 24C2 33 13 36 18 29Q17 35 13 39H27Q23 35 22 29C27 36 38 33 38 24C38 15 25 8 20 1Z"/></svg></span>
+            <span class="sc-card heart " data-d3-mhole="1" aria-hidden="true"><span class="sc-rank">8</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span>
           </div>
           <div>
             <div class="sc-eyebrow sc-eyebrow--muted" style="font-size:9.5px;">Pot</div>
             <div class="m-d3-pot-num">1,840</div>
-            <div class="m-d3-outs">10 clean outs</div>
+            <div class="m-d3-outs">8 clean outs</div>
           </div>
         </div>
         <div class="sc-btn-call m-d3-call">Call <svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg>400</div>
@@ -1909,7 +2279,7 @@
     version: 'round6-build',
     mobileCardRatio: 0.955,
     desktopVhRatio: 0.675,
-    flinqueFloor: 0.044,
+    flinqueFloor: 0.092,
     dwellMs: 8000,
     transitionMs: 1150,
     arrivalMs: 980
@@ -1959,14 +2329,23 @@
   // =========================================================================
   // 0. SIZING LAW & RESPONSIVE DECONSTRUCTED FLANK LAYOUT
   // =========================================================================
-  let cardW = 606, cardH = 808, sealD = 134, slipW = 436, camD = 2384;
+  const DESIGN_W = 1440, DESIGN_H = 900;
+  let cardW = 606, cardH = 808, sealD = 134, slipW = 436, camD = 2384, cachedVw = window.innerWidth, cachedVh = window.innerHeight, cachedFlankRW = 358;
+  let compScale = 1, compW = DESIGN_W, compH = DESIGN_H;
 
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
   function smoothstep(e0, e1, x) { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); }
   function easeOutCubic(t) { const u = 1 - clamp(t, 0, 1); return 1 - u * u * u; }
 
   function snapCardSize() {
-    const vw = window.innerWidth, vh = window.innerHeight;
+    const rawVw = window.innerWidth, rawVh = window.innerHeight;
+    cachedVw = rawVw; cachedVh = rawVh;
+    const needsScale = rawVw > 760 && (rawVw < DESIGN_W || rawVh < DESIGN_H);
+    compScale = needsScale ? Math.min(1, rawVw / DESIGN_W, rawVh / DESIGN_H) : 1;
+    const vw = needsScale ? DESIGN_W : rawVw;
+    const vh = needsScale ? DESIGN_H : rawVh;
+    compW = vw; compH = vh;
+    document.documentElement.classList.toggle('is-comp-scaled', needsScale);
     const isMobile = vw <= 520;
     const rawW = isMobile
       ? Math.min(vw * R6_CFG.mobileCardRatio, vh * R6_CFG.desktopVhRatio, 420)
@@ -1978,6 +2357,9 @@
     camD = Math.max(1680, Math.round(cardH * 2.95));
 
     const root = document.documentElement.style;
+    root.setProperty('--comp-scale', String(compScale));
+    root.setProperty('--comp-w', compW + 'px');
+    root.setProperty('--comp-h', compH + 'px');
     root.setProperty('--card-w', cardW + 'px');
     root.setProperty('--seal-d', sealD + 'px');
     root.setProperty('--slip-w', slipW + 'px');
@@ -2005,10 +2387,17 @@
       root.setProperty('--flank-l-x', leftX + 'px');
       root.setProperty('--flank-l-w', Math.round(maxColW) + 'px');
       root.setProperty('--flank-r-x', rightX + 'px');
-      root.setProperty('--flank-r-w', Math.round(maxColW) + 'px');
+      cachedFlankRW = Math.round(maxColW);
+      root.setProperty('--flank-r-w', cachedFlankRW + 'px');
       root.setProperty('--stage-top', stageTop + 'px');
       root.setProperty('--stage-h', Math.round(stageH) + 'px');
       root.setProperty('--right-max-h', rightMaxH + 'px');
+      const cornerTop = vh - 132; // clears shipped 104x104 .corner-mark at bottom:28px
+      const readEstH = vh <= 830 ? 168 : 202;
+      const minClearUpper = stageTop + (vh <= 830 ? 426 : 458);
+      const maxReadTop = cornerTop - 30 - readEstH;
+      const readTop = Math.max(minClearUpper, Math.min(maxReadTop, stageTop + Math.round(stageH * 0.575)));
+      root.setProperty('--read-top', Math.round(readTop) + 'px');
     }
     return cardW;
   }
@@ -2407,6 +2796,11 @@
       uniform float uUnlockSurge;
       uniform float uWorldDark;
       uniform float uFlinqueFloor;
+      uniform float uWebPulse;
+      uniform float uWebFrom;
+      uniform float uWebTo;
+      uniform vec4 uPulseA; // (wavePos1, env1, bezelEnv, sinPi)
+      uniform vec4 uPulseB; // (wavePos2, env2, dirSign, morphTimeFloor)
 
       float hash21(vec2 p) {
         p = fract(p * vec2(234.34, 435.345));
@@ -2431,114 +2825,125 @@
       void main() {
         vec2 worldXY = (vUv - 0.5) * uResCss;
         float tableZ = -3.4;
-        vec3 P = vec3(worldXY, tableZ);
         vec2 px = vUv * uResCss * 2.0;
-
-        // 1. LOCKED COTTON DAYLIGHT GROUND (#F4F2EC)
-        vec3 cottonBase = vec3(244.0 / 255.0, 242.0 / 255.0, 236.0 / 255.0);
-        vec2 lCoord = worldXY * 0.34;
-        float aaFade = clamp(1.0 - max(fwidth(lCoord.x), fwidth(lCoord.y)) * 1.4, 0.0, 1.0);
-        float weave = (cos(lCoord.x * 6.28318) * 0.55 + cos(lCoord.y * 6.28318) * 0.45) * 0.0038 * aaFade;
-        float fiber = (hash21(floor(px * 0.9)) - 0.5) * 0.0046;
-
-        vec2 lightFocus = vec2(-uResCss.x * 0.08 + uShadowPtr.x * 70.0, uResCss.y * 0.16 - uShadowPtr.y * 55.0);
-        vec2 dLight = (worldXY - lightFocus) / (uResCss * 0.85);
-        float dayPool = exp(-dot(dLight, dLight) * 0.72);
-        vec3 cottonCol = cottonBase * (0.992 + 0.015 * dayPool) + vec3(weave + fiber * 0.9, weave + fiber * 0.88, weave * 0.85 + fiber * 0.80);
-
-        // 2. WARM ARCHITECTURAL DAYLIGHT SHADOWS (COUPLED TO TILT SPRING — Q2 FIX!)
         vec3 cardCenter = vec3(uCardOffset.x, uCardOffset.y, -1.7 + uZLift);
-        vec3 keyLightPos = vec3(-260.0 * uScaleRef + uShadowPtr.x * 90.0, 320.0 * uScaleRef - uShadowPtr.y * 70.0, 1820.0 * uScaleRef);
-        vec3 rayDir = normalize(keyLightPos - P);
-        vec3 oLocal = uInvCardRot * (P - cardCenter);
-        vec3 dLocal = uInvCardRot * rayDir;
-
         float absCos = abs(cos(uFlipRad));
-        float sinF = abs(sin(uFlipRad));
-        float liftNorm = clamp(uZLift / (190.0 * max(uScaleRef, 0.85)), -0.04, 1.25);
         float cornerR = uCardHalf.x * 0.11;
 
-        float denom = abs(dLocal.z);
-        float rayValidity = smoothstep(0.14, 0.36, denom);
-        float safeD = (dLocal.z >= 0.0 ? 1.0 : -1.0) * max(denom, 0.22);
-        float tHit = clamp(-oLocal.z / safeD, 0.0, 820.0);
-        vec2 hitLocal = oLocal.xy + dLocal.xy * tHit;
-        vec3 hitWorld = P + rayDir * tHit;
-        float hAboveTable = max(0.0, hitWorld.z - tableZ);
-
-        vec2 hitNorm = vec2(hitLocal.x / max(uCardHalf.x, 1.0) * 0.75, hitLocal.y / max(uCardHalf.y, 1.0));
-        float pLiftCss = peelHeightLocal(hitNorm) * uCardHalf.y;
-        vec2 peelShift = vec2(0.0);
-        if (uPeelAmt > 0.001) {
-          vec2 axis = normalize(uPeelCorner + vec2(1e-5, 0.0));
-          peelShift = -axis * (pLiftCss * 0.34);
+        // Round 3 Fast Path: skip 100% of occluded card interior on flat dark-side frames (~35% fewer fragments!)
+        if (uWorldDark >= 0.999 && absCos > 0.995 && uPeelAmt < 0.001) {
+          vec2 pOcc = abs(worldXY - cardCenter.xy);
+          if (pOcc.x < uCardHalf.x * 0.93 && pOcc.y < uCardHalf.y * 0.93) {
+            fragColor = vec4(0.025, 0.026, 0.026, 1.0);
+            return;
+          }
         }
 
-        vec2 uvN = clamp(hitLocal / max(uCardHalf, vec2(1.0)), -1.15, 1.15);
-        vec2 pressPt = vec2(uPressPos.x, -uPressPos.y);
-        float pressPinch = uPress * 9.0 * uScaleRef * exp(-length(uvN - pressPt) * 1.45);
-        float effH = max(0.0, hAboveTable + pLiftCss * 1.15 - pressPinch);
+        // 1 & 2. LOCKED COTTON DAYLIGHT GROUND + SHADOWS (skipped 100% when fully in dark world!)
+        vec3 cottonCol = vec3(0.0);
+        if (uWorldDark < 0.999) {
+          vec3 P = vec3(worldXY, tableZ);
+          vec3 cottonBase = vec3(244.0 / 255.0, 242.0 / 255.0, 236.0 / 255.0);
+          vec2 lCoord = worldXY * 0.34;
+          float aaFade = clamp(1.0 - max(fwidth(lCoord.x), fwidth(lCoord.y)) * 1.4, 0.0, 1.0);
+          float weave = (cos(lCoord.x * 6.28318) * 0.55 + cos(lCoord.y * 6.28318) * 0.45) * 0.0038 * aaFade;
+          float fiber = (hash21(floor(px * 0.9)) - 0.5) * 0.0046;
 
-        vec2 relCard = (worldXY - (cardCenter.xy + vec2(14.0, -22.0) * uScaleRef)) / (uCardHalf * 2.45);
-        float envFade = exp(-pow(max(dot(relCard, relCard), 0.0), 2.0));
+          vec2 lightFocus = vec2(-uResCss.x * 0.08 + uShadowPtr.x * 70.0, uResCss.y * 0.16 - uShadowPtr.y * 55.0);
+          vec2 dLight = (worldXY - lightFocus) / (uResCss * 0.85);
+          float dayPool = exp(-dot(dLight, dLight) * 0.72);
+          cottonCol = cottonBase * (0.992 + 0.015 * dayPool) + vec3(weave + fiber * 0.9, weave + fiber * 0.88, weave * 0.85 + fiber * 0.80);
 
-        float dCastRay = sdRoundBox(hitLocal - peelShift, uCardHalf * 0.992, cornerR);
-        float penumbraRay = clamp((8.5 + liftNorm * 34.0 - uPress * 3.0) * uScaleRef + effH * 0.28, 4.0, 92.0);
-        float shCastRay = smoothstep(penumbraRay, -penumbraRay * 0.42, dCastRay) * rayValidity * envFade;
+          vec3 keyLightPos = vec3(-260.0 * uScaleRef + uShadowPtr.x * 90.0, 320.0 * uScaleRef - uShadowPtr.y * 70.0, 1820.0 * uScaleRef);
+          vec3 rayDir = normalize(keyLightPos - P);
+          vec3 oLocal = uInvCardRot * (P - cardCenter);
+          vec3 dLocal = uInvCardRot * rayDir;
 
-        vec2 edgeCenter = cardCenter.xy + vec2(18.0 + sinF * 18.0, -24.0 - liftNorm * 34.0) * uScaleRef;
-        vec2 edgeHalf = vec2(uCardHalf.x * (0.07 + 0.88 * absCos), uCardHalf.y * (0.98 + liftNorm * 0.03));
-        float dCastEdge = sdRoundBox(worldXY - edgeCenter, edgeHalf, cornerR * (0.3 + 0.7 * absCos));
-        float penumbraEdge = (40.0 + liftNorm * 28.0) * uScaleRef;
-        float shCastEdge = smoothstep(penumbraEdge, -penumbraEdge * 0.5, dCastEdge) * (1.0 - rayValidity);
+          float sinF = abs(sin(uFlipRad));
+          float liftNorm = clamp(uZLift / (190.0 * max(uScaleRef, 0.85)), -0.04, 1.25);
 
-        float shCast = max(shCastRay, shCastEdge * 0.72);
-        float castStrength = clamp((0.155 - liftNorm * 0.045) * uArrive, 0.055, 0.175);
+          float denom = abs(dLocal.z);
+          float rayValidity = smoothstep(0.14, 0.36, denom);
+          float safeD = (dLocal.z >= 0.0 ? 1.0 : -1.0) * max(denom, 0.22);
+          float tHit = clamp(-oLocal.z / safeD, 0.0, 820.0);
+          vec2 hitLocal = oLocal.xy + dLocal.xy * tHit;
+          vec3 hitWorld = P + rayDir * tHit;
+          float hAboveTable = max(0.0, hitWorld.z - tableZ);
 
-        vec3 oVert = uInvCardRot * (P - vec3(cardCenter.x + 1.2 * uScaleRef, cardCenter.y - 3.0 * uScaleRef, cardCenter.z));
-        vec3 dVert = uInvCardRot * vec3(0.0, 0.0, 1.0);
-        float tVert = clamp(-oVert.z / (abs(dVert.z) > 0.25 ? dVert.z : (dVert.z >= 0.0 ? 0.25 : -0.25)), -40.0, 280.0);
-        vec2 hitVert = oVert.xy + dVert.xy * tVert;
-        vec2 vertNorm = vec2(hitVert.x / max(uCardHalf.x, 1.0) * 0.75, hitVert.y / max(uCardHalf.y, 1.0));
-        float vPeelLift = peelHeightLocal(vertNorm) * uCardHalf.y;
-        float hVert = max(0.0, (P.z + tVert) - tableZ + vPeelLift * 1.25);
-        float dContact = sdRoundBox(hitVert - peelShift * 0.8, uCardHalf * 0.998, cornerR);
-        float contactBlur = clamp(2.6 * uScaleRef + hVert * 0.28 - pressPinch * 0.18, 1.5, 28.0);
-        float contactPresence = clamp((1.0 - sinF * 2.5) * (1.0 - liftNorm * 0.85 + uPress * 0.35), 0.0, 1.0)
-                              * (1.0 - clamp(vPeelLift / (42.0 * uScaleRef), 0.0, 0.86)) * envFade;
-        float shContact = smoothstep(contactBlur, -contactBlur * 0.35, dContact) * 0.185 * contactPresence * uArrive;
+          vec2 hitNorm = vec2(hitLocal.x / max(uCardHalf.x, 1.0) * 0.75, hitLocal.y / max(uCardHalf.y, 1.0));
+          float pLiftCss = peelHeightLocal(hitNorm) * uCardHalf.y;
+          vec2 peelShift = vec2(0.0);
+          if (uPeelAmt > 0.001) {
+            vec2 axis = normalize(uPeelCorner + vec2(1e-5, 0.0));
+            peelShift = -axis * (pLiftCss * 0.34);
+          }
 
-        vec2 ambCenter = vec2(cardCenter.x + 5.0 * uScaleRef, cardCenter.y - (14.0 + liftNorm * 24.0) * uScaleRef);
-        vec2 ambHalf = vec2(uCardHalf.x * (0.18 + 0.85 * absCos), uCardHalf.y * 1.02);
-        float dAmb = sdRoundBox(worldXY - ambCenter, ambHalf, cornerR * 1.25);
-        float ambBlur = (46.0 + liftNorm * 38.0) * uScaleRef;
-        float shAmb = smoothstep(ambBlur, -ambBlur * 0.65, dAmb) * (0.115 - liftNorm * 0.032) * uArrive;
+          vec2 uvN = clamp(hitLocal / max(uCardHalf, vec2(1.0)), -1.15, 1.15);
+          vec2 pressPt = vec2(uPressPos.x, -uPressPos.y);
+          float pressPinch = uPress * 9.0 * uScaleRef * exp(-length(uvN - pressPt) * 1.45);
+          float effH = max(0.0, hAboveTable + pLiftCss * 1.15 - pressPinch);
 
-        vec3 warmUmber = vec3(0.46, 0.41, 0.34);
-        float totalOcc = clamp(shAmb + shCast * castStrength / 0.155 * 0.165 + shContact, 0.0, 0.42);
-        cottonCol = mix(cottonCol, cottonCol * warmUmber, totalOcc);
+          vec2 relCard = (worldXY - (cardCenter.xy + vec2(14.0, -22.0) * uScaleRef)) / (uCardHalf * 2.45);
+          float rc2 = max(dot(relCard, relCard), 0.0);
+          float envFade = exp(-(rc2 * rc2));
 
-        if (uPeelAmt > 0.01) {
-          float underGlow = smoothstep(24.0 * uScaleRef, -10.0, dContact) * clamp(vPeelLift / (36.0 * uScaleRef), 0.0, 1.0);
-          cottonCol = mix(cottonCol, vec3(0.99, 0.94, 0.78), clamp(underGlow * 0.16, 0.0, 0.16));
+          float dCastRay = sdRoundBox(hitLocal - peelShift, uCardHalf * 0.992, cornerR);
+          float penumbraRay = clamp((8.5 + liftNorm * 34.0 - uPress * 3.0) * uScaleRef + effH * 0.28, 4.0, 92.0);
+          float shCastRay = smoothstep(penumbraRay, -penumbraRay * 0.42, dCastRay) * rayValidity * envFade;
+
+          vec2 edgeCenter = cardCenter.xy + vec2(18.0 + sinF * 18.0, -24.0 - liftNorm * 34.0) * uScaleRef;
+          vec2 edgeHalf = vec2(uCardHalf.x * (0.07 + 0.88 * absCos), uCardHalf.y * (0.98 + liftNorm * 0.03));
+          float dCastEdge = sdRoundBox(worldXY - edgeCenter, edgeHalf, cornerR * (0.3 + 0.7 * absCos));
+          float penumbraEdge = (40.0 + liftNorm * 28.0) * uScaleRef;
+          float shCastEdge = smoothstep(penumbraEdge, -penumbraEdge * 0.5, dCastEdge) * (1.0 - rayValidity);
+
+          float shCast = max(shCastRay, shCastEdge * 0.72);
+          float castStrength = clamp((0.155 - liftNorm * 0.045) * uArrive, 0.055, 0.175);
+
+          vec3 oVert = uInvCardRot * (P - vec3(cardCenter.x + 1.2 * uScaleRef, cardCenter.y - 3.0 * uScaleRef, cardCenter.z));
+          vec3 dVert = uInvCardRot * vec3(0.0, 0.0, 1.0);
+          float tVert = clamp(-oVert.z / (abs(dVert.z) > 0.25 ? dVert.z : (dVert.z >= 0.0 ? 0.25 : -0.25)), -40.0, 280.0);
+          vec2 hitVert = oVert.xy + dVert.xy * tVert;
+          vec2 vertNorm = vec2(hitVert.x / max(uCardHalf.x, 1.0) * 0.75, hitVert.y / max(uCardHalf.y, 1.0));
+          float vPeelLift = peelHeightLocal(vertNorm) * uCardHalf.y;
+          float hVert = max(0.0, (P.z + tVert) - tableZ + vPeelLift * 1.25);
+          float dContact = sdRoundBox(hitVert - peelShift * 0.8, uCardHalf * 0.998, cornerR);
+          float contactBlur = clamp(2.6 * uScaleRef + hVert * 0.28 - pressPinch * 0.18, 1.5, 28.0);
+          float contactPresence = clamp((1.0 - sinF * 2.5) * (1.0 - liftNorm * 0.85 + uPress * 0.35), 0.0, 1.0)
+                                * (1.0 - clamp(vPeelLift / (42.0 * uScaleRef), 0.0, 0.86)) * envFade;
+          float shContact = smoothstep(contactBlur, -contactBlur * 0.35, dContact) * 0.185 * contactPresence * uArrive;
+
+          vec2 ambCenter = vec2(cardCenter.x + 5.0 * uScaleRef, cardCenter.y - (14.0 + liftNorm * 24.0) * uScaleRef);
+          vec2 ambHalf = vec2(uCardHalf.x * (0.18 + 0.85 * absCos), uCardHalf.y * 1.02);
+          float dAmb = sdRoundBox(worldXY - ambCenter, ambHalf, cornerR * 1.25);
+          float ambBlur = (46.0 + liftNorm * 38.0) * uScaleRef;
+          float shAmb = smoothstep(ambBlur, -ambBlur * 0.65, dAmb) * (0.115 - liftNorm * 0.032) * uArrive;
+
+          vec3 warmUmber = vec3(0.46, 0.41, 0.34);
+          float totalOcc = clamp(shAmb + shCast * castStrength / 0.155 * 0.165 + shContact, 0.0, 0.42);
+          cottonCol = mix(cottonCol, cottonCol * warmUmber, totalOcc);
+
+          if (uPeelAmt > 0.01) {
+            float underGlow = smoothstep(24.0 * uScaleRef, -10.0, dContact) * clamp(vPeelLift / (36.0 * uScaleRef), 0.0, 1.0);
+            cottonCol = mix(cottonCol, vec3(0.99, 0.94, 0.78), clamp(underGlow * 0.16, 0.0, 0.16));
+          }
+
+          float causticPhase = pow(max(sinF, 0.0), 1.9);
+          float edgeDirX = sign(sin(uFlipRad) + 0.0001);
+          vec2 cPos = worldXY - vec2(cardCenter.x + edgeDirX * (16.0 * uScaleRef + (1.0 - sinF) * uCardHalf.x * 0.65), cardCenter.y - 6.0 * uScaleRef);
+          float causticRibbon = causticPhase
+            * exp(-abs(cPos.x) / ((34.0 + liftNorm * 28.0) * uScaleRef))
+            * exp(-pow(abs(cPos.y) / (uCardHalf.y * 1.06), 3.2));
+          cottonCol = mix(cottonCol, vec3(0.99, 0.86, 0.52), clamp(causticRibbon * 0.28 * uArrive, 0.0, 0.30));
+
+          if (uUnlockSurge > 0.001) {
+            vec2 pSur = (worldXY - cardCenter.xy) / (uCardHalf * 1.38);
+            float sGlow = exp(-dot(pSur, pSur) * 1.25) * sin(clamp(uUnlockSurge, 0.0, 1.0) * 3.14159);
+            cottonCol = mix(cottonCol, vec3(0.98, 0.89, 0.62), clamp(sGlow * 0.20, 0.0, 0.20));
+          }
         }
 
-        float causticPhase = pow(max(sinF, 0.0), 1.9);
-        float edgeDirX = sign(sin(uFlipRad) + 0.0001);
-        vec2 cPos = worldXY - vec2(cardCenter.x + edgeDirX * (16.0 * uScaleRef + (1.0 - sinF) * uCardHalf.x * 0.65), cardCenter.y - 6.0 * uScaleRef);
-        float causticRibbon = causticPhase
-          * exp(-abs(cPos.x) / ((34.0 + liftNorm * 28.0) * uScaleRef))
-          * exp(-pow(abs(cPos.y) / (uCardHalf.y * 1.06), 3.2));
-        cottonCol = mix(cottonCol, vec3(0.99, 0.86, 0.52), clamp(causticRibbon * 0.28 * uArrive, 0.0, 0.30));
-
-        if (uUnlockSurge > 0.001) {
-          vec2 pSur = (worldXY - cardCenter.xy) / (uCardHalf * 1.38);
-          float sGlow = exp(-dot(pSur, pSur) * 1.25) * sin(clamp(uUnlockSurge, 0.0, 1.0) * 3.14159);
-          cottonCol = mix(cottonCol, vec3(0.98, 0.89, 0.62), clamp(sGlow * 0.20, 0.0, 0.20));
-        }
-
-        // 3. UNLOCKED VELVET OBSIDIAN-NOIR FLOOR (FIX 1 DARKER GROUND, FIX 5 STILLNESS,
-        //    Q1 CONTINUOUS GUILLOCHE WEBBING, FIX 7 SEAMLESS BLENDED SHADOW + ZERO LAG)
+        // 3. UNLOCKED VELVET OBSIDIAN-NOIR FLOOR (ROUND 3: FULL-BRIGHTNESS WEAVE + LOW-COST 6-LAYER PULSE)
         vec3 col = cottonCol;
         if (uWorldDark > 0.0005) {
           vec2 pObs = (worldXY - cardCenter.xy);
@@ -2546,23 +2951,162 @@
           float maxRad = length(uResCss * 0.5) + 40.0;
           float rNorm = clamp(rObs / maxRad, 0.0, 1.35);
 
-          // Darker velvet obsidian ground (mean lum ~6.8-7.8 < 10; zero green; card gold leads >25x!)
+          // Darker velvet obsidian valleys (p50 ~7.0/255 <= 10; crisp engraved weave rides above!)
           vec3 obsCenter = vec3(8.6 / 255.0, 8.8 / 255.0, 8.8 / 255.0);
           vec3 obsMid    = vec3(6.6 / 255.0, 6.8 / 255.0, 6.9 / 255.0);
           vec3 obsEdge   = vec3(4.8 / 255.0, 5.0 / 255.0, 5.2 / 255.0);
           vec3 obsCol = mix(obsCenter, obsMid, smoothstep(0.0, 0.55, rNorm));
           obsCol = mix(obsCol, obsEdge, smoothstep(0.45, 1.15, rNorm));
 
-          // Still, crisp champagne-gold flinqué webbing running right to the card edge (Q1: engFade inner & cardAura removed; Fix 5: zero uTime spin/orbit!)
           float obsAng = atan(pObs.y, pObs.x);
-          float rayEngrave = pow(0.5 + 0.5 * cos(obsAng * 96.0), 22.0);
-          float ringWave = sin(rObs * 0.072 + 0.40 * sin(obsAng * 48.0));
-          float ringEngrave = exp(-pow(abs(ringWave) * 11.5, 2.0));
-          float webReach = 1.0 - smoothstep(maxRad * 0.78, maxRad * 1.24, rObs);
-          obsCol += vec3(0.86, 0.75, 0.50) * (rayEngrave * 0.50 + ringEngrave * 0.50) * webReach * uFlinqueFloor;
+          float webReach = 1.0 - smoothstep(maxRad * 0.78, maxRad * 1.28, rObs);
 
-          // Fix 7: Seamless two-octave blended shadow into velvet obsidian (NO RGB 1-2 flat core, NO cliff edge,
-          // coupled strictly to tilt spring uShadowPtr & absCos so ZERO stranded dark plate mid-flip and ~0ms rock lag!)
+          float primaryCrest   = 0.0;
+          float leadFace       = 0.0;
+          float troughDip      = 0.0;
+          float secondaryCrest = 0.0;
+          float bezelFlash     = 0.0;
+          float trailDisp      = 0.0;
+          float rDisplace      = 0.0;
+          float angDisplace    = 0.0;
+          float ridgeWidthMod  = 1.0;
+          float sceneWeaveMix  = uWebTo;
+          float pulseActive    = 0.0;
+          float dirSign        = uPulseB.z;
+
+          if (uWebPulse > 0.0005 && uWebPulse < 0.9995) {
+            pulseActive = 1.0;
+            float p = clamp(uWebPulse, 0.0, 1.0);
+            float wavePos1 = uPulseA.x;
+            float env1     = uPulseA.y;
+            float bezelEnv = uPulseA.z;
+            float sinPi    = uPulseA.w;
+            float wavePos2 = uPulseB.x;
+            float env2     = uPulseB.y;
+            float morphFloor = uPulseB.w;
+
+            float sdCardP = sdRoundBox(pObs, uCardHalf * 0.96, cornerR);
+            float maxCardSdP = max(sdRoundBox(uResCss * 0.5, uCardHalf * 0.96, cornerR), 80.0);
+            float cardWaveNorm = sdCardP / maxCardSdP;
+
+            // Phase 1: Card-bezel pressure ignition
+            float bU = max(cardWaveNorm, 0.0) * (1.0 / 0.090);
+            bezelFlash = exp(-(bU * bU)) * bezelEnv;
+
+            // Phase 2: Primary sculpted liquid-glass wavefront (all exp(-x*x), zero pow!)
+            float organicLobe = (
+              sin(obsAng * 3.0 + p * 3.0 * dirSign) * 0.025 +
+              cos(obsAng * 5.0 - p * 2.2 * dirSign) * 0.013 +
+              sin(obsAng * 7.0 + p * 1.6 * dirSign) * 0.005
+            ) * sinPi;
+            float dWave1 = cardWaveNorm - (wavePos1 + organicLobe);
+
+            float invSigma1 = (dWave1 > 0.0) ? (1.0 / 0.072) : (1.0 / 0.148);
+            float u1 = dWave1 * invSigma1;
+            primaryCrest = exp(-(u1 * u1)) * env1;
+
+            float rawSlope = -(2.0 * dWave1 * invSigma1 * invSigma1) * primaryCrest;
+            leadFace = clamp(-rawSlope * 0.115, 0.0, 1.0) * smoothstep(-0.02, 0.045, dWave1);
+
+            float uT = (dWave1 + 0.135) * (1.0 / 0.092);
+            troughDip = exp(-(uT * uT)) * env1;
+
+            float uD = (dWave1 + 0.068) * (1.0 / 0.092);
+            trailDisp = exp(-(uD * uD)) * env1;
+
+            // Phase 3: Resonant damped secondary harmonic wake
+            float dWave2 = cardWaveNorm - (wavePos2 + organicLobe * 0.58);
+            float invSigma2 = (dWave2 > 0.0) ? (1.0 / 0.062) : (1.0 / 0.122);
+            float u2 = dWave2 * invSigma2;
+            secondaryCrest = exp(-(u2 * u2)) * env2;
+
+            // Viscoelastic optical lensing
+            rDisplace = (primaryCrest * 38.0 - troughDip * 14.5 + secondaryCrest * 16.0 + bezelFlash * 10.0) * uScaleRef;
+            angDisplace = (primaryCrest * 0.0165 - secondaryCrest * 0.0075) * sin(obsAng * 3.0 + p * 3.1 * dirSign);
+
+            ridgeWidthMod = mix(1.0, 0.90, clamp(primaryCrest * 0.85 + secondaryCrest * 0.35, 0.0, 0.85));
+
+            float morphMask = max(smoothstep(0.065, -0.085, dWave1), morphFloor);
+            sceneWeaveMix = mix(uWebFrom, uWebTo, morphMask);
+          }
+
+          float rEff = max(0.0, rObs - rDisplace);
+          float aEff = obsAng + angDisplace;
+
+          float patA = 0.0, crossA = 0.0;
+          float patB = 0.0, crossB = 0.0;
+
+          if (sceneWeaveMix < 0.999) {
+            // Scene D2: Classic Fine Sunburst Flinque (fast repeated squaring x^22, zero pow!)
+            float rx = 0.5 + 0.5 * cos(aEff * 96.0);
+            float rx2 = rx * rx; float rx4 = rx2 * rx2; float rx8 = rx4 * rx4; float rx16 = rx8 * rx8;
+            float rayA = rx16 * rx4 * rx2;
+            float ringWaveA = sin(rEff * 0.074 + 0.42 * sin(aEff * 48.0)) * (11.0 * ridgeWidthMod);
+            float ringA = exp(-(ringWaveA * ringWaveA));
+            patA = rayA * 0.52 + ringA * 0.48;
+            crossA = rayA * ringA;
+          }
+
+          if (sceneWeaveMix > 0.001) {
+            // Scene D3: Engine-Turned Braided Diamond Trellis (fast repeated squaring x^28, zero pow!)
+            float ang48 = 0.34 * sin(aEff * 48.0);
+            float bWave1 = sin(rEff * 0.062 + aEff * 24.0 + ang48) * (11.8 * ridgeWidthMod);
+            float bWave2 = sin(rEff * 0.062 - aEff * 24.0 - ang48) * (11.8 * ridgeWidthMod);
+            float braid1 = exp(-(bWave1 * bWave1));
+            float braid2 = exp(-(bWave2 * bWave2));
+            float sx = 0.5 + 0.5 * cos(aEff * 48.0);
+            float sx2 = sx * sx; float sx4 = sx2 * sx2; float sx8 = sx4 * sx4; float sx16 = sx8 * sx8;
+            float spokeB = sx16 * sx8 * sx4;
+            patB = max(braid1, braid2) * 0.72 + (braid1 * braid2) * 0.30 + spokeB * 0.20;
+            crossB = max(braid1 * braid2, max(braid1, braid2) * spokeB);
+          }
+
+          float pattern    = mix(patA, patB, sceneWeaveMix);
+          float crossFacet = mix(crossA, crossB, sceneWeaveMix);
+
+          vec3 tintA = vec3(0.90, 0.78, 0.52);
+          vec3 tintB = vec3(0.68, 0.86, 0.76);
+          vec3 baseWeaveCol = mix(tintA, tintB, sceneWeaveMix);
+
+          vec3 hotChampagne = vec3(1.00, 0.94, 0.76);
+          vec3 dispTint     = mix(vec3(0.98, 0.80, 0.44), vec3(0.42, 0.94, 0.74), uWebTo);
+          vec3 secTint      = mix(vec3(0.96, 0.86, 0.60), vec3(0.62, 0.94, 0.80), uWebTo);
+
+          float baseFloor = uFlinqueFloor * mix(1.0, 1.08, sceneWeaveMix);
+
+          if (pulseActive > 0.5) {
+            // Calibrated for lifted full-brightness weave so peak crest stays crisp chiaroscuro without wash
+            float grooveGain = 1.0
+              + primaryCrest * 4.10
+              + leadFace * 3.20
+              + secondaryCrest * 2.35
+              + bezelFlash * 3.10
+              - troughDip * 0.46;
+            grooveGain = max(grooveGain, 0.38);
+
+            vec3 ridgeCol = baseWeaveCol;
+            ridgeCol = mix(ridgeCol, dispTint, clamp(trailDisp * 0.64, 0.0, 0.64));
+            ridgeCol = mix(ridgeCol, secTint,  clamp(secondaryCrest * 0.68, 0.0, 0.68));
+            ridgeCol = mix(ridgeCol, hotChampagne, clamp(primaryCrest * 0.56 + leadFace * 0.88 + bezelFlash * 0.62, 0.0, 0.96));
+
+            obsCol += ridgeCol * pattern * webReach * baseFloor * grooveGain;
+
+            float fc = 0.5 + 0.5 * cos(aEff * 6.0 - uWebPulse * 5.4 * dirSign);
+            float facetCatch = 0.42 + 0.58 * (fc * fc);
+            float sparkAmp = (primaryCrest * 0.76 + leadFace * 1.40 + secondaryCrest * 0.56 + bezelFlash * 0.78) * facetCatch;
+            float cf = clamp(crossFacet * 2.2, 0.0, 1.0);
+            float cfPow = cf * sqrt(sqrt(cf));
+            obsCol += hotChampagne * cfPow * sparkAmp * webReach * 0.38;
+
+            float causticLip = (leadFace * 0.024 + primaryCrest * 0.011 + bezelFlash * 0.018 + secondaryCrest * 0.009) * webReach;
+            vec3 causticCol = mix(dispTint, hotChampagne, clamp(leadFace * 0.78 + bezelFlash * 0.55, 0.0, 1.0));
+            obsCol += causticCol * causticLip;
+
+            obsCol *= (1.0 - troughDip * 0.22 * webReach);
+          } else {
+            obsCol += baseWeaveCol * pattern * webReach * baseFloor;
+          }
+
           float backShadowCoupling = smoothstep(0.28, 0.86, absCos) * uArrive;
           vec2 bsHalf = vec2(uCardHalf.x * (0.14 + 0.86 * absCos), uCardHalf.y * 0.996);
           vec2 bsOffset = vec2(-4.0 - uShadowPtr.x * 16.0, -9.0 + uShadowPtr.y * 13.0) * uScaleRef;
@@ -2581,25 +3125,27 @@
 
           obsCol += (hash21(floor(px * 0.85) + 7.1) - 0.5) * 0.0036;
 
-          // 4. FIX 4: DEFINED LIQUID OBSIDIAN FRONTIER (10%->90% <= 5 Retina px, ZERO warm halo beyond 6px!)
-          float sdWave = sdRoundBox(worldXY - cardCenter.xy, uCardHalf * 0.94, cornerR);
-          float maxCornerSd = max(sdRoundBox(uResCss * 0.5, uCardHalf * 0.94, cornerR), 80.0);
-          float waveNorm = sdWave / maxCornerSd;
-          float transEnv = sin(clamp(uWorldDark, 0.0, 1.0) * 3.14159);
-          float fluidLobe = (
-            sin(obsAng * 3.0 + uWorldDark * 2.4) * 0.014 +
-            cos(obsAng * 5.0 - uWorldDark * 1.8) * 0.006
-          ) * transEnv;
-          float waveFront = mix(-0.08, 1.08, clamp(uWorldDark, 0.0, 1.0));
-          float signedDist = waveNorm - (waveFront + fluidLobe);
+          if (uWorldDark >= 0.999) {
+            col = obsCol;
+          } else {
+            float sdWave = sdRoundBox(worldXY - cardCenter.xy, uCardHalf * 0.94, cornerR);
+            float maxCornerSd = max(sdRoundBox(uResCss * 0.5, uCardHalf * 0.94, cornerR), 80.0);
+            float waveNorm = sdWave / maxCornerSd;
+            float transEnv = sin(clamp(uWorldDark, 0.0, 1.0) * 3.14159);
+            float fluidLobe = (
+              sin(obsAng * 3.0 + uWorldDark * 2.4) * 0.014 +
+              cos(obsAng * 5.0 - uWorldDark * 1.8) * 0.006
+            ) * transEnv;
+            float waveFront = mix(-0.08, 1.08, clamp(uWorldDark, 0.0, 1.0));
+            float signedDist = waveNorm - (waveFront + fluidLobe);
 
-          // Crisp defined liquid rim (~1.5-3.0 Retina px 10%->90% transition, strictly <= 5 Retina px!)
-          float darkMask = smoothstep(0.00075, -0.00075, signedDist);
-          col = mix(cottonCol, obsCol, darkMask);
+            float darkMask = smoothstep(0.00075, -0.00075, signedDist);
+            col = mix(cottonCol, obsCol, darkMask);
 
-          // Whisper-sharp optical edge sheen strictly inside obsidian lip (zero warm bleed outside frontier!)
-          float innerSheen = exp(-pow((signedDist + 0.00085) / 0.00045, 2.0)) * transEnv * darkMask;
-          col = mix(col, vec3(0.84, 0.75, 0.52), clamp(innerSheen * 0.14, 0.0, 0.14));
+            float shU = (signedDist + 0.00085) * (1.0 / 0.00045);
+            float innerSheen = exp(-(shU * shU)) * transEnv * darkMask;
+            col = mix(col, vec3(0.84, 0.75, 0.52), clamp(innerSheen * 0.14, 0.0, 0.14));
+          }
         }
 
         col += (hash21(px + 13.7) - 0.5) / 255.0;
@@ -3062,66 +3608,96 @@
     }
 
     const uT = {}, uC = {};
-    for (const k of ['uResCss','uCardHalf','uCardOffset','uZLift','uScaleRef','uInvCardRot','uShadowPtr','uFlipRad','uPress','uPressPos','uPeelAmt','uPeelCorner','uArrive','uCoinPulse','uUnlockSurge','uWorldDark','uFlinqueFloor']) uT[k] = gl.getUniformLocation(tableProg, k);
+    for (const k of ['uResCss','uCardHalf','uCardOffset','uZLift','uScaleRef','uInvCardRot','uShadowPtr','uFlipRad','uPress','uPressPos','uPeelAmt','uPeelCorner','uArrive','uCoinPulse','uUnlockSurge','uWorldDark','uFlinqueFloor','uWebPulse','uWebFrom','uWebTo','uPulseA','uPulseB']) uT[k] = gl.getUniformLocation(tableProg, k);
     for (const k of ['uProj','uCardRot','uCardTrans','uScaleXY','uBend','uBendAngle','uPeelAmt','uPeelCorner','uFrontTex','uBackTex','uHasBackTex','uShadowPtr','uLightMix','uUnlockSurge','uCoinHover','uCoinPress','uCoinGlint','uHaloSweep','uCoinPulse','uTiltDeg','uCamD','uBackEdge']) uC[k] = gl.getUniformLocation(cardProg, k);
 
+    const rotM = new Float32Array(9), rotInv = new Float32Array(9), projM = new Float32Array(16);
+    let lastCanvasVw = 0, lastCanvasVh = 0, lastCanvasDpr = 0;
     function resize() {
-      const maxSupersample = Math.min(2, 2880 / Math.max(window.innerWidth, window.innerHeight, 1));
+      const vw = cachedVw, vh = cachedVh;
+      const maxSupersample = Math.min(2, 2880 / Math.max(vw, vh, 1));
       const dpr = Math.max(Math.min(window.devicePixelRatio || 1, 2), maxSupersample);
-      const w = Math.max(1, Math.round(window.innerWidth * dpr));
-      const h = Math.max(1, Math.round(window.innerHeight * dpr));
+      if (vw === lastCanvasVw && vh === lastCanvasVh && dpr === lastCanvasDpr) return;
+      lastCanvasVw = vw; lastCanvasVh = vh; lastCanvasDpr = dpr;
+      const w = Math.max(1, Math.round(vw * dpr));
+      const h = Math.max(1, Math.round(vh * dpr));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     }
     resize();
 
-    function buildRot3(yawDeg, pitchDeg, rollDeg) {
+    function buildRot3InPlace(yawDeg, pitchDeg, rollDeg) {
       const yr = yawDeg * Math.PI / 180, xr = pitchDeg * Math.PI / 180, zr = rollDeg * Math.PI / 180;
       const cy = Math.cos(yr), sy = Math.sin(yr), cx = Math.cos(xr), sx = Math.sin(xr), cz = Math.cos(zr), sz = Math.sin(zr);
       const r00 = cy, r01 = 0, r02 = sy, r10 = sx * sy, r11 = cx, r12 = -sx * cy, r20 = -cx * sy, r21 = sx, r22 = cx * cy;
       const m00 = cz * r00 - sz * r10, m01 = cz * r01 - sz * r11, m02 = cz * r02 - sz * r12;
       const m10 = sz * r00 + cz * r10, m11 = sz * r01 + cz * r11, m12 = sz * r02 + cz * r12;
       const m20 = r20, m21 = r21, m22 = r22;
-      return {
-        m: new Float32Array([m00, m10, m20, m01, m11, m21, m02, m12, m22]),
-        inv: new Float32Array([m00, m01, m02, m10, m11, m12, m20, m21, m22])
-      };
+      rotM[0]=m00; rotM[1]=m10; rotM[2]=m20; rotM[3]=m01; rotM[4]=m11; rotM[5]=m21; rotM[6]=m02; rotM[7]=m12; rotM[8]=m22;
+      rotInv[0]=m00; rotInv[1]=m01; rotInv[2]=m02; rotInv[3]=m10; rotInv[4]=m11; rotInv[5]=m12; rotInv[6]=m20; rotInv[7]=m21; rotInv[8]=m22;
     }
 
-    function buildPixelProj(vw, vh, D) {
+    function buildPixelProjInPlace(vw, vh, D) {
       const near = 200.0, far = 6400.0;
       const sx = D / (vw * 0.5), sy = D / (vh * 0.5);
       const a = -(far + near) / (far - near);
       const b = -(2.0 * far * near) / (far - near);
-      return new Float32Array([sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, a, -1, 0, 0, b - a * D, D]);
+      projM[0]=sx; projM[1]=0; projM[2]=0; projM[3]=0;
+      projM[4]=0; projM[5]=sy; projM[6]=0; projM[7]=0;
+      projM[8]=0; projM[9]=0; projM[10]=a; projM[11]=-1;
+      projM[12]=0; projM[13]=0; projM[14]=b - a * D; projM[15]=D;
     }
 
     return {
       gl,
+      resize,
       uploadFront: (el) => uploadTex(frontTex, el, 'front'),
       uploadBack: (el) => uploadTex(backTex, el, 'back'),
       isReady: () => hasFront,
       draw(st) {
         gpuDrawCount++;
-        resize();
-        const vw = window.innerWidth, vh = window.innerHeight;
-        const proj = buildPixelProj(vw, vh, camD);
+        const vw = cachedVw, vh = cachedVh;
+        const s = compScale;
+        const glCardW = cardW * s, glCardH = cardH * s, glCamD = camD * s;
+        buildPixelProjInPlace(vw, vh, glCamD);
         gl.viewport(0, 0, canvas.width, canvas.height);
-        gl.clearColor(244/255, 242/255, 236/255, 1.0);
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        if (st.worldDark < 0.999) {
+          gl.clearColor(244/255, 242/255, 236/255, 1.0);
+          gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        } else {
+          gl.clear(gl.DEPTH_BUFFER_BIT);
+        }
 
-        const rot = buildRot3(st.yawTotal, -st.pitch, -st.rollZ);
-        const halfT = (cardH * 0.5) * 0.0068;
-        const cardScaleXY = (cardH * 0.5) * st.totalScale;
+        buildRot3InPlace(st.yawTotal, -st.pitch, -st.rollZ);
+        const halfT = (glCardH * 0.5) * 0.0068;
+        const cardScaleXY = (glCardH * 0.5) * st.totalScale;
+
+        // Precompute per-frame pulse scalars once on CPU instead of 5.18M times on GPU
+        const wp = st.webPulse || 0, wf = st.webFrom || 0, wt = st.webTo || 0;
+        const dirSign = wt > wf ? 1.0 : -1.0;
+        let wavePos1 = 0, env1 = 0, bezelEnv = 0, sinPi = 0, wavePos2 = 0, env2 = 0, morphFloor = 0;
+        if (wp > 0.0005 && wp < 0.9995) {
+          const p = clamp(wp, 0, 1);
+          bezelEnv = smoothstep(0.0, 0.065, p) * (1.0 - smoothstep(0.12, 0.34, p));
+          const prop1 = 1.0 - Math.pow(1.0 - p, 1.68);
+          wavePos1 = -0.04 + 1.22 * prop1;
+          sinPi = Math.sin(p * 3.14159265);
+          env1 = smoothstep(0.0, 0.085, p) * (1.0 - smoothstep(0.68, 0.96, p));
+          const p2 = clamp((p - 0.20) / 0.80, 0, 1);
+          const prop2 = 1.0 - Math.pow(1.0 - p2, 1.55);
+          wavePos2 = -0.05 + 1.23 * prop2;
+          env2 = smoothstep(0.0, 0.14, p2) * (1.0 - smoothstep(0.64, 1.00, p2)) * 0.58;
+          morphFloor = smoothstep(0.76, 0.98, p);
+        }
 
         // PASS 1: Cotton <-> Obsidian Velvet Floor
         gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
         gl.useProgram(tableProg); gl.bindVertexArray(quadVAO);
         gl.uniform2f(uT.uResCss, vw, vh);
-        gl.uniform2f(uT.uCardHalf, cardW * 0.5 * st.totalScale, cardH * 0.5 * st.totalScale);
-        gl.uniform2f(uT.uCardOffset, st.slideTotal, -st.offsetY);
-        gl.uniform1f(uT.uZLift, st.zLift);
-        gl.uniform1f(uT.uScaleRef, cardH / 624.0);
-        gl.uniformMatrix3fv(uT.uInvCardRot, false, rot.inv);
+        gl.uniform2f(uT.uCardHalf, glCardW * 0.5 * st.totalScale, glCardH * 0.5 * st.totalScale);
+        gl.uniform2f(uT.uCardOffset, st.slideTotal * s, -st.offsetY * s);
+        gl.uniform1f(uT.uZLift, st.zLift * s);
+        gl.uniform1f(uT.uScaleRef, glCardH / 624.0);
+        gl.uniformMatrix3fv(uT.uInvCardRot, false, rotInv);
         gl.uniform2f(uT.uShadowPtr, st.shadowPtrX, st.shadowPtrY);
         gl.uniform1f(uT.uFlipRad, st.flipRad);
         gl.uniform1f(uT.uPress, st.press);
@@ -3133,6 +3709,11 @@
         gl.uniform1f(uT.uUnlockSurge, st.unlockSurge);
         gl.uniform1f(uT.uWorldDark, st.worldDark);
         gl.uniform1f(uT.uFlinqueFloor, R6_CFG.flinqueFloor);
+        gl.uniform1f(uT.uWebPulse, wp);
+        gl.uniform1f(uT.uWebFrom, wf);
+        gl.uniform1f(uT.uWebTo, wt);
+        gl.uniform4f(uT.uPulseA, wavePos1, env1, bezelEnv, sinPi);
+        gl.uniform4f(uT.uPulseB, wavePos2, env2, dirSign, morphFloor);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
 
         // PASS 2: Sovereign 3D Deformable Card
@@ -3141,9 +3722,9 @@
           gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
           gl.useProgram(cardProg); gl.bindVertexArray(cardVAO);
 
-          gl.uniformMatrix4fv(uC.uProj, false, proj);
-          gl.uniformMatrix3fv(uC.uCardRot, false, rot.m);
-          gl.uniform3f(uC.uCardTrans, st.slideTotal, -st.offsetY, -halfT * st.totalScale + st.zLift);
+          gl.uniformMatrix4fv(uC.uProj, false, projM);
+          gl.uniformMatrix3fv(uC.uCardRot, false, rotM);
+          gl.uniform3f(uC.uCardTrans, st.slideTotal * s, -st.offsetY * s, -halfT * st.totalScale + st.zLift * s);
           gl.uniform1f(uC.uScaleXY, cardScaleXY);
           gl.uniform1f(uC.uBend, st.bend);
           gl.uniform1f(uC.uBendAngle, st.bendAngle);
@@ -3162,7 +3743,7 @@
           gl.uniform1f(uC.uHaloSweep, st.haloSweep);
           gl.uniform1f(uC.uCoinPulse, st.coinPulse);
           gl.uniform2f(uC.uTiltDeg, st.optYaw, st.optPitch);
-          gl.uniform1f(uC.uCamD, camD);
+          gl.uniform1f(uC.uCamD, glCamD);
           gl.uniform1f(uC.uBackEdge, st.backEdge);
 
           gl.drawElements(gl.TRIANGLES, geom.indices.length, gl.UNSIGNED_SHORT, 0);
@@ -3206,6 +3787,7 @@
   const frontSheenFallback = document.querySelector('[data-sheen="front"]');
   const backSheenFallback = document.querySelector('[data-sheen="back"]');
 
+  const fallbackWebbingSvg = document.getElementById('fallbackWebbingSvg');
   const deconstructedStage = document.getElementById('deconstructedStage');
   const sceneD2El = document.getElementById('sceneD2');
   const sceneD3El = document.getElementById('sceneD3');
@@ -3236,7 +3818,10 @@
     mBeam:     sceneD2El.querySelector('[data-d2="mBeam"]'),
     mScrub:    sceneD2El.querySelector('[data-d2="mScrubFill"]'),
     mCards:    [0,1,2,3,4].map(i => sceneD2El.querySelector(`[data-d2-mcard="${i}"]`)),
-    mHoles:    [0,1].map(i => sceneD2El.querySelector(`[data-d2-mhole="${i}"]`))
+    mHoles:    [0,1].map(i => sceneD2El.querySelector(`[data-d2-mhole="${i}"]`)),
+    read:      sceneD2El.querySelector('[data-d2="read"]'),
+    readBar:   sceneD2El.querySelector('[data-d2="readBar"]'),
+    readBars:  [0,1,2].map(i => sceneD2El.querySelector(`[data-d2-readbar="${i}"]`))
   };
 
   const d3Els = {
@@ -3254,7 +3839,10 @@
     mathBar:   sceneD3El.querySelector('[data-d3="mathBar"]'),
     mBeam:     sceneD3El.querySelector('[data-d3="mBeam"]'),
     mRiver:    sceneD3El.querySelector('[data-d3="mRiverCard"]'),
-    mHoles:    [0,1].map(i => sceneD3El.querySelector(`[data-d3-mhole="${i}"]`))
+    mHoles:    [0,1].map(i => sceneD3El.querySelector(`[data-d3-mhole="${i}"]`)),
+    read:      sceneD3El.querySelector('[data-d3="read"]'),
+    readBar:   sceneD3El.querySelector('[data-d3="readBar"]'),
+    readBars:  [0,1,2].map(i => sceneD3El.querySelector(`[data-d3-readbar="${i}"]`))
   };
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -3305,7 +3893,7 @@
   let sceneDwellElapsedMs = 0;
   let dwellTimer = null;
   let debugSceneOverride = null; // { scene, choreo, transition, transitionFrom }
-  let lastD2Q = -1, lastD3Q = -1, lastStageClipKey = '', lastWebGLKey = '';
+  let lastD2Q = -1, lastD3Q = -1, lastStageClipKey = '', lastWebGLKey = '', lastStageTf = '', lastFrontVis = '', lastBackVis = '', lastD2Vis = '', lastD3Vis = '';
 
   let isUnlocked = false, activeWave = null, gateIsOpen = false, gateAccepting = false;
   let declineT = -1, coinGlintDelaySec = -1, autoAcceptTimer = null;
@@ -3433,14 +4021,14 @@
     if (d2Els.scrubFill) d2Els.scrubFill.style.transform = `scaleX(${scrubP.toFixed(4)})`;
     if (d2Els.mScrub)    d2Els.mScrub.style.transform    = `scaleX(${scrubP.toFixed(4)})`;
     if (d2Els.scrubKnob) {
-      d2Els.scrubKnob.style.left = (scrubP * 68).toFixed(2) + '%';
+      d2Els.scrubKnob.style.transform = `translate3d(${(scrubP * 0.89 * cachedFlankRW - 5.5).toFixed(2)}px, -50%, 0)`;
       d2Els.scrubKnob.style.opacity = clamp(scrubP * 2.5, 0, 1).toFixed(3);
     }
 
-    // Lower-left Hand 12 Five-Card Runout Deal + Turn 7-of-Hearts lift (-7px) + A-K Fan
+    // Lower-left Hand 12 Five-Card Runout Deal + River 2-of-Diamonds lift (-7px) + A-K Fan
     for (let i = 0; i < d2Els.cards.length; i++) {
       const p = easeOutCubic(clamp((qc - (0.34 + i * 0.065)) / 0.26, 0, 1));
-      const liftY = i === 3 ? -7 * easeOutCubic(clamp((qc - 0.62) / 0.26, 0, 1)) : 0;
+      const liftY = i === 4 ? -7 * easeOutCubic(clamp((qc - 0.62) / 0.26, 0, 1)) : 0;
       const el = d2Els.cards[i];
       if (el) {
         el.style.opacity = p.toFixed(3);
@@ -3448,7 +4036,7 @@
       }
       const mel = d2Els.mCards[i];
       if (mel) {
-        const mLift = i === 3 ? -5 * easeOutCubic(clamp((qc - 0.62) / 0.26, 0, 1)) : 0;
+        const mLift = i === 4 ? -5 * easeOutCubic(clamp((qc - 0.62) / 0.26, 0, 1)) : 0;
         mel.style.opacity = p.toFixed(3);
         mel.style.transform = `translate3d(0, ${(((1 - p) * 8) + mLift).toFixed(2)}px, 0)`;
       }
@@ -3459,6 +4047,22 @@
     if (d2Els.holes[1]) { d2Els.holes[1].style.opacity = h1.toFixed(3); d2Els.holes[1].style.transform = `translate3d(0, ${((1-h1)*14).toFixed(2)}px, 0) rotate(${(3.2 * h1).toFixed(2)}deg)`; }
     if (d2Els.mHoles[0]) { d2Els.mHoles[0].style.opacity = h0.toFixed(3); d2Els.mHoles[0].style.transform = `rotate(${(-3.0 * h0).toFixed(2)}deg)`; }
     if (d2Els.mHoles[1]) { d2Els.mHoles[1].style.opacity = h1.toFixed(3); d2Els.mHoles[1].style.transform = `rotate(${(3.0 * h1).toFixed(2)}deg)`; }
+
+    // Bottom-right Table Read (GPU-composited translate3d, scaleY, scaleX, opacity only)
+    const readP = easeOutCubic(clamp((qc - 0.42) / 0.30, 0, 1));
+    if (d2Els.read) {
+      d2Els.read.style.opacity = readP.toFixed(3);
+      d2Els.read.style.transform = `translate3d(0, ${((1 - readP) * 10).toFixed(2)}px, 0)`;
+    }
+    const readBarP = easeOutCubic(clamp((qc - 0.46) / 0.28, 0, 1));
+    if (d2Els.readBar) d2Els.readBar.style.transform = `scaleY(${readBarP.toFixed(4)})`;
+    for (let i = 0; i < d2Els.readBars.length; i++) {
+      const bEl = d2Els.readBars[i];
+      if (bEl) {
+        const bp = easeOutCubic(clamp((qc - (0.50 + i * 0.06)) / 0.34, 0, 1));
+        bEl.style.transform = `scaleX(${bp.toFixed(4)})`;
+      }
+    }
   }
 
   // Exact internal choreography for Direction 3 (Lesson 4 — Turn arc deal, emerald beam slice, 10h river payoff!)
@@ -3514,12 +4118,29 @@
     if (d3Els.mathBar) d3Els.mathBar.style.transform = `scaleY(${mathBarP.toFixed(4)})`;
     const mathP = easeOutCubic(clamp((qc - 0.54) / 0.34, 0, 1));
     if (d3Els.math) { d3Els.math.style.opacity = mathP.toFixed(3); d3Els.math.style.transform = `translate3d(0, ${((1-mathP)*10).toFixed(2)}px, 0)`; }
+
+    // Bottom-right Table Read (GPU-composited translate3d, scaleY, scaleX, opacity only)
+    const readP = easeOutCubic(clamp((qc - 0.56) / 0.30, 0, 1));
+    if (d3Els.read) {
+      d3Els.read.style.opacity = readP.toFixed(3);
+      d3Els.read.style.transform = `translate3d(0, ${((1 - readP) * 10).toFixed(2)}px, 0)`;
+    }
+    const readBarP = easeOutCubic(clamp((qc - 0.60) / 0.28, 0, 1));
+    if (d3Els.readBar) d3Els.readBar.style.transform = `scaleY(${readBarP.toFixed(4)})`;
+    for (let i = 0; i < d3Els.readBars.length; i++) {
+      const bEl = d3Els.readBars[i];
+      if (bEl) {
+        const bp = easeOutCubic(clamp((qc - (0.62 + i * 0.055)) / 0.32, 0, 1));
+        bEl.style.transform = `scaleX(${bp.toFixed(4)})`;
+      }
+    }
   }
 
   // Exact wavefront polygon mask matching tableFS's liquid obsidian frontier (lagged -0.018 inside black!)
   function computeWavefrontClipPath(vw, vh, wDark) {
     if (wDark >= 0.996) return 'none';
-    const cx = vw * 0.5, cy = vh * 0.5;
+    const cx = compW * 0.5, cy = compH * 0.5;
+    const locVw = vw / compScale, locVh = vh / compScale;
     const bx = cardW * 0.5 * 0.94, by = cardH * 0.5 * 0.94;
     const cornerR = cardW * 0.5 * 0.11;
     function sdBox(px, py) {
@@ -3527,7 +4148,7 @@
       const qy = Math.abs(py) - by + cornerR;
       return Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - cornerR;
     }
-    const maxCornerDist = Math.max(sdBox(vw * 0.5, vh * 0.5), 80.0);
+    const maxCornerDist = Math.max(sdBox(locVw * 0.5, locVh * 0.5), 80.0);
     const transEnv = Math.sin(clamp(wDark, 0, 1) * Math.PI);
     const waveFront = -0.08 + (1.08 - (-0.08)) * clamp(wDark, 0, 1);
 
@@ -3543,7 +4164,7 @@
         Math.cos(obsAng * 5.0 - wDark * 1.8) * 0.006
       ) * transEnv;
       const targetSd = (waveFront + fluidLobe - 0.018) * maxCornerDist;
-      let lo = 0, hi = Math.hypot(vw, vh);
+      let lo = 0, hi = Math.hypot(locVw, locVh);
       if (sdBox(0, 0) > targetSd) {
         pts.push(`${cx.toFixed(1)}px ${cy.toFixed(1)}px`);
         continue;
@@ -3657,23 +4278,25 @@
     }
 
     if (d2Op > 0.002) {
-      sceneD2El.style.visibility = 'visible';
+      if (lastD2Vis !== 'v') { sceneD2El.style.visibility = 'visible'; lastD2Vis = 'v'; }
       sceneD2El.style.opacity = d2Op.toFixed(4);
       sceneD2El.style.transform = d2Tf;
       applyD2Choreo(d2Q);
-    } else {
+    } else if (lastD2Vis !== 'h') {
       sceneD2El.style.visibility = 'hidden';
       sceneD2El.style.opacity = '0';
+      lastD2Vis = 'h';
     }
 
     if (d3Op > 0.002) {
-      sceneD3El.style.visibility = 'visible';
+      if (lastD3Vis !== 'v') { sceneD3El.style.visibility = 'visible'; lastD3Vis = 'v'; }
       sceneD3El.style.opacity = d3Op.toFixed(4);
       sceneD3El.style.transform = d3Tf;
       applyD3Choreo(d3Q);
-    } else {
+    } else if (lastD3Vis !== 'h') {
       sceneD3El.style.visibility = 'hidden';
       sceneD3El.style.opacity = '0';
+      lastD3Vis = 'h';
     }
   }
 
@@ -3724,8 +4347,8 @@
 
   function updateKeyboardViewport() {
     if (!gateIsOpen) { spKbdY.set(0, 14, 0.96); spKbdScale.set(1, 14, 0.96); wakeLoop(); return; }
-    const vh = window.innerHeight;
-    const vvH = window.visualViewport ? window.visualViewport.height : vh;
+    const vh = compH;
+    const vvH = (window.visualViewport ? window.visualViewport.height : window.innerHeight) / compScale;
     const kbdShrink = Math.max(0, vh - vvH);
     const needed = cardH + 66;
     if (kbdShrink > 90) {
@@ -4179,7 +4802,7 @@
 
   function renderFrame(forceWebGL = false) {
     if (reducedMotion) { applyReducedState(); return; }
-    const vw = window.innerWidth, vh = window.innerHeight;
+    const vw = cachedVw, vh = cachedVh;
     const flipDeg = spFlip.x, rad = (flipDeg * Math.PI) / 180;
     const absCos = Math.abs(Math.cos(rad)), sinF = Math.abs(Math.sin(rad)), arr = spArrive.x;
 
@@ -4191,7 +4814,7 @@
 
     const totalScale = (0.985 + 0.015 * arr) * (1 - spPress.x * 0.014) * spKbdScale.x;
     const emergeLift = Math.sin(clamp(arr, 0, 1) * Math.PI) * 20.0;
-    const maxSafeLoft = Math.min(205, Math.max(120, camD * (1.0 - (cardH + 14) / Math.max(vh, cardH + 20))));
+    const maxSafeLoft = Math.min(205, Math.max(120, camD * (1.0 - (cardH + 14) / Math.max(compH, cardH + 20))));
     const zLift = Math.min(sinF * 165 + spLoft.x * 0.22, maxSafeLoft) + spHover.x * 9 - spPress.x * 5.5 + emergeLift;
     const slideTotal = spSlideX.x + declineX;
     const offsetY = spKbdY.x + (1 - arr) * 10;
@@ -4224,17 +4847,52 @@
     );
 
     const g = spGate.x;
-    stage.style.transform = `translate3d(${declineX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0) scale(${spKbdScale.x.toFixed(4)})`;
+    const stageTf = `translate3d(${declineX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0) scale(${spKbdScale.x.toFixed(4)})`;
+    if (stageTf !== lastStageTf) { lastStageTf = stageTf; stage.style.transform = stageTf; }
     if (g > 0.002 || gateIsOpen) {
       const slipDy = (1 - g) * -28;
       gateSlip.style.transform = `translate3d(-50%, ${slipDy.toFixed(2)}px, 0)`;
       gateSlip.style.opacity = clamp(g * 1.15, 0, 1).toFixed(3);
-    } else {
+    } else if (gateSlip.style.opacity !== '0') {
       gateSlip.style.opacity = '0';
     }
 
     // Update deconstructed rotating scenes (GPU-composited transform & opacity only!)
     renderScenes(vw, vh, wDark);
+
+    // Compute Guilloche Netting Pulse state (STRICTLY panel-set transitions only — NEVER the flip!)
+    let webPulse = 0, webFrom = (activeScene === 'd3' ? 1 : 0), webTo = webFrom;
+    if (!reducedMotion && wDark > 0.02) {
+      if (debugSceneOverride) {
+        if (debugSceneOverride.transition !== undefined) {
+          webPulse = clamp(debugSceneOverride.transition, 0, 1);
+          webFrom = (debugSceneOverride.transitionFrom === 'd3') ? 1 : 0;
+          webTo = 1 - webFrom;
+        } else {
+          webPulse = 0;
+          webFrom = (debugSceneOverride.scene === 'd3') ? 1 : 0;
+          webTo = webFrom;
+        }
+      } else if (scenePhase === 'transitioning') {
+        webPulse = clamp(sceneAnimElapsedMs / R6_CFG.transitionMs, 0, 1);
+        webFrom = (sceneFrom === 'd3') ? 1 : 0;
+        webTo = (sceneTo === 'd3') ? 1 : 0;
+      } else {
+        webPulse = 0;
+        webFrom = (activeScene === 'd3') ? 1 : 0;
+        webTo = webFrom;
+      }
+    }
+    if (!sceneGL && fallbackWebbingSvg) {
+      if (webPulse > 0.001 && webPulse < 0.999) {
+        const breath = Math.sin(webPulse * Math.PI);
+        const s = 1 + breath * 0.036;
+        const rot = (webTo > webFrom ? 1 : -1) * breath * 1.4;
+        fallbackWebbingSvg.style.transform = `scale(${s.toFixed(4)}) rotate(${rot.toFixed(3)}deg)`;
+      } else {
+        fallbackWebbingSvg.style.transform = '';
+      }
+    }
 
     // Fix 1: Resting front face stays 100% untouched native PNG (zero breathing light wash!)
     const isFlatFrontRest = !backNow && wDark < 0.002 && sinF < 0.001 && tiltEnergy < 0.002 && Math.abs(1 - arr) < 0.001
@@ -4245,20 +4903,23 @@
 
     if (sceneGL) {
       const drawCard3D = !isFlatFrontRest && sceneGL.isReady();
-      frontFace.style.visibility = drawCard3D ? 'hidden' : 'visible';
-      backFace.style.visibility = backNow ? 'visible' : 'hidden';
-      card.style.transform = '';
+      const fv = drawCard3D ? 'hidden' : 'visible';
+      const bv = backNow ? 'visible' : 'hidden';
+      if (fv !== lastFrontVis) { lastFrontVis = fv; frontFace.style.visibility = fv; }
+      if (bv !== lastBackVis)  { lastBackVis = bv;  backFace.style.visibility = bv; }
+      if (card.style.transform !== '') card.style.transform = '';
 
       // Skip redundant WebGL draw during pure scene cross-dissolve when card & world uniforms are completely still!
       const glKey = [
-        vw, vh, drawCard3D ? 1 : 0,
+        vw, vh, compScale.toFixed(4), drawCard3D ? 1 : 0,
         yawTotal.toFixed(4), pitch.toFixed(4), rollZ.toFixed(4),
         totalScale.toFixed(5), zLift.toFixed(3), slideTotal.toFixed(3), offsetY.toFixed(3),
         shadowPtrX.toFixed(4), shadowPtrY.toFixed(4), spPress.x.toFixed(4),
         liveBend.toFixed(4), spPeel.x.toFixed(4), arr.toFixed(4),
         spCoinHover.x.toFixed(4), spCoinPress.x.toFixed(4), spCoinGlint.x.toFixed(4),
         spHaloSweep.x.toFixed(4), spCoinPulse.x.toFixed(4), spUnlockSurge.x.toFixed(4),
-        wDark.toFixed(5), backEdge.toFixed(4)
+        wDark.toFixed(5), backEdge.toFixed(4),
+        webPulse.toFixed(4), webFrom.toFixed(1), webTo.toFixed(1)
       ].join('|');
 
       if (forceWebGL || glKey !== lastWebGLKey) {
@@ -4272,7 +4933,8 @@
           unlockSurge: spUnlockSurge.x,
           coinHover: spCoinHover.x, coinPress: spCoinPress.x, coinGlint: spCoinGlint.x,
           haloSweep: spHaloSweep.x, coinPulse: spCoinPulse.x,
-          optYaw, optPitch, worldDark: wDark, backEdge
+          optYaw, optPitch, worldDark: wDark, backEdge,
+          webPulse, webFrom, webTo
         });
       }
     } else {
@@ -4315,7 +4977,10 @@
     const dt = Math.min((now - lastTime) / 1000, 0.033); lastTime = now;
     if (!manualDebugOverride) {
       simTimeSec += dt;
-      for (const sp of allSprings) sp.step(dt);
+      for (let i = 0; i < allSprings.length; i++) {
+        const sp = allSprings[i];
+        if (!sp.isSettled()) sp.step(dt);
+      }
       if (declineT >= 0) { declineT += dt; if (declineT >= 0.46) declineT = -1; }
       if (coinGlintDelaySec >= 0) { coinGlintDelaySec -= dt; if (coinGlintDelaySec <= 0) { coinGlintDelaySec = -1; spCoinGlint.snap(0); spCoinGlint.set(1, 4.0, 0.98); } }
       stepSceneTimeline(dt * 1000);
@@ -4327,8 +4992,8 @@
     if (!busy) { rafId = null; lastTime = 0; }
     else rafId = requestAnimationFrame(tick);
   }
-  function wakeLoop() { if (rafId === null) { lastTime = 0; rafId = requestAnimationFrame(tick); } }
-  window.addEventListener('resize', () => { snapCardSize(); updateKeyboardViewport(); lastWebGLKey = ''; renderFrame(true); });
+  function wakeLoop() { if (reducedMotion) { if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; lastTime = 0; } applyReducedState(); return; } if (rafId === null) { lastTime = 0; rafId = requestAnimationFrame(tick); } }
+  window.addEventListener('resize', () => { snapCardSize(); if (sceneGL) sceneGL.resize(); updateKeyboardViewport(); lastWebGLKey = ''; lastD2Q = -1; lastD3Q = -1; renderFrame(true); });
 
   function startArrival() {
     if (reducedMotion || document.visibilityState === 'hidden') { spArrive.snap(1); renderFrame(true); return; }
@@ -4446,7 +5111,7 @@
     const vw = window.innerWidth;
     const scope = activeEl.querySelector(vw <= 760 ? '.sc-mobile' : '.sc-desktop');
     if (!scope) return [];
-    const selectors = ['.d2-left', '.d2-right', '.d3-left', '.d3-right', '.m-top', '.m-bot-left'];
+    const selectors = ['.d2-left', '.d2-right', '.d3-left', '.d3-right', '.sc-read', '.m-top', '.m-bot-left'];
     const out = [];
     for (const sel of selectors) {
       const el = scope.querySelector(sel);
@@ -4462,6 +5127,7 @@
     getState: () => ({
       cfg: R6_CFG,
       viewport: { w: window.innerWidth, h: window.innerHeight },
+      compScale,
       cardSize: { w: cardW, h: cardH, camD },
       flip: spFlip.x, target: logicalTargetFlip, worldDark: spWorldDark.x,
       tiltX: spTiltX.x, tiltY: spTiltY.x, ambX: spAmbX.x, ambY: spAmbY.x,
@@ -4586,6 +5252,27 @@
   };
 })();
 </script>
+
+  <div class="brand-wordmark" id="brandWordmark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="308 136 1200 248" preserveAspectRatio="xMaxYMax meet" overflow="visible" aria-label="Straddle" role="img" focusable="false">
+  <defs>
+    <linearGradient id="wmIntGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8E6"/>
+      <stop offset="48%" stop-color="#F4DFA8"/>
+      <stop offset="100%" stop-color="#D8B876"/>
+    </linearGradient>
+    <linearGradient id="wmIntGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3AEBA9"/>
+      <stop offset="52%" stop-color="#16A374"/>
+      <stop offset="100%" stop-color="#0F8A61"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(220, 96) scale(0.32)">
+    <path d="M512 136 L732 348 C745 360 743 381 728 393 L683 428 C672 437 656 436 646 426 L512 296 L378 426 C368 436 352 437 341 428 L296 393 C281 381 279 360 292 348 Z" fill="url(#wmIntGreen)"/>
+    <path d="M512 348 C572 412 734 552 734 656 C734 736 670 788 596 788 C565 788 540 776 527 758 C537 801 559 844 594 874 C600 880 596 892 586 892 L438 892 C428 892 424 880 430 874 C465 844 487 801 497 758 C484 776 459 788 428 788 C354 788 290 736 290 656 C290 552 452 412 512 348 Z" fill="url(#wmIntGold)"/>
+  </g>
+  <text x="580" y="346" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="250" font-weight="750" letter-spacing="-10.5" fill="url(#wmIntGold)">Straddle</text>
+</svg></div>
+</div>
 
   <div class="corner-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
   <defs>
