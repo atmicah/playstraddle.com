@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-booting">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -114,6 +114,20 @@
 
   html.is-debug-instant *, html.is-debug-instant body {
     transition: none !important;
+  }
+
+  /* Hold initial paint on pure cotton ground until layout, face image decode, and WebGL textures are composed */
+  html.is-booting .stage,
+  html.is-booting .scene-canvas,
+  html.is-booting .fallback-webbing,
+  html.is-booting .deconstructed-stage,
+  html.is-booting .left-proof,
+  html.is-booting .q-door,
+  html.is-booting .brand-wordmark,
+  html.is-booting .corner-mark {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 
   /* =========================================================================
@@ -2116,11 +2130,15 @@
     .sc-mobile  { display: none !important; }
     .corner-mark { display: none !important; }
 
-    /* Keep dark-side globals strictly hidden in locked front (cotton) gate state */
+    /* Keep dark-side globals and scene stage strictly hidden in locked front (cotton) gate state */
     body:not(.is-world-dark) .left-proof,
     body:not(.is-world-dark) .q-door,
-    body:not(.is-world-dark) .brand-wordmark {
+    body:not(.is-world-dark) .brand-wordmark,
+    body:not(.is-world-dark) .deconstructed-stage {
       display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
     }
 
     /* Locked front (cotton) phone state: centred card + full-size tap-ready slip gate */
@@ -2404,6 +2422,24 @@
     }
 
     /* Ambient breathing halos (Concept 2 — strictly decorative behind focal objects, never gating content) */
+    body.is-world-dark .composition-frame {
+      isolation: isolate;
+    }
+    body.is-world-dark .left-proof {
+      isolation: isolate;
+      overflow: clip;
+    }
+    body.is-world-dark .d2-left {
+      isolation: isolate;
+    }
+    body.is-world-dark .d2-head,
+    body.is-world-dark .d2-timeline {
+      position: relative;
+      z-index: 2;
+    }
+    body.is-world-dark .d2-dock {
+      z-index: 1;
+    }
     .p-halo-canvas {
       position: absolute;
       left: 50%;
@@ -2425,18 +2461,61 @@
     }
     .d3-right > *:not(.p-halo-canvas) {
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
     .d2-dock > .p-halo-canvas {
       width: 320px;
       height: 320px;
     }
-    .d2-dock > *:not(.p-halo-canvas) {
+    .d2-dock > *:not(.p-halo-canvas),
+    body.is-world-dark .left-proof > *:not(.p-halo-canvas) {
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
-    body:not(.is-world-dark) .p-halo-canvas {
+    body:not(.is-world-dark) .p-halo-canvas,
+    body:not(.is-phone-content-ready) .p-halo-canvas {
       display: none !important;
+    }
+
+    /* Hold phone dark editorial sections composed & hidden until obsidian wipe & card seat-glide settle */
+    body.is-world-dark:not(.is-phone-content-ready) .composition-frame::before {
+      opacity: 0 !important;
+      transition: none !important;
+    }
+    body.is-world-dark.is-phone-content-ready .composition-frame::before {
+      opacity: 1 !important;
+      transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    body.is-world-dark:not(.is-phone-content-ready) .left-proof,
+    body.is-world-dark:not(.is-phone-content-ready) .deconstructed-stage,
+    body.is-world-dark:not(.is-phone-content-ready) .q-door,
+    body.is-world-dark:not(.is-phone-content-ready) .brand-wordmark,
+    body.is-world-dark:not(.is-phone-content-ready) .p-course {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transition: none !important;
+    }
+    body.is-world-dark.is-phone-content-ready .left-proof,
+    body.is-world-dark.is-phone-content-ready .deconstructed-stage,
+    body.is-world-dark.is-phone-content-ready .q-door,
+    body.is-world-dark.is-phone-content-ready .brand-wordmark {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    body.is-world-dark.is-phone-content-ready .p-course {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: none !important;
+      transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    html.is-debug-instant body.is-world-dark.is-phone-content-ready .left-proof,
+    html.is-debug-instant body.is-world-dark.is-phone-content-ready .deconstructed-stage,
+    html.is-debug-instant body.is-world-dark.is-phone-content-ready .q-door,
+    html.is-debug-instant body.is-world-dark.is-phone-content-ready .brand-wordmark,
+    html.is-debug-instant body.is-world-dark.is-phone-content-ready .p-course {
+      transition: none !important;
     }
 
     /* 3D scroll-driven river card flip chamber (phone Scene Two only) */
@@ -2836,7 +2915,7 @@
     .d3-river-card-box .sc-card { width: 92px; height: 128px; font-size: 40px; }
   }
 </style>
-<noscript><style>.card-ply, .card-face--back, .reverso-slip, .deconstructed-stage, .fallback-webbing { display: none !important; } .card-face--front { transform: none !important; -webkit-transform: none !important; } .noscript-link { position: absolute; inset: 0; z-index: 10; display: block; }</style></noscript>
+<noscript><style>html.is-booting .stage { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; } .card-ply, .card-face--back, .reverso-slip, .deconstructed-stage, .fallback-webbing { display: none !important; } .card-face--front { transform: none !important; -webkit-transform: none !important; } .noscript-link { position: absolute; inset: 0; z-index: 10; display: block; }</style></noscript>
 </head>
 <body>
 
@@ -3288,6 +3367,119 @@
 
   <div class="sr-only" id="liveRegion" aria-live="polite"></div>
 </main>
+
+  <aside class="left-proof" id="leftProof" data-flank-global="proof" aria-hidden="true">
+    <div class="lp-head">
+      <span class="sc-eyebrow">Solver proof</span>
+      <span class="lp-scope">Flop protocol</span>
+    </div>
+    <div class="lp-hero">
+      <div class="lp-hero-lockup">
+        <span class="lp-num">57×</span>
+        <span class="lp-tag">Tighter</span>
+      </div>
+      <span class="lp-unit">% of pot in error</span>
+    </div>
+    <div class="lp-gauges">
+      <div>
+        <div class="lp-gmeta"><span>Published solver (flop)</span><strong>0.108%</strong></div>
+        <div class="lp-track"><div class="lp-bar lp-bar--ref"></div></div>
+      </div>
+      <div>
+        <div class="lp-gmeta lp-gmeta--straddle"><span>Straddle (flop)</span><strong>0.0019%</strong></div>
+        <div class="lp-track"><div class="lp-bar lp-bar--straddle"></div></div>
+      </div>
+    </div>
+    <div class="lp-lines">
+      <p>The leading published solver averages 0.108% of the pot in error.</p>
+      <p><strong>Straddle</strong> averages <strong>0.0019%</strong> of the pot in error.</p>
+      <p>That is about <strong>57 times tighter</strong> than 0.108% of the pot.</p>
+    </div>
+  </aside>
+
+  <aside class="q-door" id="quadrantDoor" data-quadrant-global="door" aria-hidden="true">
+    <div class="q-door-head">
+      <span class="q-door-eyebrow">The invitation</span>
+      <span class="q-door-code"><span class="q-door-diamond" aria-hidden="true"></span><span id="qDoorName">BUTTON</span></span>
+    </div>
+    <p class="q-door-line" id="qDoorLine">Friends and family. Play with friends online.</p>
+    <button type="button" class="q-door-cue" aria-label="Back to top: scan the card or tap the gold seal for TestFlight" tabindex="-1">
+      <svg class="q-door-arrow" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5H1.5"/><path d="M5.5 1.2L1.5 5l4 3.8"/></svg>
+      <span>Scan the card or tap the gold seal for TestFlight</span>
+    </button>
+    <div class="q-door-foot">
+      <span class="q-door-meta">Private TestFlight</span>
+    </div>
+  </aside>
+
+  <div class="brand-wordmark" id="brandWordmark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="308 136 1200 248" preserveAspectRatio="xMinYMax meet" overflow="visible" aria-label="Straddle" role="img" focusable="false">
+  <defs>
+    <linearGradient id="wmIntGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8E6"/>
+      <stop offset="48%" stop-color="#F4DFA8"/>
+      <stop offset="100%" stop-color="#D8B876"/>
+    </linearGradient>
+    <linearGradient id="wmIntGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3AEBA9"/>
+      <stop offset="52%" stop-color="#16A374"/>
+      <stop offset="100%" stop-color="#0F8A61"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(220, 96) scale(0.32)">
+    <path d="M512 136 L732 348 C745 360 743 381 728 393 L683 428 C672 437 656 436 646 426 L512 296 L378 426 C368 436 352 437 341 428 L296 393 C281 381 279 360 292 348 Z" fill="url(#wmIntGreen)"/>
+    <path d="M512 348 C572 412 734 552 734 656 C734 736 670 788 596 788 C565 788 540 776 527 758 C537 801 559 844 594 874 C600 880 596 892 586 892 L438 892 C428 892 424 880 430 874 C465 844 487 801 497 758 C484 776 459 788 428 788 C354 788 290 736 290 656 C290 552 452 412 512 348 Z" fill="url(#wmIntGold)"/>
+  </g>
+  <text x="580" y="346" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="250" font-weight="750" letter-spacing="-10.5" fill="url(#wmIntGold)">Straddle</text>
+</svg></div>
+</div>
+
+  <div class="corner-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="feltGrad" cx="50%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#11382B"/>
+      <stop offset="56%" stop-color="#0A231B"/>
+      <stop offset="100%" stop-color="#061611"/>
+    </radialGradient>
+    <linearGradient id="emeraldCrown" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#109A6B"/>
+    </linearGradient>
+    <linearGradient id="ivorySpade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E7EFEA"/>
+    </linearGradient>
+    <filter id="softElev" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020B08" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+
+  
+  <rect width="1024" height="1024" fill="url(#feltGrad)"/>
+
+  
+  <rect x="44" y="44" width="936" height="936" rx="190" fill="none" stroke="#6EE7B7" stroke-opacity="0.09" stroke-width="3"/>
+
+  <g filter="url(#softElev)">
+    
+    <path d="M512 162 L714 356 C726 368 724 388 710 399 L668 432 C658 440 643 439 633 430 L512 312 L391 430 C381 439 366 440 356 432 L314 399 C300 388 298 368 310 356 Z"
+          fill="url(#emeraldCrown)"/>
+
+    
+    <path d="M512 362
+             C568 422 718 552 718 650
+             C718 725 659 774 590 774
+             C561 774 538 763 526 746
+             C535 786 556 826 588 854
+             C594 860 590 870 581 870
+             L443 870
+             C434 870 430 860 436 854
+             C468 826 489 786 498 746
+             C486 763 463 774 434 774
+             C365 774 306 725 306 650
+             C306 552 456 422 512 362 Z"
+          fill="url(#ivorySpade)"/>
+  </g>
+</svg></div>
 
 <script>
 (() => {
@@ -4699,6 +4891,7 @@
       uploadFront: (el) => uploadTex(frontTex, el, 'front'),
       uploadBack: (el) => uploadTex(backTex, el, 'back'),
       isReady: () => hasFront,
+      isBackReady: () => hasBack,
       draw(st) {
         gpuDrawCount++;
         const vw = cachedVw, vh = cachedVh;
@@ -4923,11 +5116,14 @@
   const spHaloSweep     = new Spring(0, 3.6, 0.98);
   const spCoinPulse     = new Spring(0, 9.0, 0.96);
   const spWorldDark     = new Spring(0, 4.8, 0.92);
+  const spPhoneSeatX    = new Spring(0, 14.0, 0.94);
+  const spPhoneSeatY    = new Spring(0, 14.0, 0.94);
 
   const allSprings = [
     spFlip, spSlideX, spLoft, spPitchFlourish, spTiltX, spTiltY, spRollZ, spPress, spHover,
     spArrive, spAmbX, spAmbY, spBend, spPeel, spGate, spKbdY, spKbdScale,
-    spKeyPulse, spUnlockSurge, spCoinHover, spCoinPress, spCoinGlint, spHaloSweep, spCoinPulse, spWorldDark
+    spKeyPulse, spUnlockSurge, spCoinHover, spCoinPress, spCoinGlint, spHaloSweep, spCoinPulse, spWorldDark,
+    spPhoneSeatX, spPhoneSeatY
   ];
 
   // Scene Rotation State Machine (D2 first -> 8s still dwell -> 1.15s cross-dissolve -> D3 -> 8s still dwell -> D2 ...)
@@ -4949,7 +5145,11 @@
   let lastMoveX = 0, lastMoveY = 0, lastMoveT = 0;
   let dragMode = null, dragStartFlip = 0, bendAngle = 0, peelCornerX = 0.75, peelCornerY = -1.0, history = [];
   let gyroSamples = [], gyroBaseGamma = null, gyroBaseBeta = null;
-  let worldDarkClassOn = false, simTimeSec = 0;
+  let worldDarkClassOn = false, phoneContentReady = false, bootRevealed = false, simTimeSec = 0;
+  let resolveFrontReady, resolveBackReady;
+  const frontReadyPromise = new Promise((res) => { resolveFrontReady = res; });
+  const backReadyPromise = new Promise((res) => { resolveBackReady = res; });
+  const darkReadyPromise = Promise.all([frontReadyPromise, backReadyPromise]);
 
   function isShowingBack(deg) { const norm = ((deg % 360) + 360) % 360; return norm > 90 && norm < 270; }
   function angleFromFront(deg) { const norm = ((deg % 360) + 360) % 360; return 180 - Math.abs(norm - 180); }
@@ -5247,13 +5447,15 @@
     }
 
     // Strict cotton purity: zero scene pixels or visible text nodes on cotton!
-    if (wDark <= 0.012) {
+    // On phone, NEVER activate #deconstructedStage before body.is-world-dark switches layout to the dark grid.
+    if (wDark <= 0.012 || (isPhone && !worldDarkClassOn)) {
       if (deconstructedStage.classList.contains('is-active')) {
         deconstructedStage.classList.remove('is-active');
         deconstructedStage.style.clipPath = '';
         deconstructedStage.style.webkitClipPath = '';
         sceneD2El.style.opacity = '0'; sceneD2El.style.visibility = 'hidden';
         sceneD3El.style.opacity = '0'; sceneD3El.style.visibility = 'hidden';
+        lastD2Vis = 'h'; lastD3Vis = 'h';
         lastStageClipKey = '';
       }
       return;
@@ -5378,13 +5580,34 @@
     }
   }
 
+  function setPhoneContentReady(ready) {
+    const next = !!(ready && isPhone && worldDarkClassOn);
+    if (next === phoneContentReady) return;
+    phoneContentReady = next;
+    document.body.classList.toggle('is-phone-content-ready', next);
+    if (next) {
+      phoneMeasuredScene = '';
+      measurePhoneSpine();
+      drawPhoneSpine();
+      startPhoneHalos();
+    } else {
+      stopPhoneHalos();
+    }
+  }
+
   function setWorldDarkDOM(dark) {
     if (dark === worldDarkClassOn) return;
     worldDarkClassOn = dark;
+    if (!dark) {
+      phoneContentReady = false;
+      document.body.classList.remove('is-phone-content-ready');
+    }
     document.body.classList.toggle('is-world-dark', dark);
     if (isPhone) {
       if (!dark) {
         document.body.classList.remove('is-phone-scene-d3');
+        window.scrollTo(0, 0);
+      } else {
         window.scrollTo(0, 0);
       }
       lastWebGLKey = '';
@@ -5520,11 +5743,18 @@
     }, 150);
 
     window.setTimeout(() => {
-      gateSlip.classList.remove('is-open', 'is-accepted', 'is-focused');
-      gateSlip.setAttribute('aria-hidden', 'true');
-      gateInput.value = ''; syncSlipDisplay();
-      gateAccepting = false;
-      commitFlipTo(180, 0, 0.28, activeWave);
+      darkReadyPromise.then(() => {
+        if (isPhone) {
+          syncPhoneAmountMarks(true);
+          ensurePhoneRiverFlip(true);
+          bindPhoneButtons();
+        }
+        gateSlip.classList.remove('is-open', 'is-accepted', 'is-focused');
+        gateSlip.setAttribute('aria-hidden', 'true');
+        gateInput.value = ''; syncSlipDisplay();
+        gateAccepting = false;
+        commitFlipTo(180, 0, 0.28, activeWave);
+      });
     }, 280);
   }
 
@@ -5616,8 +5846,29 @@
     spBend.set(0, 13.5, 0.83);
     if (isFullTurn) spBend.v += dir * 8.2;
 
-    spWorldDark.set(goingBack ? 1 : 0, goingBack ? 4.6 : 6.2, goingBack ? 0.90 : 0.94);
-    if (goingBack && isFullTurn) spWorldDark.v = Math.max(spWorldDark.v, 1.45);
+    if (isPhone && !goingBack && worldDarkClassOn) {
+      // Dark -> Cream transfer on phone: hide dark editorial sections and return card smoothly to center BEFORE cream returns
+      const oldR = stage.getBoundingClientRect();
+      const oldCx = oldR.left + oldR.width * 0.5;
+      const oldCy = oldR.top + oldR.height * 0.5;
+      setPhoneContentReady(false);
+      setWorldDarkDOM(false);
+      const newR = stage.getBoundingClientRect();
+      const newCx = newR.left + newR.width * 0.5;
+      const newCy = newR.top + newR.height * 0.5;
+      spPhoneSeatX.snap(oldCx - newCx);
+      spPhoneSeatY.snap(oldCy - newCy);
+      spPhoneSeatX.set(0, 12.5, 0.94);
+      spPhoneSeatY.set(0, 12.5, 0.94);
+    }
+
+    if (isPhone && goingBack) {
+      spWorldDark.set(1, 5.4, 0.90);
+      if (isFullTurn) spWorldDark.v = Math.max(spWorldDark.v, 2.0);
+    } else {
+      spWorldDark.set(goingBack ? 1 : 0, goingBack ? 4.6 : 6.2, goingBack ? 0.90 : 0.94);
+      if (goingBack && isFullTurn) spWorldDark.v = Math.max(spWorldDark.v, 1.45);
+    }
 
     if (goingBack) {
       // Every unlock / flip to black restarts cleanly at Direction 2!
@@ -5908,8 +6159,51 @@
       hasAwakenedCoin = true; triggerCoinAwakening();
     }
 
-    const wDark = clamp(spWorldDark.x, 0, 1);
-    setWorldDarkDOM(wDark > 0.45);
+    let wDark = clamp(spWorldDark.x, 0, 1);
+    if (!isPhone) {
+      setWorldDarkDOM(wDark > 0.45);
+    } else if (!worldDarkClassOn) {
+      const readyToEnterDark = (manualDebugOverride && wDark > 0.45)
+        || (isShowingBack(logicalTargetFlip) && wDark >= 0.97 && Math.abs(flipDeg - logicalTargetFlip) < 2.5);
+      if (readyToEnterDark) {
+        if (!manualDebugOverride) {
+          // Entire viewport is already 100% velvet obsidian while centered; lock wDark=1 so seat glide never exposes cream
+          spWorldDark.snap(1);
+          wDark = 1;
+        }
+        const oldR = stage.getBoundingClientRect();
+        const oldCx = oldR.left + oldR.width * 0.5;
+        const oldCy = oldR.top + oldR.height * 0.5;
+        setWorldDarkDOM(true);
+        // Activate #deconstructedStage in the dark grid immediately (kept invisible via opacity:0 until seat settles)
+        renderScenes(vw, vh, wDark);
+        const newR = stage.getBoundingClientRect();
+        const newCx = newR.left + newR.width * 0.5;
+        const newCy = newR.top + newR.height * 0.5;
+        if (manualDebugOverride || reducedMotion) {
+          spPhoneSeatX.snap(0);
+          spPhoneSeatY.snap(0);
+          setPhoneContentReady(true);
+        } else {
+          spPhoneSeatX.snap(oldCx - newCx);
+          spPhoneSeatY.snap(oldCy - newCy);
+          spPhoneSeatX.set(0, 14.0, 0.94);
+          spPhoneSeatY.set(0, 14.0, 0.94);
+          setPhoneContentReady(false);
+        }
+      }
+    } else {
+      if (!manualDebugOverride && wDark < 0.95) {
+        setPhoneContentReady(false);
+        if (wDark < 0.45) setWorldDarkDOM(false);
+      } else if (!phoneContentReady) {
+        if (manualDebugOverride || Math.hypot(spPhoneSeatX.x, spPhoneSeatY.x) < 1.8) {
+          spPhoneSeatX.snap(0);
+          spPhoneSeatY.snap(0);
+          setPhoneContentReady(true);
+        }
+      }
+    }
 
     const faceSign = backNow ? -1 : 1;
     const optYaw = spTiltY.x * faceSign, optPitch = pitch;
@@ -5949,8 +6243,8 @@
         glSlideTotal = 0;
         glOffsetY = -(vh + cardH);
       } else {
-        glSlideTotal = (sr.left + sr.width * 0.5 - vw * 0.5) + spSlideX.x;
-        glOffsetY = sr.top + sr.height * 0.5 - vh * 0.5;
+        glSlideTotal = (sr.left + sr.width * 0.5 - vw * 0.5) + spSlideX.x + spPhoneSeatX.x;
+        glOffsetY = (sr.top + sr.height * 0.5 - vh * 0.5) + spPhoneSeatY.x;
       }
     }
 
@@ -5990,7 +6284,8 @@
 
     // Fix 1: Resting front face stays 100% untouched native PNG (zero breathing light wash!)
     const isFlatFrontRest = !backNow && wDark < 0.002 && sinF < 0.001 && tiltEnergy < 0.002 && Math.abs(1 - arr) < 0.001
-      && spHover.x < 0.002 && spPress.x < 0.002 && spPeel.x < 0.002 && spUnlockSurge.x < 0.002 && declineT < 0;
+      && spHover.x < 0.002 && spPress.x < 0.002 && spPeel.x < 0.002 && spUnlockSurge.x < 0.002 && declineT < 0
+      && Math.abs(spPhoneSeatX.x) < 0.5 && Math.abs(spPhoneSeatY.x) < 0.5;
 
     // Fix 6: Black outer stock edge blend (0 on front face, 1 on back & mid-turn >= 125 deg)
     const backEdge = smoothstep(70, 125, angleFromFront(flipDeg));
@@ -6056,9 +6351,13 @@
 
   function applyReducedState() {
     clearDwellTimer();
+    document.documentElement.classList.remove('is-booting');
+    bootRevealed = true;
     const back = isShowingBack(logicalTargetFlip);
     isBackFacing = back;
+    spPhoneSeatX.snap(0); spPhoneSeatY.snap(0);
     setWorldDarkDOM(back);
+    if (isPhone) setPhoneContentReady(back);
     stage.style.transform = gateIsOpen ? 'translate3d(0, -33px, 0)' : '';
     card.style.transform = ''; frontFace.style.visibility = ''; backFace.style.visibility = '';
     renderScenes(window.innerWidth, window.innerHeight, back ? 1 : 0);
@@ -6082,7 +6381,8 @@
     renderFrame(false);
     // Fix 5 (Strict Stillness): rAF loop STOPS completely during every settled dwell (ZERO idle GPU frames!)
     const sceneAnimating = !reducedMotion && !manualDebugOverride && (scenePhase === 'arriving' || scenePhase === 'transitioning');
-    const busy = sceneAnimating || pointerActive || declineT >= 0 || coinGlintDelaySec >= 0 || !allSprings.every(sp => sp.isSettled());
+    const phoneRevealing = isPhone && worldDarkClassOn && !phoneContentReady;
+    const busy = sceneAnimating || phoneRevealing || pointerActive || declineT >= 0 || coinGlintDelaySec >= 0 || !allSprings.every(sp => sp.isSettled());
     if (!busy) { rafId = null; lastTime = 0; }
     else rafId = requestAnimationFrame(tick);
   }
@@ -6325,10 +6625,10 @@
   function ensurePhoneHalos(active) {
     if (active && phoneHaloItems.length === 0) {
       const mounts = [
-        { parent: stage, palette: 'gold', size: 376, offset: 0.0 },
-        { parent: sceneD3El.querySelector('.sc-desktop .d3-right'), palette: 'mint', size: 332, offset: 0.45 },
-        { parent: sceneD2El.querySelector('.sc-desktop .d2-dock'), palette: 'mint', size: 320, offset: 0.45 },
-        { parent: document.getElementById('leftProof'), palette: 'proof', size: 332, offset: 0.90 }
+        { parent: stage, palette: 'gold', size: 376, offset: 0.0, isCardHalo: true },
+        { parent: sceneD3El.querySelector('.sc-desktop .d3-right'), palette: 'mint', size: 332, offset: 0.45, isCardHalo: false },
+        { parent: sceneD2El.querySelector('.sc-desktop .d2-dock'), palette: 'mint', size: 320, offset: 0.45, isCardHalo: false },
+        { parent: document.getElementById('leftProof'), palette: 'proof', size: 332, offset: 0.90, isCardHalo: false }
       ];
       for (const m of mounts) {
         if (!m.parent) continue;
@@ -6337,12 +6637,26 @@
         cv.width = m.size; cv.height = m.size;
         cv.setAttribute('aria-hidden', 'true');
         m.parent.insertBefore(cv, m.parent.firstChild);
-        phoneHaloItems.push({ cv, ctx: cv.getContext('2d'), palette: m.palette, offset: m.offset });
+        phoneHaloItems.push({ cv, ctx: cv.getContext('2d'), parent: m.parent, palette: m.palette, offset: m.offset, isCardHalo: m.isCardHalo });
       }
     } else if (!active && phoneHaloItems.length > 0) {
       for (const it of phoneHaloItems) it.cv.remove();
       phoneHaloItems = [];
     }
+  }
+
+  function roundedRectPath(ctx, x, y, w, h, rx, ry) {
+    ctx.beginPath();
+    ctx.moveTo(x + rx, y);
+    ctx.lineTo(x + w - rx, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + ry);
+    ctx.lineTo(x + w, y + h - ry);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rx, y + h);
+    ctx.lineTo(x + rx, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - ry);
+    ctx.lineTo(x, y + ry);
+    ctx.quadraticCurveTo(x, y, x + rx, y);
+    ctx.closePath();
   }
 
   function drawPhoneHaloCanvas(it, tSec) {
@@ -6361,9 +6675,31 @@
     const colPrefix = (PHONE_HALO_PALETTES[it.palette] || PHONE_HALO_PALETTES.gold)[form];
     const rScale = (0.84 + 0.22 * (u < 0.56 ? smoothstep(0, 0.50, u) : (1.0 + 0.12 * smoothstep(0.56, 0.88, u)))) * sc;
 
+    // Floor-matched atmospheric register so open-ground text stays crisp and never reads through glare
+    const strokeAlpha = it.isCardHalo ? (amp * 0.16) : (amp * 0.055);
+    const gradInner   = it.isCardHalo ? (amp * 0.11) : (amp * 0.075);
+    const gradMid     = it.isCardHalo ? (amp * 0.05) : (amp * 0.032);
+
+    ctx.save();
+    if (!it.isCardHalo && it.parent) {
+      // Clip halo cleanly inside its parent section bounds so it never bleeds over sibling headings
+      const pr = it.parent.getBoundingClientRect();
+      if (pr.width > 0 && pr.height > 0) {
+        const sx = w / r.width, sy = h / r.height;
+        const cl = Math.max(0, (pr.left - r.left) * sx);
+        const ct = Math.max(0, (pr.top - r.top) * sy);
+        const cr = Math.min(w, (pr.right - r.left) * sx);
+        const cb = Math.min(h, (pr.bottom - r.top) * sy);
+        if (cr <= cl || cb <= ct) { ctx.restore(); return; }
+        ctx.beginPath();
+        ctx.rect(cl, ct, cr - cl, cb - ct);
+        ctx.clip();
+      }
+    }
+
     const grad = ctx.createRadialGradient(cx, cy, 10 * sc, cx, cy, 180 * rScale);
-    grad.addColorStop(0, colPrefix + (amp * 0.18).toFixed(3) + ')');
-    grad.addColorStop(0.55, colPrefix + (amp * 0.08).toFixed(3) + ')');
+    grad.addColorStop(0, colPrefix + gradInner.toFixed(3) + ')');
+    grad.addColorStop(0.55, colPrefix + gradMid.toFixed(3) + ')');
     grad.addColorStop(1, colPrefix + '0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
@@ -6371,7 +6707,7 @@
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate((u - 0.45) * 0.22 * (form === 1 ? -1 : 1));
-    ctx.strokeStyle = colPrefix + (amp * 0.44).toFixed(3) + ')';
+    ctx.strokeStyle = colPrefix + strokeAlpha.toFixed(3) + ')';
     if (form === 0) {
       for (const rad of [96, 134, 162]) {
         ctx.lineWidth = rad === 134 ? 1.15 : 0.75;
@@ -6419,10 +6755,29 @@
       }
     }
     ctx.restore();
+
+    // Exclude the opaque 3D card face from #stage's halo so the weave/halo NEVER paints over QR card art
+    if (it.isCardHalo && it.parent) {
+      const sr = it.parent.getBoundingClientRect();
+      if (sr.width > 0 && sr.height > 0) {
+        const sx = w / r.width, sy = h / r.height;
+        const pad = 2;
+        const bx = (sr.left - r.left) * sx - pad;
+        const by = (sr.top - r.top) * sy - pad;
+        const bw = sr.width * sx + pad * 2;
+        const bh = sr.height * sy + pad * 2;
+        ctx.globalCompositeOperation = 'destination-out';
+        roundedRectPath(ctx, bx, by, bw, bh, bw * 0.055, bh * 0.04125);
+        ctx.fillStyle = '#000';
+        ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    }
+    ctx.restore();
   }
 
   function stepPhoneHalos(now) {
-    if (!isPhone || !worldDarkClassOn || reducedMotion) {
+    if (!isPhone || !worldDarkClassOn || !phoneContentReady || reducedMotion) {
       phoneHaloRaf = null;
       return;
     }
@@ -6442,7 +6797,7 @@
   }
 
   function startPhoneHalos() {
-    if (!isPhone || !worldDarkClassOn) return;
+    if (!isPhone || !worldDarkClassOn || !phoneContentReady) return;
     ensurePhoneHalos(true);
     if (reducedMotion) {
       for (const it of phoneHaloItems) drawPhoneHaloCanvas(it, 0);
@@ -6531,9 +6886,11 @@
     if (dark) {
       document.body.classList.toggle('is-phone-scene-d3', activeScene === 'd3');
       ensurePhoneCourseDOM(true);
-      measurePhoneSpine();
-      drawPhoneSpine();
-      startPhoneHalos();
+      if (phoneContentReady) {
+        measurePhoneSpine();
+        drawPhoneSpine();
+        startPhoneHalos();
+      }
     } else {
       stopPhoneHalos();
       if (phoneCourse) phoneCourse.classList.remove('is-ready');
@@ -6546,10 +6903,14 @@
       ensurePhoneRiverFlip(true);
       bindPhoneButtons();
       if (worldDarkClassOn) {
-        phoneMeasuredScene = '';
-        measurePhoneSpine();
-        drawPhoneSpine();
-        startPhoneHalos();
+        if (!phoneContentReady && spWorldDark.x >= 0.99 && Math.hypot(spPhoneSeatX.x, spPhoneSeatY.x) < 1.8) {
+          setPhoneContentReady(true);
+        } else if (phoneContentReady) {
+          phoneMeasuredScene = '';
+          measurePhoneSpine();
+          drawPhoneSpine();
+          startPhoneHalos();
+        }
       }
     } else {
       syncPhoneWorld(false);
@@ -6557,7 +6918,7 @@
   }
   syncPhoneResize();
   window.addEventListener('DOMContentLoaded', () => {
-    if (isPhone && worldDarkClassOn) {
+    if (isPhone && worldDarkClassOn && phoneContentReady) {
       phoneMeasuredScene = '';
       ensurePhoneHalos(false);
       ensurePhoneHalos(true);
@@ -6577,8 +6938,11 @@
   function setDebug(opts = {}) {
     manualDebugOverride = true;
     clearDwellTimer();
+    document.documentElement.classList.remove('is-booting');
+    bootRevealed = true;
     document.documentElement.classList.add('is-debug-instant');
     spArrive.snap(1);
+    spPhoneSeatX.snap(0); spPhoneSeatY.snap(0);
     const angle = opts.angle || 0;
     spFlip.snap(angle); logicalTargetFlip = Math.round(angle / 180) * 180;
     if (opts.unlocked !== undefined) isUnlocked = !!opts.unlocked;
@@ -6637,20 +7001,91 @@
     renderFrame(true);
   }
 
-  function uploadFrontTex() {
-    if (sceneGL && faceImg.complete && faceImg.naturalWidth > 0) { sceneGL.uploadFront(faceImg); lastWebGLKey = ''; renderFrame(true); wakeLoop(); }
+  let frontReadyDone = false, backReadyDone = false;
+  function markFrontReady() {
+    if (frontReadyDone) return;
+    frontReadyDone = true;
+    resolveFrontReady();
   }
-  uploadFrontTex();
-  faceImg.addEventListener('load', uploadFrontTex, { once: true });
+  function markBackReady() {
+    if (backReadyDone) return;
+    backReadyDone = true;
+    resolveBackReady();
+  }
+
+  function finishFrontUpload() {
+    if (sceneGL && faceImg.complete && faceImg.naturalWidth > 0) {
+      sceneGL.uploadFront(faceImg);
+      lastWebGLKey = '';
+    }
+    markFrontReady();
+  }
+  function prepareFrontFace() {
+    const onDecoded = () => finishFrontUpload();
+    if (faceImg.complete && faceImg.naturalWidth > 0) {
+      if (typeof faceImg.decode === 'function') {
+        faceImg.decode().then(onDecoded, onDecoded);
+      } else {
+        onDecoded();
+      }
+    } else {
+      faceImg.addEventListener('load', () => {
+        if (typeof faceImg.decode === 'function') {
+          faceImg.decode().then(onDecoded, onDecoded);
+        } else {
+          onDecoded();
+        }
+      }, { once: true });
+      faceImg.addEventListener('error', onDecoded, { once: true });
+    }
+  }
+  prepareFrontFace();
 
   if (sceneGL) {
     const backImg = new Image();
-    backImg.onload = () => {
-      const off = document.createElement('canvas'); off.width = 2400; off.height = 3200;
-      const ctx = off.getContext('2d'); ctx.drawImage(backImg, 0, 0, 2400, 3200);
-      sceneGL.uploadBack(off); lastWebGLKey = ''; renderFrame(true); wakeLoop();
+    const uploadBackCanvas = () => {
+      try {
+        const off = document.createElement('canvas'); off.width = 2400; off.height = 3200;
+        const ctx = off.getContext('2d'); ctx.drawImage(backImg, 0, 0, 2400, 3200);
+        sceneGL.uploadBack(off); lastWebGLKey = '';
+        if (bootRevealed) { renderFrame(true); wakeLoop(); }
+      } catch (_) {}
+      markBackReady();
     };
+    backImg.onload = () => {
+      if (typeof backImg.decode === 'function') {
+        backImg.decode().then(uploadBackCanvas, uploadBackCanvas);
+      } else {
+        uploadBackCanvas();
+      }
+    };
+    backImg.onerror = () => markBackReady();
     backImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(fullBackForWebGL);
+    window.setTimeout(markBackReady, 2500);
+  } else {
+    markBackReady();
+  }
+
+  const fontsReadyPromise = (document.fonts && document.fonts.ready)
+    ? Promise.race([document.fonts.ready, new Promise((r) => window.setTimeout(r, 1000))])
+    : Promise.resolve();
+
+  function revealBoot() {
+    if (bootRevealed) return;
+    bootRevealed = true;
+    snapCardSize();
+    if (sceneGL) sceneGL.resize();
+    if (isPhone) {
+      syncPhoneAmountMarks(true);
+      ensurePhoneRiverFlip(true);
+      bindPhoneButtons();
+    }
+    lastWebGLKey = '';
+    renderFrame(true);
+    requestAnimationFrame(() => {
+      document.documentElement.classList.remove('is-booting');
+      startArrival();
+    });
   }
 
   const params = new URLSearchParams(window.location.search);
@@ -6675,7 +7110,7 @@
       unlocked: params.get('unlocked') === '1'
     });
   } else {
-    if (faceImg.complete) startArrival(); else { renderFrame(true); faceImg.addEventListener('load', startArrival, { once: true }); }
+    Promise.all([darkReadyPromise, fontsReadyPromise]).then(revealBoot);
   }
 
   function getVisibleSceneBounds() {
@@ -6705,6 +7140,7 @@
       bend: spBend.x, peel: spPeel.x,
       gateOpen: gateIsOpen, unlocked: isUnlocked, wave: activeWave ? activeWave.wave : null,
       isBack: isBackFacing, reducedMotion, webglScene: !!sceneGL,
+      bootRevealed, backTexReady: sceneGL ? sceneGL.isBackReady() : true, phoneContentReady,
       activeScene, scenePhase, sceneAnimElapsedMs: Number(sceneAnimElapsedMs.toFixed(1)),
       sceneDwellElapsedMs: Number(sceneDwellElapsedMs.toFixed(1)),
       gpuDrawCount, rafActive: rafId !== null,
@@ -6744,7 +7180,8 @@
       document.documentElement.classList.remove('is-debug-instant');
       if (isBackFacing && scenePhase === 'dwelling') armDwellTimer();
       const sceneAnimating = !reducedMotion && (scenePhase === 'arriving' || scenePhase === 'transitioning');
-      const busy = sceneAnimating || pointerActive || declineT >= 0 || coinGlintDelaySec >= 0 || !allSprings.every(sp => sp.isSettled());
+      const phoneRevealing = isPhone && worldDarkClassOn && !phoneContentReady;
+      const busy = sceneAnimating || phoneRevealing || pointerActive || declineT >= 0 || coinGlintDelaySec >= 0 || !allSprings.every(sp => sp.isSettled());
       if (busy) wakeLoop();
       else if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; lastTime = 0; }
     },
@@ -6763,6 +7200,9 @@
         if (coinGlintDelaySec >= 0) { coinGlintDelaySec -= dt; if (coinGlintDelaySec <= 0) { coinGlintDelaySec = -1; spCoinGlint.snap(0); spCoinGlint.set(1, 4.0, 0.98); } }
         const backStep = isShowingBack(spFlip.x);
         if (backStep !== isBackFacing) { isBackFacing = backStep; updateAccessibility(backStep); }
+        if (isPhone && !worldDarkClassOn && isShowingBack(logicalTargetFlip) && spWorldDark.x >= 0.97 && Math.abs(spFlip.x - logicalTargetFlip) < 2.5) {
+          renderFrame(false);
+        }
         if (!reducedMotion && isBackFacing && isShowingBack(logicalTargetFlip)) {
           if (scenePhase === 'arriving' || scenePhase === 'transitioning') {
             stepSceneTimeline(dtMs);
@@ -6780,7 +7220,8 @@
       }
       renderFrame(false);
       const sceneAnimating = !reducedMotion && (scenePhase === 'arriving' || scenePhase === 'transitioning');
-      const busy = sceneAnimating || pointerActive || declineT >= 0 || coinGlintDelaySec >= 0 || !allSprings.every(sp => sp.isSettled());
+      const phoneRevealing = isPhone && worldDarkClassOn && !phoneContentReady;
+      const busy = sceneAnimating || phoneRevealing || pointerActive || declineT >= 0 || coinGlintDelaySec >= 0 || !allSprings.every(sp => sp.isSettled());
       if (!busy && rafId !== null) { cancelAnimationFrame(rafId); rafId = null; lastTime = 0; }
       manualDebugOverride = prevOverride;
     },
@@ -6831,119 +7272,6 @@
   };
 })();
 </script>
-
-  <aside class="left-proof" id="leftProof" data-flank-global="proof" aria-hidden="true">
-    <div class="lp-head">
-      <span class="sc-eyebrow">Solver proof</span>
-      <span class="lp-scope">Flop protocol</span>
-    </div>
-    <div class="lp-hero">
-      <div class="lp-hero-lockup">
-        <span class="lp-num">57×</span>
-        <span class="lp-tag">Tighter</span>
-      </div>
-      <span class="lp-unit">% of pot in error</span>
-    </div>
-    <div class="lp-gauges">
-      <div>
-        <div class="lp-gmeta"><span>Published solver (flop)</span><strong>0.108%</strong></div>
-        <div class="lp-track"><div class="lp-bar lp-bar--ref"></div></div>
-      </div>
-      <div>
-        <div class="lp-gmeta lp-gmeta--straddle"><span>Straddle (flop)</span><strong>0.0019%</strong></div>
-        <div class="lp-track"><div class="lp-bar lp-bar--straddle"></div></div>
-      </div>
-    </div>
-    <div class="lp-lines">
-      <p>The leading published solver averages 0.108% of the pot in error.</p>
-      <p><strong>Straddle</strong> averages <strong>0.0019%</strong> of the pot in error.</p>
-      <p>That is about <strong>57 times tighter</strong> than 0.108% of the pot.</p>
-    </div>
-  </aside>
-
-  <aside class="q-door" id="quadrantDoor" data-quadrant-global="door" aria-hidden="true">
-    <div class="q-door-head">
-      <span class="q-door-eyebrow">The invitation</span>
-      <span class="q-door-code"><span class="q-door-diamond" aria-hidden="true"></span><span id="qDoorName">BUTTON</span></span>
-    </div>
-    <p class="q-door-line" id="qDoorLine">Friends and family. Play with friends online.</p>
-    <button type="button" class="q-door-cue" aria-label="Back to top: scan the card or tap the gold seal for TestFlight" tabindex="-1">
-      <svg class="q-door-arrow" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5H1.5"/><path d="M5.5 1.2L1.5 5l4 3.8"/></svg>
-      <span>Scan the card or tap the gold seal for TestFlight</span>
-    </button>
-    <div class="q-door-foot">
-      <span class="q-door-meta">Private TestFlight</span>
-    </div>
-  </aside>
-
-  <div class="brand-wordmark" id="brandWordmark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="308 136 1200 248" preserveAspectRatio="xMinYMax meet" overflow="visible" aria-label="Straddle" role="img" focusable="false">
-  <defs>
-    <linearGradient id="wmIntGold" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFF8E6"/>
-      <stop offset="48%" stop-color="#F4DFA8"/>
-      <stop offset="100%" stop-color="#D8B876"/>
-    </linearGradient>
-    <linearGradient id="wmIntGreen" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#3AEBA9"/>
-      <stop offset="52%" stop-color="#16A374"/>
-      <stop offset="100%" stop-color="#0F8A61"/>
-    </linearGradient>
-  </defs>
-  <g transform="translate(220, 96) scale(0.32)">
-    <path d="M512 136 L732 348 C745 360 743 381 728 393 L683 428 C672 437 656 436 646 426 L512 296 L378 426 C368 436 352 437 341 428 L296 393 C281 381 279 360 292 348 Z" fill="url(#wmIntGreen)"/>
-    <path d="M512 348 C572 412 734 552 734 656 C734 736 670 788 596 788 C565 788 540 776 527 758 C537 801 559 844 594 874 C600 880 596 892 586 892 L438 892 C428 892 424 880 430 874 C465 844 487 801 497 758 C484 776 459 788 428 788 C354 788 290 736 290 656 C290 552 452 412 512 348 Z" fill="url(#wmIntGold)"/>
-  </g>
-  <text x="580" y="346" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="250" font-weight="750" letter-spacing="-10.5" fill="url(#wmIntGold)">Straddle</text>
-</svg></div>
-</div>
-
-  <div class="corner-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
-  <defs>
-    <radialGradient id="feltGrad" cx="50%" cy="32%" r="78%">
-      <stop offset="0%" stop-color="#11382B"/>
-      <stop offset="56%" stop-color="#0A231B"/>
-      <stop offset="100%" stop-color="#061611"/>
-    </radialGradient>
-    <linearGradient id="emeraldCrown" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#109A6B"/>
-    </linearGradient>
-    <linearGradient id="ivorySpade" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#E7EFEA"/>
-    </linearGradient>
-    <filter id="softElev" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020B08" flood-opacity="0.48"/>
-    </filter>
-  </defs>
-
-  
-  <rect width="1024" height="1024" fill="url(#feltGrad)"/>
-
-  
-  <rect x="44" y="44" width="936" height="936" rx="190" fill="none" stroke="#6EE7B7" stroke-opacity="0.09" stroke-width="3"/>
-
-  <g filter="url(#softElev)">
-    
-    <path d="M512 162 L714 356 C726 368 724 388 710 399 L668 432 C658 440 643 439 633 430 L512 312 L391 430 C381 439 366 440 356 432 L314 399 C300 388 298 368 310 356 Z"
-          fill="url(#emeraldCrown)"/>
-
-    
-    <path d="M512 362
-             C568 422 718 552 718 650
-             C718 725 659 774 590 774
-             C561 774 538 763 526 746
-             C535 786 556 826 588 854
-             C594 860 590 870 581 870
-             L443 870
-             C434 870 430 860 436 854
-             C468 826 489 786 498 746
-             C486 763 463 774 434 774
-             C365 774 306 725 306 650
-             C306 552 456 422 512 362 Z"
-          fill="url(#ivorySpade)"/>
-  </g>
-</svg></div>
 <script>
 (() => {
   const doorEl = document.getElementById('quadrantDoor');
