@@ -39,27 +39,38 @@
     --seal-d: 134px;
     --slip-w: 436px;
 
-    /* Straddle Design Language Tokens (Night Felt) */
-    --sc-bone: #F7F5F1;
-    --sc-sage: #C3D2CA;
-    --sc-quiet: #9FAEA8;
-    --sc-brass: #E0BC80;
-    --sc-brass-cta: #ECCC92;
-    --sc-brass-ink: #1D3329;
-    --sc-mint: #5FDEAA;
-    --sc-emerald: #1A6B50;
-    --sc-emerald-hi: #38A27B;
-    --sc-crimson: #8E2F2C;
-    --sc-coral: #F29A94;
-    --sc-coral-bar: #D86A64;
+    /* Straddle Living Hand 2.0 Tokens (Night Felt — Booklet Ch. 08 & MOTION-STANDARD.md §3.2) */
+    --sc-bone: #F5F3EE;
+    --sc-sage: #D4DFD8;
+    --sc-muted: #B7C9BE;
+    --sc-quiet: #8E9F97;
+    --sc-brass: #E0C389;
+    --sc-brass-cta: #E5C78D;
+    --sc-brass-ink: #101D17;
+    --sc-spine: #2E9564;
+    --sc-mint: #58D698;
+    --sc-jade: #80D8AE;
+    --sc-emerald: #185A3F;
+    --sc-emerald-hi: #2E9564;
+    --sc-crimson: #B32438;
+    --sc-coral: #F07A6E;
+    --sc-coral-bar: #F07A6E;
+    --sc-pill-mistake-bg: #962E2A;
+    --sc-pill-mistake-ink: #F4F8F5;
+    --sc-odds-track: #1E302A;
+    --sc-quiet-btn-bg: #172B22;
+    --sc-quiet-btn-edge: #30463B;
+    --sc-ground-break: #060707;
 
     /* Responsive Scene Layout Variables (computed in snapCardSize) */
     --flank-l-x: 30px;
-    --flank-l-w: 362px;
-    --flank-r-x: 1052px;
-    --flank-r-w: 358px;
-    --stage-top: 50px;
-    --stage-h: 800px;
+    --flank-l-w: 366px;
+    --flank-r-x: 1044px;
+    --flank-r-w: 366px;
+    --header-top: 24px;
+    --header-h: 28px;
+    --stage-top: 76px;
+    --stage-h: 784px;
     --right-max-h: 452px;
     --sc-scale: 1;
   }
@@ -71,7 +82,7 @@
     background-color: var(--cotton);
     color: var(--obsidian-ink);
     user-select: none; -webkit-user-select: none;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
     font-variant-numeric: tabular-nums;
   }
 
@@ -180,16 +191,21 @@
     color: var(--sc-mint);
     font-weight: 700;
   }
+  /* Living Hand 2.0 Drawn Clay Chip behind numeral (87.5% cap height / 0.72em, 0.22em gap — Ch. 04) */
+  .sc-amt {
+    display: inline;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
   .sc-chip {
     display: inline-block;
-    width: 0.92em; height: 0.92em;
-    margin: 0 0.36em;
-    vertical-align: -0.14em;
-    color: var(--sc-mint);
+    width: 0.72em; height: 0.72em;
+    margin: 0 0.06em 0 0.22em;
+    vertical-align: -0.06em;
     flex: none;
   }
-  .d2-replay-title .sc-chip { margin: 0 0.16em; }
-  .m-d2-pot .sc-chip { margin: 0 0 0 0.34em; }
+  .d2-replay-title .sc-chip { margin: 0 0 0 0.22em; }
+  .m-d2-pot .sc-chip { margin: 0 0 0 0.22em; }
   .sc-spade-icon {
     display: inline-block;
     width: 0.92em; height: 0.92em;
@@ -197,31 +213,79 @@
     flex: none;
   }
 
-  /* Approved Solid Whole-Pill Badges (Rule 3.6) */
+  /* Living Hand 2.0 Grades & Tallies — Plain open-ground words for Good/Played well,
+     with the approved Variant A Solid Oxblood Mistake Pill as the single named exception
+     (Booklet 2nd Ed. Ch. 02, PILL-NOTE.md & PILL-MOCKUP.html) */
   .sc-pill {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 4px;
-    height: 22px;
-    padding: 0 9px;
-    border-radius: 999px;
-    font-size: 11px;
+    height: auto;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 11.5px;
     font-weight: 650;
     letter-spacing: -0.01em;
     color: var(--sc-bone);
     white-space: nowrap;
-    line-height: 1;
+    line-height: 1.2;
   }
-  .sc-pill--win  { background: var(--sc-emerald); }
-  .sc-pill--loss { background: var(--sc-crimson); }
-  .sc-pill--lg {
-    height: 26px;
-    padding: 0 12px;
+  .sc-pill--win  { background: transparent; color: var(--sc-mint); }
+  .sc-pill.sc-pill--loss {
+    justify-content: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 10px 0 8.5px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--sc-pill-mistake-bg);
+    box-shadow: none;
+    color: var(--sc-pill-mistake-ink);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    flex-shrink: 0;
+    vertical-align: middle;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+  }
+  .sc-pill.sc-pill--loss.sc-pill--sm {
+    height: 22px;
+    padding: 0 8.5px 0 7.5px;
+    gap: 4.5px;
     font-size: 12px;
   }
+  .sc-pill--loss .sc-mistake-x {
+    width: 8.5px;
+    height: 8.5px;
+    display: block;
+    flex-shrink: 0;
+  }
+  .sc-pill--loss .sc-mistake-x--sm {
+    width: 7.5px;
+    height: 7.5px;
+  }
+  .sc-pill--loss .sc-mistake-word {
+    display: inline-block;
+    line-height: 1;
+  }
+  .sc-pill--loss .sc-mistake-count {
+    display: inline-block;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .sc-pill--lg {
+    height: auto;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 650;
+  }
 
-  /* Approved Pick-Up Controls (Rule 1.2, 3.3, 4.2) */
+  /* Grounded Night Felt Controls (Booklet Ch. 07 weight 650 & Ch. 08 tokens) */
   .sc-btn-brass {
     display: inline-flex;
     align-items: center;
@@ -230,12 +294,12 @@
     width: 100%;
     height: 40px;
     border-radius: 12px;
-    background: linear-gradient(180deg, #F0D59E 0%, #DFBC7D 100%);
+    background: var(--sc-brass-cta);
     color: var(--sc-brass-ink);
     font-size: 13.5px;
-    font-weight: 700;
+    font-weight: 650;
     letter-spacing: -0.01em;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 250, 232, 0.55);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
   }
   .sc-btn-call {
     display: inline-flex;
@@ -244,13 +308,13 @@
     height: 44px;
     padding: 0 26px;
     border-radius: 13px;
-    background: linear-gradient(180deg, #218563 0%, #165B43 100%);
-    border: 1px solid rgba(95, 222, 170, 0.44);
-    color: #FFFFFF;
+    background: var(--sc-emerald);
+    border: 1px solid rgba(88, 214, 152, 0.28);
+    color: var(--sc-bone);
     font-size: 15px;
     font-weight: 650;
     letter-spacing: -0.015em;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52), 0 0 22px rgba(42, 178, 128, 0.18), inset 0 1px 0 rgba(164, 246, 212, 0.28);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
   }
   .sc-btn-hint {
     display: inline-flex;
@@ -259,15 +323,15 @@
     height: 44px;
     padding: 0 20px;
     border-radius: 13px;
-    background: rgba(18, 28, 24, 0.72);
-    border: 1px solid rgba(159, 174, 168, 0.26);
-    color: #DCE6E1;
+    background: var(--sc-quiet-btn-bg);
+    border: 1px solid var(--sc-quiet-btn-edge);
+    color: var(--sc-bone);
     font-size: 14.5px;
-    font-weight: 600;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    font-weight: 650;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.40);
   }
 
-  /* Four-Colour Straddle Playing Cards (Rule 1.1 & coach-guided-phone.html) */
+  /* Classic Two-Colour Playing Cards ONLY (Four-colour deck retired Dec 28, 2026 — Ch. 08 & 2.0 PNGs) */
   .sc-card {
     display: inline-flex;
     flex-direction: column;
@@ -275,29 +339,41 @@
     justify-content: center;
     gap: 0.14em;
     border-radius: 7px;
-    background: linear-gradient(180deg, #FFFFFF 0%, #F4F2EA 100%);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.62), 0 2px 6px rgba(0, 0, 0, 0.42), inset 0 0 0 0.75px rgba(0, 0, 0, 0.10);
+    background: #F7F9F8;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.38), inset 0 0 0 0.75px rgba(0, 0, 0, 0.10);
     line-height: 0.96;
     font-weight: 700;
     letter-spacing: -0.05em;
-    color: #16241F;
+    color: #1F2A25;
     flex: none;
+    transform-origin: 42% 62%;
     will-change: transform, opacity;
   }
   .sc-card svg { width: 0.88em; height: 0.88em; display: block; }
-  .sc-card.heart   { color: #BE2E3A; }
-  .sc-card.club    { color: #147A4C; }
-  .sc-card.diamond { color: #7145BE; }
-  .sc-card.spade   { color: #1A2622; }
+  .sc-card.heart   { color: #B32438; }
+  .sc-card.diamond { color: #B32438; }
+  .sc-card.club    { color: #1F2A25; }
+  .sc-card.spade   { color: #1F2A25; }
+  /* Living Hand 2.0 clean 2px jade outline on decisive street card (zero idle glow smear — §3.3 / §5.2) */
   .sc-card--halo {
     box-shadow:
-      0 0 0 2px #5FDEAA,
-      0 0 20px rgba(95, 222, 170, 0.36),
-      0 14px 30px rgba(0, 0, 0, 0.68);
+      0 0 0 2px #58D698,
+      0 10px 24px rgba(0, 0, 0, 0.62);
   }
+  .sc-card.is-slot {
+    background: rgba(8, 27, 22, 0.28);
+    border: 1px dashed rgba(245, 243, 238, 0.34);
+    box-shadow: none;
+  }
+  .sc-card.is-slot > * { visibility: hidden; }
+  .sc-card.is-card-back {
+    background: #A32538;
+    box-shadow: inset 0 0 0 2px #F7F9F8, inset 0 0 0 3.5px #A32538, 0 10px 24px rgba(0, 0, 0, 0.58);
+  }
+  .sc-card.is-card-back > * { visibility: hidden; }
 
   /* =========================================================================
-     DIRECTION 2 — THE LIVING HAND TIMELINE (HAND 12, CORRECTED — ZERO PANELS!)
+     DIRECTION 2 — THE LIVING HAND TIMELINE (HAND ONE, CORRECTED — ZERO PANELS!)
      Every coaching block, odds instrument, and replay scrubber floats directly
      on the champagne-gold guilloche webbing: emerald spine/bars, hairlines,
      tracks, and type ONLY.
@@ -305,9 +381,9 @@
   .d2-left {
     position: absolute;
     left: var(--flank-l-x);
-    top: calc(var(--stage-top) + 228px);
+    top: calc(var(--stage-top) + 224px);
     width: var(--flank-l-w);
-    height: calc(var(--stage-h) - 228px);
+    height: calc(var(--stage-h) - 224px);
     padding-top: 16px;
     border-top: 0.5px solid rgba(214, 188, 132, 0.16);
     display: flex;
@@ -331,12 +407,12 @@
   .d2-head-pills {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 16px;
     flex: none;
     padding-top: 2px;
   }
 
-  /* Continuous vertical emerald coaching spine */
+  /* Living Hand 2.0 Timeline Spine: 2px #2E9564 over 2px 0.18 rail, 0pt top stub / 0pt bottom tail, 2px clear dot breaks */
   .d2-timeline {
     position: relative;
     padding-left: 26px;
@@ -345,45 +421,93 @@
     gap: 11px;
     margin: 12px 0 auto;
   }
+  .d2-spine-track {
+    position: absolute;
+    left: 7.5px;
+    top: 7px;
+    height: 220px;
+    width: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .d2-rail {
+    position: absolute;
+    left: -1px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    border-radius: 1px;
+    background: rgba(46, 149, 100, 0.18);
+  }
   .d2-spine {
     position: absolute;
-    left: 6px;
-    top: 6px;
-    bottom: 10px;
-    width: 3px;
-    border-radius: 3px;
-    background: linear-gradient(180deg, #5FDEAA 0%, #34B985 45%, #7CF5C7 62%, #1E7E5B 100%);
-    box-shadow: 0 0 14px rgba(95, 222, 170, 0.28);
+    left: -1px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--sc-spine);
+    box-shadow: none;
     transform-origin: 50% 0%;
     will-change: transform;
   }
+  .d2-wake {
+    position: absolute;
+    left: -1.75px;
+    bottom: 100%;
+    width: 3.5px;
+    height: 56px;
+    border-radius: 2px;
+    transform-origin: 50% 100%;
+    background: linear-gradient(transparent, #58D698 72%, #EDFFF6);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .d2-tip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    box-sizing: border-box;
+    translate: -50% -50%;
+    background: #EDFFF6;
+    border: 2.5px solid #74F6BD;
+    box-shadow: 0 0 8px rgba(95, 255, 180, 0.45);
+    opacity: 0;
+    z-index: 3;
+    will-change: transform, opacity;
+  }
   .d2-beat {
     position: relative;
+    z-index: 1;
     will-change: transform, opacity;
   }
   .d2-node {
     position: absolute;
-    left: -24px;
-    top: 3px;
-    width: 11px; height: 11px;
+    left: -18.5px;
+    top: 7px;
+    width: 8.7px; height: 8.7px;
+    translate: -50% -50%;
     border-radius: 50%;
-    background: #070808;
-    border: 2px solid #5FDEAA;
-    box-shadow: 0 0 10px rgba(95, 222, 170, 0.35);
+    background: var(--sc-mint);
+    border: none;
+    box-shadow: 0 0 0 2px var(--sc-ground-break);
+    z-index: 2;
+    will-change: transform, opacity;
   }
   .d2-beat--turn .d2-node {
-    left: -14px;
-    top: 1px;
-    width: 15px; height: 15px;
-    border: 2.5px solid #8BF7CC;
-    box-shadow: 0 0 16px rgba(95, 222, 170, 0.65);
+    left: -18.5px;
+    top: 11px;
+    width: 11.3px; height: 11.3px;
+    translate: -50% -50%;
+    background: var(--sc-ground-break);
+    border: 2px solid var(--sc-coral);
+    box-shadow: 0 0 0 2px var(--sc-ground-break);
   }
   .d2-beat--turn .d2-node::after {
-    content: "";
-    position: absolute;
-    inset: 3px;
-    border-radius: 50%;
-    background: #8BF7CC;
+    display: none;
   }
   .d2-beat-top {
     display: flex;
@@ -397,10 +521,10 @@
     font-weight: 650;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: var(--sc-quiet);
+    color: var(--sc-muted);
   }
   .d2-good-inline {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 650;
     color: var(--sc-mint);
     letter-spacing: -0.01em;
@@ -415,53 +539,49 @@
   }
   .d2-beat p {
     font-size: 12.2px;
-    line-height: 1.34;
+    font-weight: 400;
+    line-height: 1.38;
     color: var(--sc-sage);
   }
 
-  /* HERO TURN COACH — ZERO PANEL! Glowing vertical emerald beam + open-ground hairline split */
+  /* HERO MISTAKE SPLIT — Open ground, 0pt tail below Beat 4 ring, causal 2.5px red/green bars */
   .d2-beat--turn {
-    padding: 4px 0 4px 12px;
-    margin-left: -12px;
+    padding: 4px 0 4px 0;
+    margin-left: 0;
   }
   .d2-turn-beam {
-    position: absolute;
-    left: -8.75px;
-    top: 17px;
-    bottom: 2px;
-    width: 4.5px;
-    border-radius: 4px;
-    background: linear-gradient(180deg, #91FAD0 0%, #44CA95 55%, #1A6B50 100%);
-    box-shadow: 0 0 18px rgba(95, 222, 170, 0.55);
-    transform-origin: 50% 0%;
-    will-change: transform;
+    display: none;
   }
   .d2-split {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
     margin: 8px 0 4px;
-    padding: 7px 0;
-    border-top: 0.5px solid rgba(255, 255, 255, 0.09);
-    border-bottom: 0.5px solid rgba(255, 255, 255, 0.09);
+    padding: 2px 0;
+    border-top: none;
+    border-bottom: none;
   }
   .d2-split-col {
     position: relative;
     padding-left: 11px;
     background: transparent;
+    will-change: transform, opacity;
   }
   .d2-split-col::before {
     content: "";
     position: absolute;
     left: 0; top: 2px; bottom: 2px;
     width: 2.5px;
-    border-radius: 2px;
+    border-radius: 1.25px;
+    transform-origin: 50% 0%;
+    transform: scaleY(var(--bar-y, 1));
+    will-change: transform;
   }
   .d2-split-col--yours::before {
-    background: linear-gradient(180deg, #F08780 0%, #B33C38 100%);
+    background: var(--sc-coral);
   }
   .d2-split-col--best::before {
-    background: linear-gradient(180deg, #83F5C7 0%, #249269 100%);
+    background: var(--sc-mint);
   }
   .d2-split-kicker {
     font-size: 10px;
@@ -474,7 +594,7 @@
   .d2-split-col--best  .d2-split-kicker { color: var(--sc-mint); }
   .d2-split-val {
     font-size: 16.5px;
-    font-weight: 700;
+    font-weight: 650;
     letter-spacing: -0.02em;
     color: var(--sc-bone);
     line-height: 1.18;
@@ -486,7 +606,7 @@
   }
   .d2-split-col--best .d2-split-sub { color: #9DE5C8; }
 
-  /* Lower-left Hand 12 Runout Dock (floating directly on webbing) */
+  /* Lower-left Hand One Runout Dock (floating directly on webbing) */
   .d2-dock {
     display: flex;
     align-items: flex-end;
@@ -512,6 +632,7 @@
     display: inline-flex;
     flex-direction: column;
     align-items: center;
+    perspective: 1200px;
   }
   .d2-turn-tag {
     position: absolute;
@@ -561,8 +682,8 @@
   }
   .d2-pot-inline {
     font-size: 12.5px;
-    font-weight: 600;
-    color: var(--sc-sage);
+    font-weight: 650;
+    color: var(--sc-muted);
   }
   .d2-pct-grid {
     display: grid;
@@ -572,7 +693,7 @@
   }
   .d2-pct-val {
     font-size: 31px;
-    font-weight: 700;
+    font-weight: 670;
     letter-spacing: -0.03em;
     line-height: 1.05;
   }
@@ -602,7 +723,7 @@
     position: relative;
     height: 6px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--sc-odds-track);
   }
   .d2-fill {
     height: 100%;
@@ -612,12 +733,11 @@
   }
   .d2-fill--asks {
     width: 76%;
-    background: linear-gradient(90deg, #B94A45 0%, #EE847E 100%);
+    background: var(--sc-coral);
   }
   .d2-fill--wins {
     width: 51.4%; /* exact 15.0 / 22.2 * 76% = 51.35% (51.4%) */
-    background: linear-gradient(90deg, #1A6B50 0%, #5FDEAA 100%);
-    box-shadow: 0 0 12px rgba(95, 222, 170, 0.30);
+    background: var(--sc-mint);
   }
   .d2-breakeven {
     position: absolute;
@@ -625,7 +745,7 @@
     top: 18px;
     bottom: 2px;
     width: 0;
-    border-left: 1.5px dashed rgba(242, 154, 148, 0.65);
+    border-left: 1.5px dashed rgba(240, 122, 110, 0.72);
     transform-origin: 50% 0%;
     will-change: transform, opacity;
   }
@@ -654,10 +774,10 @@
   .d2-replay-bar {
     position: absolute;
     left: 0; top: 2px; bottom: 2px;
-    width: 3.5px;
-    border-radius: 3px;
-    background: linear-gradient(180deg, #8BF7CC 0%, #1E7E5B 100%);
-    box-shadow: 0 0 14px rgba(95, 222, 170, 0.45);
+    width: 3px;
+    border-radius: 1.5px;
+    background: var(--sc-spine);
+    box-shadow: none;
     transform-origin: 50% 0%;
     will-change: transform;
   }
@@ -668,32 +788,62 @@
     color: var(--sc-bone);
     letter-spacing: -0.015em;
   }
+  /* Living Hand 2.0 Horizontal Replay Spine: 2px #2E9564 + 6px street dots + 36px comet wake + 10px tip (§4.3.2 & phone-chips-replay01.png) */
   .d2-scrub-track {
     position: relative;
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.10);
-    margin-bottom: 12px;
+    height: 2px;
+    border-radius: 1px;
+    background: rgba(46, 149, 100, 0.22);
+    margin: 6px 0 14px;
   }
+  .d2-scrub-dot {
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    translate: -50% -50%;
+    background: var(--sc-spine);
+    box-shadow: 0 0 0 2px var(--sc-ground-break);
+    pointer-events: none;
+    transition: background-color 140ms ease-out;
+    will-change: transform;
+  }
+  .d2-scrub-dot.is-future { background: rgba(46, 149, 100, 0.42); }
+  .d2-scrub-dot.is-unreached { background: rgba(46, 149, 100, 0.26); }
   .d2-scrub-fill {
     position: absolute;
     left: 0; top: 0; bottom: 0;
     width: 89%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #1A6B50 0%, #5FDEAA 100%);
+    border-radius: 1px;
+    background: var(--sc-spine);
     transform-origin: 0% 50%;
     will-change: transform;
+  }
+  .d2-scrub-wake {
+    position: absolute;
+    left: 0; top: 50%;
+    width: 36px; height: 3.5px;
+    margin-top: -1.75px;
+    border-radius: 2px;
+    transform-origin: 100% 50%;
+    background: linear-gradient(90deg, transparent, #58D698 72%, #EDFFF6);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    z-index: 1;
   }
   .d2-scrub-knob {
     position: absolute;
     left: 0; top: 50%;
-    width: 11px; height: 11px;
+    width: 10px; height: 10px;
     border-radius: 50%;
-    background: #8BF7CC;
-    border: 2px solid #070808;
-    box-shadow: 0 0 12px rgba(95, 222, 170, 0.72);
+    background: var(--sc-mint);
+    border: none;
+    box-shadow: 0 0 0 2px var(--sc-ground-break);
     transform: translate3d(0, -50%, 0);
     will-change: transform, opacity;
+    z-index: 2;
   }
   .d2-stepper {
     display: flex;
@@ -703,21 +853,28 @@
     color: var(--sc-quiet);
     margin-bottom: 16px;
   }
-  .d2-step-done { color: var(--sc-mint); font-weight: 550; }
+  .d2-step-done {
+    color: var(--sc-mint);
+    font-weight: 650;
+    transition: color 160ms ease-out;
+    will-change: transform;
+  }
+  .d2-step-done.is-step-pending { color: var(--sc-quiet); font-weight: 500; }
   .d2-step-now {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(224, 188, 128, 0.55);
+    padding: 0;
+    border-radius: 0;
+    border: none;
     color: var(--sc-bone);
     font-weight: 650;
+    transition: color 160ms ease-out;
+    will-change: transform;
   }
+  .d2-step-now.is-step-pending { color: var(--sc-quiet); font-weight: 500; }
   .d2-step-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--sc-brass);
+    display: none;
   }
 
   /* =========================================================================
@@ -726,9 +883,9 @@
   .d3-left {
     position: absolute;
     left: var(--flank-l-x);
-    top: calc(var(--stage-top) + 228px);
+    top: calc(var(--stage-top) + 224px);
     width: var(--flank-l-w);
-    height: calc(var(--stage-h) - 228px);
+    height: calc(var(--stage-h) - 224px);
     padding-top: 16px;
     border-top: 0.5px solid rgba(214, 188, 132, 0.16);
     display: flex;
@@ -745,15 +902,15 @@
   .d3-pot-val {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 0;
     margin-top: 3px;
     font-size: 26px;
-    font-weight: 750;
+    font-weight: 670;
     letter-spacing: -0.03em;
     color: var(--sc-bone);
     line-height: 1.05;
   }
-  .d3-pot-val .sc-chip { width: 20px; height: 20px; vertical-align: 0; margin: 0 0 0 2px; }
+  .d3-pot-val .sc-chip { width: 0.72em; height: 0.72em; vertical-align: -0.04em; margin: 0 0 0 0.22em; }
 
   /* Rosa active bet capsule + peeking burgundy card backs */
   .d3-rosa {
@@ -798,17 +955,17 @@
   .d3-rosa-bet {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 0;
     height: 22px;
     padding: 0 9px;
     border-radius: 999px;
     background: #081510;
-    border: 1px solid rgba(95, 222, 170, 0.55);
+    border: 1px solid rgba(88, 214, 152, 0.48);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 650;
     color: var(--sc-bone);
   }
-  .d3-rosa-bet .sc-chip { margin: 0 0 0 2px; }
+  .d3-rosa-bet .sc-chip { margin: 0 0 0 0.22em; }
 
   /* Sculptural Turn Board Arc */
   .d3-board {
@@ -858,7 +1015,7 @@
   .d3-hole .sc-card:last-child { margin-left: -9px; }
   .d3-you-stack {
     font-size: 28px;
-    font-weight: 750;
+    font-weight: 670;
     letter-spacing: -0.03em;
     color: var(--sc-bone);
     line-height: 1.08;
@@ -889,12 +1046,31 @@
   .d3-beam {
     position: absolute;
     left: 0; top: 2px; bottom: 2px;
-    width: 4.5px;
-    border-radius: 4px;
-    background: linear-gradient(180deg, #95FCD3 0%, #44CC96 52%, #19684D 100%);
-    box-shadow: 0 0 20px rgba(95, 222, 170, 0.58);
+    width: 3px;
+    border-radius: 1.5px;
+    background: var(--sc-spine);
+    box-shadow: none;
+    overflow: hidden;
     transform-origin: 50% 0%;
     will-change: transform;
+  }
+  .d3-beam::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: -100%; height: 100%;
+    background: linear-gradient(180deg, transparent 0%, #58D698 55%, #EDFFF6 100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @keyframes hintBarSweep {
+    0%   { transform: translateY(0%); opacity: 1; }
+    100% { transform: translateY(200%); opacity: 0; }
+  }
+  .d3-coach.is-hint-sweeping .d3-beam::after {
+    animation: hintBarSweep 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .d3-coach.is-hint-lit .d3-beam {
+    background: var(--sc-mint);
   }
   .d3-coach h2 {
     margin: 6px 0 0;
@@ -917,7 +1093,7 @@
     padding-left: 20px;
   }
   .d3-actions .sc-btn-call { flex: 1 1 auto; }
-  .d3-actions .sc-btn-call .sc-chip { margin: 0 0 0 0.34em; }
+  .d3-actions .sc-btn-call .sc-chip { margin: 0 0 0 0.22em; }
 
   /* Upper-Right Constellation: River 10-of-Hearts Payoff + Rule 3.5 Open-Ground Hand-End Math */
   .d3-right {
@@ -937,7 +1113,7 @@
     margin-top: 8px;
   }
   .d3-river-card-box {
-    perspective: 700px;
+    perspective: 1200px;
     flex: none;
   }
   .d3-river-card-box .sc-card {
@@ -946,38 +1122,39 @@
     border-radius: 13px;
   }
   .d3-win-amt {
-    margin: 10px 0 6px;
-    font-size: 36px;
-    font-weight: 750;
+    margin: 8px 0 6px;
+    font-size: 34px;
+    font-weight: 670;
     letter-spacing: -0.035em;
-    line-height: 1.02;
+    line-height: 1.04;
     color: var(--sc-mint);
   }
   .d3-win-sub {
     font-size: 13.5px;
+    font-weight: 400;
     line-height: 1.38;
     color: var(--sc-sage);
   }
 
-  /* Rule 3.5 Hand-End Math — 100% open ground behind vertical emerald bar */
+  /* Living Hand 2.0 Hand-End Math — 3px solid #2E9564 bar, open ground */
   .d3-math {
     position: relative;
-    padding-left: 16px;
+    padding-left: 15px;
     background: transparent;
   }
   .d3-math-bar {
     position: absolute;
     left: 0; top: 3px; bottom: 3px;
-    width: 3.5px;
-    border-radius: 3px;
-    background: linear-gradient(180deg, #8CF9CE 0%, #249269 100%);
-    box-shadow: 0 0 14px rgba(95, 222, 170, 0.42);
+    width: 3px;
+    border-radius: 1.5px;
+    background: var(--sc-spine);
+    box-shadow: none;
     transform-origin: 50% 0%;
     will-change: transform;
   }
   .d3-math h3 {
     font-size: 17px;
-    font-weight: 680;
+    font-weight: 670;
     letter-spacing: -0.02em;
     color: var(--sc-bone);
     margin-bottom: 12px;
@@ -1004,7 +1181,7 @@
   .d3-math-row--total strong {
     color: var(--sc-mint);
     font-size: 15.5px;
-    font-weight: 750;
+    font-weight: 670;
   }
   .d3-math-coach {
     margin-top: 10px;
@@ -1071,17 +1248,17 @@
   .sc-read-tag {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 0;
     font-size: 11.5px;
-    font-weight: 620;
+    font-weight: 650;
     color: var(--sc-sage);
     white-space: nowrap;
   }
   .sc-read-tag .sc-chip {
-    width: 12px;
-    height: 12px;
-    margin: 0 0 0 2px;
-    vertical-align: -0.15em;
+    width: 0.72em;
+    height: 0.72em;
+    margin: 0 0 0 0.22em;
+    vertical-align: -0.06em;
   }
   .sc-read-voice {
     position: relative;
@@ -1093,16 +1270,16 @@
     left: 0;
     top: 2px;
     bottom: 2px;
-    width: 3.5px;
-    border-radius: 3px;
-    background: linear-gradient(180deg, #F0D59E 0%, #B89A60 60%, #7C6233 100%);
-    box-shadow: 0 0 14px rgba(224, 188, 128, 0.34);
+    width: 3px;
+    border-radius: 1.5px;
+    background: var(--sc-brass);
+    box-shadow: none;
     transform-origin: 50% 0%;
     will-change: transform;
   }
   .sc-read-title {
     font-size: 14.4px;
-    font-weight: 680;
+    font-weight: 650;
     letter-spacing: -0.024em;
     line-height: 1.27;
     color: var(--sc-bone);
@@ -1131,16 +1308,16 @@
   }
   .sc-read-bucket {
     color: var(--sc-sage);
-    font-weight: 520;
+    font-weight: 400;
   }
   .sc-read-examples {
     margin-left: 5px;
     font-size: 11px;
     color: var(--sc-quiet);
-    font-weight: 450;
+    font-weight: 400;
   }
   .sc-read-pct {
-    font-weight: 700;
+    font-weight: 670;
     color: var(--sc-bone);
     flex: none;
   }
@@ -1151,7 +1328,7 @@
     position: relative;
     height: 5px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--sc-odds-track);
     overflow: hidden;
   }
   .sc-read-fill {
@@ -1161,14 +1338,13 @@
     will-change: transform;
   }
   .sc-read-fill--coral {
-    background: linear-gradient(90deg, #A83E3A 0%, #EE847E 100%);
+    background: var(--sc-coral);
   }
   .sc-read-fill--brass {
-    background: linear-gradient(90deg, #9A7B42 0%, #ECCC92 100%);
+    background: var(--sc-brass);
   }
   .sc-read-fill--mint {
-    background: linear-gradient(90deg, #1A6B50 0%, #5FDEAA 100%);
-    box-shadow: 0 0 10px rgba(95, 222, 170, 0.28);
+    background: var(--sc-mint);
   }
   .sc-read-note {
     margin-top: 9px;
@@ -1248,7 +1424,8 @@
     margin-bottom: 9px;
   }
   .m-d2-head .sc-eyebrow { font-size: 10px; }
-  .m-d2-head .sc-pill { height: 20px; padding: 0 7px; font-size: 10px; }
+  .m-d2-head .sc-pill--win { height: auto; padding: 0; font-size: 10.5px; }
+  .m-d2-head .sc-pill--loss { height: 22px; padding: 0 8.5px 0 7.5px; gap: 4.5px; font-size: 12px; }
   .m-d2-split {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1731,22 +1908,23 @@
     .corner-mark { right: 16px; bottom: 16px; width: 62px; height: 62px; }
   }
 
-  /* Concept 5: The Private Doorway — wordmark moves flush-left (x=1051, 28px from card edge) at Round 4 size (116.13 x 24 px),
-     tethering the private admission stub and directional TestFlight cue back to the central card seal. */
+  /* Header wordmark (Micah ruling Dec 31, 2026): centred at the top of the page above the invitation card */
   .brand-wordmark {
     position: fixed;
-    left: var(--flank-r-x);
-    bottom: max(22px, calc(100vh - var(--stage-top) - var(--stage-h)));
-    width: var(--flank-r-w);
-    height: 26px;
+    left: 0;
+    right: 0;
+    top: var(--header-top, 24px);
+    bottom: auto;
+    width: auto;
+    height: var(--header-h, 28px);
     display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
+    align-items: center;
+    justify-content: center;
     z-index: 4;
     pointer-events: none;
     opacity: 0;
     visibility: hidden;
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, -6px, 0);
     transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
                 transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
                 visibility 0s linear 480ms;
@@ -1762,7 +1940,7 @@
   }
   .brand-wordmark svg {
     display: block;
-    height: 24px;
+    height: 28px;
     width: auto;
     max-width: 100%;
     filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 18px rgba(248, 228, 176, 0.16));
@@ -1772,8 +1950,8 @@
     .corner-mark { display: none !important; }
   }
   @media (max-height: 830px) and (min-width: 761px) and (hover: hover) and (pointer: fine) {
-    .brand-wordmark { height: 22px; }
-    .brand-wordmark svg { height: 20px; }
+    .brand-wordmark { height: 24px; }
+    .brand-wordmark svg { height: 24px; }
   }
   /* Phone gate: compact square .corner-mark superseded inside main phone gate */
   @media (max-width: 760px), (max-height: 500px) and (max-width: 960px), (pointer: coarse) and (hover: none) {
@@ -1781,6 +1959,10 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .brand-wordmark { transform: none !important; transition: opacity 240ms ease-out !important; }
+  }
+  html.force-reduced-motion .brand-wordmark {
+    transform: none !important;
+    transition: opacity 240ms ease-out !important;
   }
 
   /* Uniform Scale-to-Fit Composition Wrapper (desktop viewports smaller than 1440x900)
@@ -1822,11 +2004,12 @@
   html.is-comp-scaled .sc-read-track { height: 5px; }
   html.is-comp-scaled .sc-read-note { margin-top: 9px; padding-top: 7px; font-size: 11.8px; line-height: 1.35; }
   html.is-comp-scaled .brand-wordmark {
-    bottom: max(22px, calc(var(--comp-h, 100vh) - var(--stage-top) - var(--stage-h)));
-    height: 26px;
+    top: var(--header-top, 24px);
+    bottom: auto;
+    height: var(--header-h, 28px);
   }
   html.is-comp-scaled .brand-wordmark svg {
-    height: 24px;
+    height: 28px;
   }
 
   /* Concept 1 Re-homed to Top-Left Flank: The Solver Proof (global across both scenes; zero green line) */
@@ -1884,15 +2067,18 @@
     gap: 8px;
   }
   .lp-num {
+    display: inline-block;
+    min-width: 2.15ch;
     font-size: 34px;
-    font-weight: 740;
+    font-weight: 670;
     letter-spacing: -0.032em;
     line-height: 0.94;
     color: var(--sc-bone);
+    font-variant-numeric: tabular-nums;
   }
   .lp-tag {
     font-size: 11px;
-    font-weight: 720;
+    font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--sc-brass);
@@ -1937,24 +2123,93 @@
     background: rgba(255, 255, 255, 0.08);
     overflow: hidden;
   }
+  .lp-track--straddle {
+    overflow: visible;
+  }
   .lp-bar {
     height: 100%;
     border-radius: 999px;
     transform-origin: 0% 50%;
     transform: scaleX(0);
-    transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
+    will-change: transform, opacity;
   }
-  body.is-world-dark .lp-bar { transform: scaleX(1); }
   .lp-bar--ref {
     width: 100%;
     background: linear-gradient(90deg, #6E5834 0%, #C7A86A 100%);
   }
   .lp-bar--straddle {
+    position: relative;
     width: 1.76%;
     min-width: 5px;
     background: #FFF8E6;
-    box-shadow: 0 0 12px rgba(248, 228, 176, 0.85);
+    box-shadow: 0 0 10px rgba(248, 228, 176, 0.72);
   }
+  .lp-bar--straddle::before,
+  .lp-bar--straddle::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+  }
+  /* One-shot settle-and-ignite bloom right as Straddle's sliver arrives after the published solver sweep */
+  .lp-bar--straddle::before {
+    inset: -2px -4px;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255, 250, 236, 0.96) 0%, rgba(224, 195, 137, 0.56) 52%, transparent 100%);
+    filter: blur(1px);
+  }
+  /* Single named living exception (Micah's Solver Proof Straddle blink):
+     crisp ivory-gold beacon blink + tight warm luminous bloom, strictly clear of labels & spine */
+  .lp-bar--straddle::after {
+    inset: -3px -5px;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255, 252, 240, 0.95) 0%, rgba(235, 206, 146, 0.62) 48%, rgba(224, 195, 137, 0) 100%);
+    filter: blur(1.5px);
+  }
+  @keyframes straddleArrivalIgnite {
+    0%   { opacity: 0; transform: scale(0.75, 0.85); }
+    30%  { opacity: 1; transform: scale(2.2, 1.55); }
+    100% { opacity: 0; transform: scale(2.8, 1.75); }
+  }
+  .lp-bar--straddle.is-straddle-igniting::before {
+    animation: straddleArrivalIgnite 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes straddleBeaconCore {
+    0%, 42%, 100% { opacity: 1; filter: brightness(1); }
+    51%           { opacity: 0.16; filter: brightness(0.68); }
+    60%           { opacity: 1; filter: brightness(1.48); }
+    74%           { opacity: 0.98; filter: brightness(1.08); }
+  }
+  @keyframes straddleBeaconPulse {
+    0%, 54%, 100% { opacity: 0; transform: scale(0.85, 0.85); }
+    61%           { opacity: 0.95; transform: scale(1.7, 1.35); }
+    86%           { opacity: 0; transform: scale(2.35, 1.6); }
+  }
+  .lp-bar--straddle.is-straddle-live {
+    animation: straddleBeaconCore 2.0s ease-in-out infinite;
+  }
+  .lp-bar--straddle.is-straddle-live::after {
+    animation: straddleBeaconPulse 2.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lp-bar { transform: scaleX(1) !important; }
+    .lp-bar--straddle { animation: none !important; opacity: 1 !important; filter: none !important; }
+    .lp-bar--straddle::before,
+    .lp-bar--straddle::after { animation: none !important; opacity: 0 !important; }
+    .d2-scrub-wake,
+    .d2-tip,
+    .d2-wake,
+    .p-tip,
+    .p-wake { display: none !important; }
+  }
+  html.force-reduced-motion .lp-bar { transform: scaleX(1) !important; }
+  html.force-reduced-motion .lp-bar--straddle { animation: none !important; opacity: 1 !important; filter: none !important; }
+  html.force-reduced-motion .lp-bar--straddle::before,
+  html.force-reduced-motion .lp-bar--straddle::after { animation: none !important; opacity: 0 !important; }
+  html.force-reduced-motion .d2-scrub-wake,
+  html.force-reduced-motion .p-tip,
+  html.force-reduced-motion .p-wake,
+  html.force-reduced-motion .d2-tip,
+  html.force-reduced-motion .d2-wake { display: none !important; }
   .lp-lines {
     font-size: 11.8px;
     line-height: 1.44;
@@ -2027,11 +2282,12 @@
     transform: rotate(45deg);
     flex: none;
   }
+  /* Living Hand 2.0 single font family (serif face retired — Booklet Ch. 07) */
   .q-door-line {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     font-size: 14.5px;
     font-weight: 400;
-    line-height: 1.3;
+    line-height: 1.38;
     color: var(--sc-bone);
     letter-spacing: -0.004em;
   }
@@ -2079,12 +2335,12 @@
     color: var(--gold-bright);
   }
   .q-door-foot {
-    margin-top: 8px;
-    padding-left: 130px;
-    min-height: 24px;
+    margin-top: 7px;
+    padding-left: 0;
+    min-height: 0;
     display: flex;
-    align-items: flex-end;
-    justify-content: flex-end;
+    align-items: center;
+    justify-content: flex-start;
   }
   .q-door-meta {
     font-size: 9.8px;
@@ -2092,7 +2348,7 @@
     letter-spacing: 0.145em;
     text-transform: uppercase;
     color: var(--sc-quiet);
-    padding-bottom: 3px;
+    padding-bottom: 0;
   }
   @media (max-height: 830px) and (min-width: 761px) and (hover: hover) and (pointer: fine) {
     .q-door { display: none !important; }
@@ -2196,8 +2452,8 @@
     }
 
     /* Portrait phone composition grid:
-       - Scene One (D2, settled order): Card -> Solver Proof -> Hand 12 -> Private Doorway -> Wordmark
-       - Scene Two (D3, Dealt Hand order): Card -> Turn Decision -> River -> Rosa Read -> Solver Proof -> Private Doorway -> Wordmark */
+       - Scene One (D2, settled order): Wordmark -> Card -> Solver Proof -> Hand One -> Private Doorway
+       - Scene Two (D3, Dealt Hand order): Wordmark -> Card -> Turn Decision -> River -> Rosa Read -> Solver Proof -> Private Doorway */
     body.is-world-dark .composition-frame {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -2206,7 +2462,7 @@
       width: 100%;
       max-width: 100%;
       min-height: 100dvh;
-      padding: 20px 0 0;
+      padding: calc(20px + env(safe-area-inset-top)) 0 calc(40px + env(safe-area-inset-bottom));
       gap: 28px;
       position: relative;
       z-index: 2;
@@ -2313,18 +2569,19 @@
       pointer-events: none;
     }
 
-    /* Wordmark closes the composition at its foot, horizontally centred */
+    /* Wordmark opens the composition at its head, horizontally centred above the card */
     body.is-world-dark .brand-wordmark {
       display: flex !important;
-      order: 5;
+      order: 0;
       position: relative;
       left: auto;
       right: auto;
+      top: auto;
       bottom: auto;
       width: 100%;
       height: auto;
-      padding: 10px 0 34px;
-      margin: 0;
+      padding: 0;
+      margin: 0 0 -7px;
       justify-content: center;
       align-items: center;
       opacity: 1 !important;
@@ -2335,7 +2592,7 @@
       z-index: 4;
     }
     body.is-world-dark .brand-wordmark svg {
-      height: 24px;
+      height: 23px;
       width: auto;
       filter: none !important;
     }
@@ -2359,66 +2616,84 @@
       display: block;
       pointer-events: none;
     }
+    /* Living Hand 2.0 Phone Spine: 2px #2E9564 over 2px 0.18 rail, 2px dot breaks, 8.7px solid green dots, 11.3px hollow red Mistake ring, 11px tip, 48px wake (§3.2) */
     .p-rail {
-      left: -0.5px;
+      left: -1px;
       top: 0;
       bottom: 0;
-      width: 1px;
-      background: rgba(95, 222, 170, 0.16);
+      width: 2px;
+      border-radius: 1px;
+      background: rgba(46, 149, 100, 0.18);
     }
     .p-stroke {
-      left: -1.5px;
+      left: -1px;
       top: 0;
       bottom: 0;
-      width: 3px;
-      border-radius: 3px;
+      width: 2px;
+      border-radius: 1px;
       transform-origin: 50% 0%;
-      background: linear-gradient(180deg, #5FDEAA 0%, #34B985 48%, #7CF5C7 78%, #1E7E5B 100%);
-      box-shadow: 0 0 12px rgba(95, 222, 170, 0.42);
+      background: var(--sc-spine);
+      box-shadow: none;
       will-change: transform;
     }
     .p-wake {
-      left: -2px;
+      left: -1.75px;
       bottom: 100%;
-      width: 4px;
-      height: 112px;
-      border-radius: 3px;
+      width: 3.5px;
+      height: 48px;
+      border-radius: 2px;
       transform-origin: 50% 100%;
-      background: linear-gradient(transparent, #60EDB7 74%, #EDFFF6);
-      will-change: transform;
+      background: linear-gradient(transparent, #58D698 72%, #EDFFF6);
+      transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
     }
     .p-stop {
       left: 0;
+      width: 8.7px;
+      height: 8.7px;
+      border-radius: 50%;
+      box-sizing: border-box;
+      translate: -50% -50%;
+      background: var(--sc-mint);
+      border: none;
+      box-shadow: 0 0 0 2px var(--sc-ground-break);
+      transform: scale(0.82);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .p-stop.is-locked {
+      transform: scale(1);
+    }
+    .p-stop.is-mistake {
+      width: 11.3px;
+      height: 11.3px;
+      background: var(--sc-ground-break);
+      border: 2px solid var(--sc-coral);
+      box-shadow: 0 0 0 2px var(--sc-ground-break);
+      transform: scale(0.85);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .p-stop.is-mistake.is-locked {
+      transform: scale(1);
+    }
+    .p-tip {
+      left: 0;
+      top: 0;
       width: 11px;
       height: 11px;
       border-radius: 50%;
       box-sizing: border-box;
       translate: -50% -50%;
-      background: #070808;
-      border: 2px solid #5FDEAA;
-      box-shadow: 0 0 10px rgba(95, 222, 170, 0.42);
-      will-change: opacity;
-    }
-    .p-stop.is-major {
-      width: 15px;
-      height: 15px;
-      border: 2.5px solid #8BF7CC;
-      background: #8BF7CC;
-      box-shadow: 0 0 16px rgba(95, 222, 170, 0.65), inset 0 0 0 3px #070808;
-    }
-    .p-tip {
-      left: 0;
-      top: 0;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      box-sizing: border-box;
-      translate: -50% -50%;
       background: #EDFFF6;
-      border: 3px solid #74F6BD;
-      box-shadow: 0 0 0 2px #125F46, 0 0 12px 3px rgba(95, 255, 180, 0.66), 0 0 28px 6px rgba(70, 255, 177, 0.30);
-      will-change: transform;
+      border: 2.5px solid #74F6BD;
+      box-shadow: 0 0 8px rgba(95, 255, 180, 0.45);
+      transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
       z-index: 2;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .p-tip, .p-wake, .d2-tip, .d2-wake { display: none !important; }
+      .p-stop, .p-stop.is-mistake { transition: none !important; transform: scale(1) !important; }
     }
 
     /* Ambient breathing halos (Concept 2 — strictly decorative behind focal objects, never gating content) */
@@ -2518,11 +2793,12 @@
       transition: none !important;
     }
 
-    /* 3D scroll-driven river card flip chamber (phone Scene Two only) */
+    /* 3D scroll-driven river card flip chamber using CardFlip.pose pivot 42% 62% (§3.1 / W7) */
     .p-flip-3d {
       position: relative;
       width: 86px;
       height: 120px;
+      transform-origin: 42% 62%;
       transform-style: preserve-3d;
       will-change: transform;
     }
@@ -2552,18 +2828,18 @@
       display: block;
     }
 
-    /* Phone-only amount-mark spacing (chip logo AFTER number, zero leak to desktop) */
-    .d3-pot-val .sc-chip { margin: 0 0 0 2px; }
-    .d3-rosa-bet .sc-chip { margin: 0 0 0 2px; }
-    .d3-actions .sc-btn-call .sc-chip { margin: 0 0 0 0.34em; }
-    .sc-read-tag .sc-chip { margin: 0 0 0 2px; }
+    /* Phone-only amount-mark spacing (2.0 trailing 0.22em gap) */
+    .d3-pot-val .sc-chip { margin: 0 0 0 0.22em; }
+    .d3-rosa-bet .sc-chip { margin: 0 0 0 0.22em; }
+    .d3-actions .sc-btn-call .sc-chip { margin: 0 0 0 0.22em; }
+    .sc-read-tag .sc-chip { margin: 0 0 0 0.22em; }
 
-    /* Zero fractional opacity / filter / color transitions on phone content elements */
-    .d3-right .sc-eyebrow--mint { opacity: 1 !important; color: #5FDEAA; }
+    /* Zero fractional opacity on phone content elements; Hint tap sweeps the 3px bar only, ZERO box fill (§4.4) */
+    .d3-right .sc-eyebrow--mint { opacity: 1 !important; color: var(--sc-mint); }
     .d3-river-slot span { opacity: 1 !important; }
-    .q-door-cue { opacity: 1 !important; color: #CBB279; transition: none !important; }
+    .q-door-cue { opacity: 1 !important; color: var(--sc-brass); transition: none !important; }
     .sc-btn-brass, .sc-btn-call, .sc-btn-hint { cursor: pointer; user-select: none; -webkit-user-select: none; }
-    .d3-coach.is-hint-lit { box-shadow: inset 0 0 0 1px rgba(95, 222, 170, 0.38); border-radius: 0 10px 10px 0; padding-top: 6px; padding-bottom: 6px; padding-right: 10px; background: rgba(20, 48, 38, 0.30); }
+    .d3-coach.is-hint-lit { box-shadow: none; border-radius: 0; padding-top: 0; padding-bottom: 0; padding-right: 0; background: transparent; }
 
     /* Solver Proof phone typography (>= 12px readability floor) */
     .lp-head { margin-bottom: 10px; }
@@ -2644,15 +2920,17 @@
       gap: 20px;
       padding-left: 0;
     }
+    .d2-spine-track,
     .d2-spine,
     .d2-node {
       display: none;
     }
 
-    /* Phone Readability Floor: >= 12px everywhere (labels 12px+, body 13.5-14.5px) */
+    /* Phone Readability Floor: >= 12px everywhere (labels 12px+, body 14px; plain green grades, Variant A 24pt Mistake pill) */
     .sc-eyebrow { font-size: 12px; letter-spacing: 0.115em; line-height: 1.3; }
-    .sc-pill { height: 26px; padding: 0 11px; font-size: 12px; }
-    .sc-pill--lg { height: 28px; padding: 0 12px; font-size: 13px; }
+    .sc-pill { height: auto; padding: 0; font-size: 12.5px; }
+    .sc-pill.sc-pill--loss { height: 24px; padding: 0 10px 0 8.5px; gap: 5px; font-size: 13px; }
+    .sc-pill--lg { height: auto; padding: 0; font-size: 13.5px; }
 
     /* Scene One (D2) phone typography, cards & touch targets */
     .d2-head-sub { margin-top: 4px; font-size: 14px; line-height: 1.38; }
@@ -2660,9 +2938,9 @@
     .d2-good-inline { font-size: 12.5px; }
     .d2-beat h3 { font-size: 16.5px; line-height: 1.28; margin-bottom: 4px; }
     .d2-beat p { font-size: 14px; line-height: 1.45; }
-    .d2-beat--turn { padding: 4px 0 4px 14px; margin-left: 0; }
-    .d2-turn-beam { left: 0; top: 2px; bottom: 2px; width: 4px; }
-    .d2-split { gap: 14px; margin: 10px 0 4px; padding: 10px 0; }
+    .d2-beat--turn { padding: 4px 0; margin-left: 0; }
+    .d2-turn-beam { display: none; }
+    .d2-split { gap: 14px; margin: 10px 0 4px; padding: 2px 0; }
     .d2-split-kicker { font-size: 12px; letter-spacing: 0.08em; }
     .d2-split-val { font-size: 17.5px; }
     .d2-split-sub { font-size: 13px; }
@@ -2763,7 +3041,7 @@
     }
     .sc-read-head { margin-bottom: 10px; }
     .sc-read-tag { font-size: 13px; }
-    .sc-read-tag .sc-chip { width: 13px; height: 13px; }
+    .sc-read-tag .sc-chip { width: 0.72em; height: 0.72em; }
     .sc-read-voice { padding-left: 14px; margin-bottom: 12px; }
     .sc-read-title {
       font-size: 15.5px;
@@ -2810,7 +3088,7 @@
     .reverso-rails::before { top: 0; bottom: auto; }
     .reverso-rails::after  { bottom: 0; top: auto; }
 
-    /* Unlocked landscape: 2-column architectural split (sticky card left, 493px editorial right, full-width foot wordmark) */
+    /* Unlocked landscape: 2-column architectural split (full-width top wordmark, sticky card left, editorial right) */
     body.is-world-dark .composition-frame {
       grid-template-columns: calc(var(--card-w) + 52px) minmax(0, 1fr);
       grid-template-rows: auto auto auto auto;
@@ -2822,7 +3100,7 @@
     body.is-world-dark .composition-frame::before {
       content: "";
       grid-column: 2;
-      grid-row: 1 / 4;
+      grid-row: 2 / 5;
       align-self: stretch;
       justify-self: start;
       width: 0;
@@ -2832,20 +3110,20 @@
     body.is-world-dark .composition-frame > .stage {
       order: 0;
       grid-column: 1;
-      grid-row: 1 / 4;
+      grid-row: 2 / 5;
       position: sticky;
-      top: max(20px, calc((100dvh - var(--card-w) * 4 / 3) / 2));
-      margin: max(20px, calc((100dvh - var(--card-w) * 4 / 3) / 2)) 24px 24px 28px;
+      top: max(18px, calc((100dvh - var(--card-w) * 4 / 3) / 2));
+      margin: 18px 24px 24px 28px;
       align-self: start;
       justify-self: start;
     }
     body.is-world-dark .left-proof {
       order: 0;
       grid-column: 2;
-      grid-row: 1;
+      grid-row: 2;
       max-width: none;
       width: auto;
-      margin: 20px 28px 0 40px;
+      margin: 18px 28px 0 40px;
       padding: 14px 0 24px 0;
       border-top: 1px solid rgba(214, 188, 132, 0.22);
     }
@@ -2853,31 +3131,31 @@
     body.is-world-dark .deconstructed-stage {
       order: 0;
       grid-column: 2;
-      grid-row: 2;
+      grid-row: 3;
       max-width: none;
       width: auto;
       margin: 0 28px 0 40px;
       padding: 0 0 24px 0;
       border-left: none;
     }
-    /* Scene Two (The Dealt Hand) landscape editorial column: Turn/River/Rosa in row 1, Earned Solver Proof in row 2 */
+    /* Scene Two (The Dealt Hand) landscape editorial column: Turn/River/Rosa in row 2, Earned Solver Proof in row 3 */
     body.is-world-dark.is-phone-scene-d3 .deconstructed-stage {
-      grid-row: 1;
-      margin: 20px 28px 0 40px;
+      grid-row: 2;
+      margin: 18px 28px 0 40px;
       padding: 0 0 24px 0;
     }
     body.is-world-dark.is-phone-scene-d3 .left-proof {
-      grid-row: 2;
+      grid-row: 3;
       margin: 0 28px 0 40px;
       padding: 18px 0 24px 0;
     }
     body.is-world-dark .q-door {
       order: 0;
       grid-column: 2;
-      grid-row: 3;
+      grid-row: 4;
       max-width: none;
       width: auto;
-      margin: 0 28px 24px 40px;
+      margin: 0 28px 34px 40px;
       padding: 18px 0 0 0;
       border-top: 1px solid rgba(214, 188, 132, 0.22);
     }
@@ -2897,9 +3175,14 @@
     body.is-world-dark .brand-wordmark {
       order: 0;
       grid-column: 1 / -1;
-      grid-row: 4;
-      padding: 18px 0 26px;
-      border-top: 0.5px solid rgba(214, 188, 132, 0.14);
+      grid-row: 1;
+      margin: 0;
+      padding: 12px 0 11px;
+      border-top: none;
+      border-bottom: 0.5px solid rgba(214, 188, 132, 0.14);
+    }
+    body.is-world-dark .brand-wordmark svg {
+      height: 22px;
     }
 
     /* Generous landscape editorial column proportions (493px content width at 844x390) */
@@ -2922,26 +3205,31 @@
 <canvas class="scene-canvas" id="sceneCanvas" aria-hidden="true"></canvas>
 <svg class="fallback-webbing" id="fallbackWebbingSvg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
 
-<!-- DECONSTRUCTED BLACK-SIDE SCENES: Direction 2 (Hand 12, Corrected Open-Ground) + Direction 3 (Lesson 4, Felt Archipelago) -->
+<!-- DECONSTRUCTED BLACK-SIDE SCENES: Direction 2 (Hand One, Corrected Open-Ground) + Direction 3 (Lesson 4, Felt Archipelago) -->
 <div class="composition-frame" id="compositionFrame">
 <div class="deconstructed-stage" id="deconstructedStage" aria-hidden="true">
 
-  <!-- SCENE D2: THE LIVING HAND TIMELINE (HAND 12 — CORRECTED, ZERO BACKDROP PANELS) -->
+  <!-- SCENE D2: THE LIVING HAND TIMELINE (HAND ONE — CORRECTED, ZERO BACKDROP PANELS) -->
   <section class="scene-layer scene-d2" id="sceneD2" aria-hidden="true">
     <div class="sc-desktop">
       <div class="d2-left">
         <div class="d2-head" data-d2="head">
           <div>
-            <div class="sc-eyebrow">HAND 12<br>DECISIONS</div>
+            <div class="sc-eyebrow">HAND ONE<br>DECISIONS</div>
           </div>
           <div class="d2-head-pills">
-            <span class="sc-pill sc-pill--win">✓ 3 good</span>
-            <span class="sc-pill sc-pill--loss">× 1</span>
+            <span class="sc-pill sc-pill--win" data-d2="tallyWin">✓ 3 good</span>
+            <span class="sc-pill sc-pill--loss" data-d2="tallyLoss" aria-label="1 mistake"><svg class="sc-mistake-x" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2.0 2.0L8.0 8.0M8.0 2.0L2.0 8.0" stroke="currentColor" stroke-width="1.95" stroke-linecap="round"/></svg><span class="sc-mistake-count">1</span></span>
           </div>
         </div>
 
-        <div class="d2-timeline">
-          <div class="d2-spine" data-d2="spine"></div>
+        <div class="d2-timeline" id="d2Timeline">
+          <div class="d2-spine-track" data-d2="spineTrack" aria-hidden="true">
+            <div class="d2-rail"></div>
+            <div class="d2-spine" data-d2="spine"></div>
+            <div class="d2-wake" data-d2="wake"></div>
+            <div class="d2-tip" data-d2="tip"></div>
+          </div>
 
           <div class="d2-beat" data-d2="b1">
             <span class="d2-node"></span>
@@ -2949,7 +3237,7 @@
               <span class="d2-street-tag">1 of 4<br>Preflop</span>
               <span class="d2-good-inline">✓ Good decision</span>
             </div>
-            <h3>Raised to 30 preflop</h3>
+            <h3>Raised to <span class="sc-amt">30<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span> preflop</h3>
             <p>They’ve got fewer ways to reraise with aces when you hold one.</p>
           </div>
 
@@ -2959,7 +3247,7 @@
               <span class="d2-street-tag">2 of 4<br>Flop</span>
               <span class="d2-good-inline">✓ Good decision</span>
             </div>
-            <h3>Bet 45 on the flop</h3>
+            <h3>Bet <span class="sc-amt">45<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span> on the flop</h3>
             <p>You hit your king with a kicker worth betting.</p>
           </div>
 
@@ -2969,7 +3257,7 @@
               <span class="d2-street-tag">3 of 4<br>Turn</span>
               <span class="d2-good-inline">✓ Good decision</span>
             </div>
-            <h3>Bet 75 on the turn</h3>
+            <h3>Bet <span class="sc-amt">75<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span> on the turn</h3>
           </div>
 
           <div class="d2-beat d2-beat--turn" data-d2="b4">
@@ -2977,12 +3265,12 @@
             <div class="d2-turn-beam" data-d2="turnBeam"></div>
             <div class="d2-beat-top">
               <span class="sc-eyebrow">4 of 4<br>River coach</span>
-              <span class="sc-pill sc-pill--loss">× Mistake</span>
+              <span class="sc-pill sc-pill--loss" data-d2="mistakePill"><svg class="sc-mistake-x" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2.0 2.0L8.0 8.0M8.0 2.0L2.0 8.0" stroke="currentColor" stroke-width="1.95" stroke-linecap="round"/></svg><span class="sc-mistake-word">Mistake</span></span>
             </div>
             <div class="d2-split">
               <div class="d2-split-col d2-split-col--yours" data-d2="splitL">
                 <div class="d2-split-kicker">× Your play</div>
-                <div class="d2-split-val">Called 200</div>
+                <div class="d2-split-val">Called <span class="sc-amt">200<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span></div>
               </div>
               <div class="d2-split-col d2-split-col--best" data-d2="splitR">
                 <div class="d2-split-kicker">→ Best play</div>
@@ -2994,7 +3282,7 @@
 
         <div class="d2-dock">
           <div>
-            <div class="d2-dock-label">Board<br>Hand 12</div>
+            <div class="d2-dock-label">Board<br>Hand One</div>
             <div class="d2-board-row">
               <span class="d2-card-wrap"><span class="sc-card diamond " data-d2-card="0" aria-hidden="true"><span class="sc-rank">K</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 0Q27 12 37 20Q27 28 20 40Q13 28 3 20Q13 12 20 0Z"/></svg></span></span>
               <span class="d2-card-wrap"><span class="sc-card club " data-d2-card="1" aria-hidden="true"><span class="sc-rank">9</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M18 29C12 38 1 34 1 25C1 18 8 14 14 17C6 9 12 1 20 1C28 1 34 9 26 17C32 14 39 18 39 25C39 34 28 38 22 29Q23 35 27 39H13Q17 35 18 29Z"/></svg></span></span>
@@ -3017,25 +3305,25 @@
         <div class="d2-odds" data-d2="odds">
           <div class="d2-odds-head">
             <span class="sc-eyebrow">River odds<br>Priced in chips</span>
-            <span class="d2-pot-inline">Pot 700</span>
+            <span class="d2-pot-inline">Pot <span class="sc-amt">700<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span></span>
           </div>
           <div class="d2-pct-grid">
             <div>
-              <div class="d2-pct-val d2-pct-val--asks">22.2%</div>
+              <div class="d2-pct-val d2-pct-val--asks" data-d2="pctAsks">22.2%</div>
               <div class="d2-pct-sub">The pot asks better than 1 in 5</div>
             </div>
             <div>
-              <div class="d2-pct-val d2-pct-val--wins">15.0%</div>
+              <div class="d2-pct-val d2-pct-val--wins" data-d2="pctWins">15.0%</div>
               <div class="d2-pct-sub">Your hand wins 1 in 7</div>
             </div>
           </div>
           <div class="d2-bars">
             <div>
-              <div class="d2-bar-meta"><span>Call price (200 into 700)</span><strong>22.2%</strong></div>
+              <div class="d2-bar-meta"><span>Call price (<span class="sc-amt">200<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span> into <span class="sc-amt">700<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span>)</span><strong data-d2="metaAsks">22.2%</strong></div>
               <div class="d2-track"><div class="d2-fill d2-fill--asks" data-d2="barAsks"></div></div>
             </div>
             <div>
-              <div class="d2-bar-meta"><span>Ace-King vs Rosa’s raise</span><strong>15.0%</strong></div>
+              <div class="d2-bar-meta"><span>Ace-King vs Rosa’s raise</span><strong data-d2="metaWins">15.0%</strong></div>
               <div class="d2-track"><div class="d2-fill d2-fill--wins" data-d2="barWins"></div></div>
             </div>
             <div class="d2-breakeven" data-d2="breakeven"></div>
@@ -3045,18 +3333,23 @@
         <div class="d2-replay" data-d2="replay">
           <div class="d2-replay-head">
             <div class="d2-replay-bar" data-d2="replayBar"></div>
-            <div class="sc-eyebrow">Replay<br>Event 8 of 9</div>
-            <div class="d2-replay-title">Rosa raised to 300 <svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg> on the river.</div>
+            <div class="sc-eyebrow">Replay<br>Event <span data-d2="replayEventNum">8</span> of 9</div>
+            <div class="d2-replay-title">Rosa raised to <span class="sc-amt">300<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span> on the river.</div>
           </div>
           <div class="d2-scrub-track">
+            <i class="d2-scrub-dot" data-d2-sdot="0" style="left:0%" aria-hidden="true"></i>
+            <i class="d2-scrub-dot" data-d2-sdot="1" style="left:33.33%" aria-hidden="true"></i>
+            <i class="d2-scrub-dot" data-d2-sdot="2" style="left:66.67%" aria-hidden="true"></i>
+            <i class="d2-scrub-dot is-future" data-d2-sdot="3" style="left:100%" aria-hidden="true"></i>
             <div class="d2-scrub-fill" data-d2="scrubFill"></div>
+            <div class="d2-scrub-wake" data-d2="scrubWake" aria-hidden="true"></div>
             <div class="d2-scrub-knob" data-d2="scrubKnob"></div>
           </div>
           <div class="d2-stepper">
-            <span class="d2-step-done">✓ Preflop</span>
-            <span class="d2-step-done">✓ Flop</span>
-            <span class="d2-step-done">✓ Turn</span>
-            <span class="d2-step-now"><span class="d2-step-dot"></span>River</span>
+            <span class="d2-step-done" data-d2-step="0">✓ Preflop</span>
+            <span class="d2-step-done" data-d2-step="1">✓ Flop</span>
+            <span class="d2-step-done" data-d2-step="2">✓ Turn</span>
+            <span class="d2-step-now" data-d2-step="3"><span class="d2-step-dot"></span>River</span>
           </div>
           <div class="sc-btn-brass"><svg class="sc-spade-icon" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 1C15 8 2 15 2 24C2 33 13 36 18 29Q17 35 13 39H27Q23 35 22 29C27 36 38 33 38 24C38 15 25 8 20 1Z"/></svg> Practice this spot</div>
         </div>
@@ -3064,10 +3357,10 @@
       <div class="sc-read" data-d2="read">
         <div class="sc-read-head">
           <div class="sc-read-id">
-            <span class="sc-read-backs" aria-hidden="true"><span class="sc-read-card"></span><span class="sc-read-card"></span></span>
+            <span class="sc-read-backs" data-d2="readBacks" aria-hidden="true"><span class="sc-read-card"></span><span class="sc-read-card"></span></span>
             <span class="sc-eyebrow">Table read</span>
           </div>
-          <span class="sc-read-tag">Raised 300<svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg></span>
+          <span class="sc-read-tag">Raised 300<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span>
         </div>
         <div class="sc-read-voice">
           <div class="sc-read-bar" data-d2="readBar"></div>
@@ -3078,26 +3371,26 @@
           <div>
             <div class="sc-read-row-meta">
               <span class="sc-read-bucket">Full houses &amp; quads<span class="sc-read-examples">K-9, 9-9, 4-4</span></span>
-              <span class="sc-read-pct sc-read-pct--coral">58%</span>
+              <span class="sc-read-pct sc-read-pct--coral" data-d2-readpct="0">58%</span>
             </div>
             <div class="sc-read-track"><div class="sc-read-fill sc-read-fill--coral" style="width:58%;" data-d2-readbar="0"></div></div>
           </div>
           <div>
             <div class="sc-read-row-meta">
               <span class="sc-read-bucket">Trip nines<span class="sc-read-examples">9-8, 10-9</span></span>
-              <span class="sc-read-pct sc-read-pct--coral">27%</span>
+              <span class="sc-read-pct sc-read-pct--coral" data-d2-readpct="1">27%</span>
             </div>
             <div class="sc-read-track"><div class="sc-read-fill sc-read-fill--coral" style="width:27%;" data-d2-readbar="1"></div></div>
           </div>
           <div>
             <div class="sc-read-row-meta">
               <span class="sc-read-bucket">Missed draws &amp; bluffs<span class="sc-read-examples">J-10, Q-J</span></span>
-              <span class="sc-read-pct sc-read-pct--brass">15%</span>
+              <span class="sc-read-pct sc-read-pct--brass" data-d2-readpct="2">15%</span>
             </div>
             <div class="sc-read-track"><div class="sc-read-fill sc-read-fill--brass" style="width:15%;" data-d2-readbar="2"></div></div>
           </div>
         </div>
-        <p class="sc-read-note">Full houses, quads, and trip nines make up 85 of 100 raises like this one.</p>
+        <p class="sc-read-note" data-d2="readNote">Full houses, quads, and trip nines make up 85 of 100 raises like this one.</p>
       </div>
     </div>
 
@@ -3107,16 +3400,16 @@
         <div class="m-d2-coach">
           <div class="m-d2-beam" data-d2="mBeam"></div>
           <div class="m-d2-head">
-            <span class="sc-eyebrow">Hand 12<br>River coach</span>
+            <span class="sc-eyebrow">Hand One<br>River coach</span>
             <div class="d2-head-pills">
               <span class="sc-pill sc-pill--win">✓ 3 good</span>
-              <span class="sc-pill sc-pill--loss">× 1 mistake</span>
+              <span class="sc-pill sc-pill--loss sc-pill--sm"><svg class="sc-mistake-x sc-mistake-x--sm" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2.05 2.05L7.95 7.95M7.95 2.05L2.05 7.95" stroke="currentColor" stroke-width="2.0" stroke-linecap="round"/></svg><span class="sc-mistake-word"><span class="sc-mistake-count">1</span> mistake</span></span>
             </div>
           </div>
           <div class="m-d2-split">
             <div class="d2-split-col d2-split-col--yours">
               <div class="d2-split-kicker">× Your play</div>
-              <div class="d2-split-val">Called 200</div>
+              <div class="d2-split-val">Called <span class="sc-amt">200<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span></div>
             </div>
             <div class="d2-split-col d2-split-col--best">
               <div class="d2-split-kicker">→ Best play</div>
@@ -3147,7 +3440,7 @@
           <div class="m-d2-odds">
             <div class="m-d2-asks">Asks 22.2%</div>
             <div class="m-d2-wins">Wins 15.0%</div>
-            <div class="m-d2-pot">Pot 700<svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg></div>
+            <div class="m-d2-pot">Pot 700<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></div>
           </div>
         </div>
       </div>
@@ -3162,11 +3455,11 @@
           <div class="d3-top-row" data-d3="topRow">
             <div>
               <div class="sc-eyebrow sc-eyebrow--muted">Turn<br>Pot</div>
-              <div class="d3-pot-val"><span>1,840</span><svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg></div>
+              <div class="d3-pot-val"><span data-d3="potNum">1,840</span><svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></div>
             </div>
             <div class="d3-rosa" data-d3="rosa">
-              <div class="d3-rosa-backs"><span class="d3-mini-back"></span><span class="d3-mini-back"></span></div>
-              <div class="d3-rosa-pill"><span>Rosa</span><span class="d3-rosa-bet">400<svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg></span></div>
+              <div class="d3-rosa-backs" data-d3="rosaBacks"><span class="d3-mini-back"></span><span class="d3-mini-back"></span></div>
+              <div class="d3-rosa-pill"><span>Rosa</span><span class="d3-rosa-bet">400<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span></div>
             </div>
           </div>
 
@@ -3185,7 +3478,7 @@
             </div>
             <div data-d3="youInfo">
               <div class="sc-eyebrow sc-eyebrow--muted">You</div>
-              <div class="d3-you-stack">6,250</div>
+              <div class="d3-you-stack"><span class="sc-amt"><span data-d3="stackNum">6,250</span><svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span></div>
               <div class="d3-hand-name">Ten-eight offsuit</div>
               <div class="d3-outs-note">8 clean river outs</div>
             </div>
@@ -3199,7 +3492,7 @@
             <h2>A seven or a queen still makes your straight.</h2>
           </div>
           <div class="d3-actions" data-d3="actions">
-            <div class="sc-btn-call">Call 400<svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg></div>
+            <div class="sc-btn-call">Call 400<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></div>
             <div class="sc-btn-hint">Hint</div>
           </div>
         </div>
@@ -3207,14 +3500,14 @@
 
       <div class="d3-right">
         <div>
-          <div class="sc-eyebrow sc-eyebrow--mint" style="opacity:0.78;">River dealt</div>
+          <div class="sc-eyebrow sc-eyebrow--mint">River dealt</div>
           <div class="d3-river-top">
             <div class="d3-river-card-box">
               <span class="sc-card heart sc-card--halo" data-d3="riverCard" aria-hidden="true"><span class="sc-rank">Q</span><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 38C17 33 1 22 1 12C1 1 15 -2 20 8C25 -2 39 1 39 12C39 22 23 33 20 38Z"/></svg></span>
             </div>
             <div data-d3="payoff">
               <span class="sc-pill sc-pill--win sc-pill--lg">✓ Queen-high straight</span>
-              <div class="d3-win-amt">+1,840</div>
+              <div class="d3-win-amt"><span class="sc-amt"><span data-d3="winNum">+1,840</span><svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span></div>
               <div class="d3-win-sub">Queen-high straight takes the pot at showdown.</div>
             </div>
           </div>
@@ -3223,48 +3516,48 @@
         <div class="d3-math" data-d3="math">
           <div class="d3-math-bar" data-d3="mathBar"></div>
           <h3>The river completed your straight.</h3>
-          <div class="d3-math-row"><span>You put in</span><strong>400</strong></div>
-          <div class="d3-math-row"><span>You got back</span><strong>2,240</strong></div>
-          <div class="d3-math-row d3-math-row--total"><span>The difference was</span><strong>+1,840</strong></div>
+          <div class="d3-math-row"><span>You put in</span><strong><span class="sc-amt"><span data-d3-mathnum="0">400</span><svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span></strong></div>
+          <div class="d3-math-row"><span>You got back</span><strong><span class="sc-amt"><span data-d3-mathnum="1">2,240</span><svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span></strong></div>
+          <div class="d3-math-row d3-math-row--total"><span>The difference was</span><strong><span class="sc-amt"><span data-d3-mathnum="2">+1,840</span><svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span></strong></div>
         </div>
       </div>
       <div class="sc-read" data-d3="read">
         <div class="sc-read-head">
           <div class="sc-read-id">
-            <span class="sc-read-backs" aria-hidden="true"><span class="sc-read-card"></span><span class="sc-read-card"></span></span>
+            <span class="sc-read-backs" data-d3="readBacks" aria-hidden="true"><span class="sc-read-card"></span><span class="sc-read-card"></span></span>
             <span class="sc-eyebrow">Table read</span>
           </div>
-          <span class="sc-read-tag">Bet 400<svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg></span>
+          <span class="sc-read-tag">Bet 400<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span>
         </div>
         <div class="sc-read-voice">
           <div class="sc-read-bar" data-d3="readBar"></div>
-          <div class="sc-read-title">Rosa bet 400 on the turn.</div>
-          <div class="sc-read-line">Rosa raised preflop, bet the flop, and bet 400 on the turn.</div>
+          <div class="sc-read-title">Rosa bet <span class="sc-amt">400<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span> on the turn.</div>
+          <div class="sc-read-line">Rosa raised preflop, bet the flop, and bet <span class="sc-amt">400<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span> on the turn.</div>
         </div>
         <div class="sc-read-mix">
           <div>
             <div class="sc-read-row-meta">
               <span class="sc-read-bucket">Top pair<span class="sc-read-examples">J-8, J-10</span></span>
-              <span class="sc-read-pct sc-read-pct--brass">52%</span>
+              <span class="sc-read-pct sc-read-pct--brass" data-d3-readpct="0">52%</span>
             </div>
             <div class="sc-read-track"><div class="sc-read-fill sc-read-fill--brass" style="width:52%;" data-d3-readbar="0"></div></div>
           </div>
           <div>
             <div class="sc-read-row-meta">
               <span class="sc-read-bucket">Two pair and sets<span class="sc-read-examples">J-9, 9-9, 4-4</span></span>
-              <span class="sc-read-pct sc-read-pct--coral">30%</span>
+              <span class="sc-read-pct sc-read-pct--coral" data-d3-readpct="1">30%</span>
             </div>
             <div class="sc-read-track"><div class="sc-read-fill sc-read-fill--coral" style="width:30%;" data-d3-readbar="1"></div></div>
           </div>
           <div>
             <div class="sc-read-row-meta">
               <span class="sc-read-bucket">Draws and bluffs<span class="sc-read-examples">10-7, 8-7</span></span>
-              <span class="sc-read-pct sc-read-pct--mint">18%</span>
+              <span class="sc-read-pct sc-read-pct--mint" data-d3-readpct="2">18%</span>
             </div>
             <div class="sc-read-track"><div class="sc-read-fill sc-read-fill--mint" style="width:18%;" data-d3-readbar="2"></div></div>
           </div>
         </div>
-        <p class="sc-read-note">Your straight beats every hand she can hold here.</p>
+        <p class="sc-read-note" data-d3="readNote">Your straight beats every hand she can hold here.</p>
       </div>
     </div>
 
@@ -3277,7 +3570,7 @@
             <div class="sc-eyebrow">Turn coach<br>17.9%</div>
             <div class="m-d3-verdict">
               <span class="sc-pill sc-pill--win">✓ Straight</span>
-              <span class="m-d3-plus">+1,840</span>
+              <span class="m-d3-plus"><span class="sc-amt">+1,840<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span></span>
             </div>
           </div>
           <div class="m-d3-river">
@@ -3293,11 +3586,11 @@
           </div>
           <div>
             <div class="sc-eyebrow sc-eyebrow--muted" style="font-size:9.5px;">Pot</div>
-            <div class="m-d3-pot-num">1,840</div>
+            <div class="m-d3-pot-num"><span class="sc-amt">1,840<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></span></div>
             <div class="m-d3-outs">8 clean outs</div>
           </div>
         </div>
-        <div class="sc-btn-call m-d3-call">Call 400<svg class="sc-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke-dasharray="4.9 3.35" stroke-width="2.8"/><circle cx="12" cy="12" r="7.1" stroke-width="1"/></svg></div>
+        <div class="sc-btn-call m-d3-call">Call 400<svg class="sc-chip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#172720"/><g stroke="#EEF2EF" stroke-width="2.75" stroke-linecap="butt"><line x1="19.1" y1="12" x2="21.9" y2="12"/><line x1="2.1" y1="12" x2="4.9" y2="12"/><line x1="15.55" y1="18.15" x2="16.95" y2="20.57"/><line x1="8.45" y1="5.85" x2="7.05" y2="3.43"/><line x1="8.45" y1="18.15" x2="7.05" y2="20.57"/><line x1="15.55" y1="5.85" x2="16.95" y2="3.43"/></g><circle cx="12" cy="12" r="10.6" stroke="#8FA89C" stroke-width="1.35"/><circle cx="12" cy="12" r="6.45" fill="#F4F6F5"/><g stroke="#6E8078" stroke-width="1.45" stroke-linecap="round" fill="none"><path d="M 9.6 8.35 A 4.2 4.2 0 0 1 14.4 8.35"/><path d="M 16.05 12.6 A 4.2 4.2 0 0 1 13.6 15.95"/><path d="M 10.4 15.95 A 4.2 4.2 0 0 1 7.95 12.6"/></g></svg></div>
       </div>
     </div>
   </section>
@@ -3375,19 +3668,19 @@
     </div>
     <div class="lp-hero">
       <div class="lp-hero-lockup">
-        <span class="lp-num">59×</span>
+        <span class="lp-num" data-lp="num">59×</span>
         <span class="lp-tag">Tighter</span>
       </div>
       <span class="lp-unit">% of pot in error</span>
     </div>
     <div class="lp-gauges">
       <div>
-        <div class="lp-gmeta"><span>Published solver (flop)</span><strong>0.108%</strong></div>
-        <div class="lp-track"><div class="lp-bar lp-bar--ref"></div></div>
+        <div class="lp-gmeta"><span>Published solver (flop)</span><strong data-lp="refVal">0.108%</strong></div>
+        <div class="lp-track"><div class="lp-bar lp-bar--ref" data-lp="refBar"></div></div>
       </div>
       <div>
-        <div class="lp-gmeta lp-gmeta--straddle"><span>Straddle (flop)</span><strong>0.0018%</strong></div>
-        <div class="lp-track"><div class="lp-bar lp-bar--straddle"></div></div>
+        <div class="lp-gmeta lp-gmeta--straddle"><span>Straddle (flop)</span><strong data-lp="straddleVal">0.0018%</strong></div>
+        <div class="lp-track lp-track--straddle"><div class="lp-bar lp-bar--straddle" data-lp="straddleBar"></div></div>
       </div>
     </div>
     <div class="lp-lines">
@@ -3412,7 +3705,7 @@
     </div>
   </aside>
 
-  <div class="brand-wordmark" id="brandWordmark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="308 136 1200 248" preserveAspectRatio="xMinYMax meet" overflow="visible" aria-label="Straddle" role="img" focusable="false">
+  <div class="brand-wordmark" id="brandWordmark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="308 136 1200 248" preserveAspectRatio="xMidYMid meet" overflow="visible" aria-label="Straddle" role="img" focusable="false">
   <defs>
     <linearGradient id="wmIntGold" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#FFF8E6"/>
@@ -3488,11 +3781,11 @@
   const R6_CFG = Object.freeze({
     version: 'round6-build',
     mobileCardRatio: 0.955,
-    desktopVhRatio: 0.675,
+    desktopVhRatio: 0.655,
     flinqueFloor: 0.092,
     dwellMs: 8000,
     transitionMs: 1150,
-    arrivalMs: 980
+    arrivalMs: 2140
   });
   const JOIN_URL = 'https://testflight.apple.com/join/nzn6e66M';
 
@@ -3540,7 +3833,8 @@
   // 0. SIZING LAW & RESPONSIVE DECONSTRUCTED FLANK LAYOUT
   // =========================================================================
   const DESIGN_W = 1440, DESIGN_H = 900;
-  let cardW = 606, cardH = 808, sealD = 134, slipW = 436, camD = 2384, cachedVw = window.innerWidth, cachedVh = window.innerHeight, cachedFlankRW = 358;
+  let cardW = 588, cardH = 784, sealD = 130, slipW = 424, camD = 2313, cachedVw = window.innerWidth, cachedVh = window.innerHeight, cachedFlankRW = 366;
+  let desktopDarkShiftY = 18;
   let compScale = 1, compW = DESIGN_W, compH = DESIGN_H;
   let isPhone = false, isPhonePortrait = false, isPhoneLandscape = false;
   const PHONE_MEDIA = '(max-width: 760px), (max-height: 500px) and (max-width: 960px), (pointer: coarse) and (hover: none)';
@@ -3551,6 +3845,33 @@
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
   function smoothstep(e0, e1, x) { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); }
   function easeOutCubic(t) { const u = 1 - clamp(t, 0, 1); return 1 - u * u * u; }
+  // Living Hand 2.0 Canonical Motion Curves & Critically Damped Springs (MOTION-STANDARD.md §3.1)
+  function solveCubicBezier(x1, y1, x2, y2, x) {
+    const xc = clamp(x, 0, 1);
+    if (xc <= 0) return 0;
+    if (xc >= 1) return 1;
+    let t = xc;
+    for (let i = 0; i < 6; i++) {
+      const mt = 1 - t;
+      const bx = 3 * mt * mt * t * x1 + 3 * mt * t * t * x2 + t * t * t;
+      const dx = 3 * mt * mt * x1 + 6 * mt * t * (x2 - x1) + 3 * t * t * (1 - x2);
+      if (Math.abs(dx) < 1e-6) break;
+      t = clamp(t - (bx - xc) / dx, 0, 1);
+    }
+    const mt = 1 - t;
+    return clamp(3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t * t * t, 0, 1);
+  }
+  function motionBezierOut(u)   { return solveCubicBezier(0.22, 1.0, 0.36, 1.0, u); }
+  function motionBezierSweep(u) { return solveCubicBezier(0.25, 0.80, 0.30, 1.0, u); }
+  function motionBezierEnter(u) { return solveCubicBezier(0.05, 0.7, 0.10, 1.0, u); }
+  function motionBezierTurn(u)  { return solveCubicBezier(0.50, 0.05, 0.50, 0.95, u); }
+  function motionDampedSpring(tMs, responseSec) {
+    if (tMs <= 0) return 0;
+    const w = (2 * Math.PI) / responseSec;
+    const x = w * (tMs / 1000);
+    const v = 1 - (1 + x) * Math.exp(-x);
+    return v > 0.999 ? 1 : v;
+  }
 
   function snapCardSize() {
     const rawVw = window.innerWidth, rawVh = window.innerHeight;
@@ -3569,7 +3890,7 @@
     compW = vw; compH = vh;
     document.documentElement.classList.toggle('is-comp-scaled', needsScale);
     if (isPhoneLandscape) {
-      const rawW = Math.min((rawVh - 62) * 0.75, rawVw * 0.38, Math.max(246, rawVw - 504), 420);
+      const rawW = Math.min((rawVh - 84) * 0.75, rawVw * 0.38, Math.max(228, rawVw - 504), 420);
       cardW = Math.max(180, Math.floor(rawW / 6) * 6);
       cardH = Math.round((cardW * 4) / 3);
       sealD = Math.max(54, Math.round((cardW * 0.22) / 2) * 2);
@@ -3603,39 +3924,50 @@
     root.setProperty('--slip-w', slipW + 'px');
     root.setProperty('--perspective', camD + 'px');
 
-    // Compute flank bounds strictly clear of card and bottom-right exclusion zone
+    // Compute flank bounds and top header zone strictly clear of card
     const cardLeft = (vw - cardW) * 0.5;
     const cardRight = cardLeft + cardW;
     const cardTop = (vh - cardH) * 0.5;
     const cardBot = cardTop + cardH;
 
     if (!isPhone && vw > 760) {
+      const headerH = 28;
+      const targetHeaderZone = Math.round(clamp(vh * 0.0844, 76, 94));
+      desktopDarkShiftY = Math.max(0, Math.round(targetHeaderZone - cardTop));
+      const unlockedCardTop = cardTop + desktopDarkShiftY;
+      const unlockedCardBot = cardBot + desktopDarkShiftY;
+      const headerTop = Math.max(20, Math.min(48, Math.round((unlockedCardTop - headerH) * 0.5)));
+
       const flankW = cardLeft;
       const padOuter = Math.max(26, Math.min(54, Math.round(flankW * 0.072)));
       const padCard  = Math.max(26, Math.min(48, Math.round(flankW * 0.068)));
       const maxColW  = Math.min(430, Math.max(260, flankW - padOuter - padCard));
       const leftX    = Math.max(24, Math.round(cardLeft - padCard - maxColW));
       const rightX   = Math.round(cardRight + padCard);
-      const topY     = Math.max(36, Math.min(Math.round(cardTop - 4), 76));
-      const botY     = Math.min(vh - 36, Math.max(Math.round(cardBot - 10), vh - 60));
-      const stageH   = Math.min(824, Math.max(660, botY - topY));
-      const stageTop = Math.round((vh - stageH) * 0.5);
-      // Right flank strictly confined to upper half so bottom-right is 100% pure webbed obsidian!
+      const availH   = unlockedCardBot - unlockedCardTop;
+      const stageH   = Math.min(824, Math.max(660, Math.round(availH)));
+      const stageTop = Math.round(unlockedCardTop + (availH - stageH) * 0.5);
+      // Right flank strictly confined so River Odds/Replay, Table Read, and Private Doorway sit in balanced rhythm
       const rightMaxH = Math.min(460, Math.round(vh * 0.51));
       root.setProperty('--flank-l-x', leftX + 'px');
       root.setProperty('--flank-l-w', Math.round(maxColW) + 'px');
       root.setProperty('--flank-r-x', rightX + 'px');
       cachedFlankRW = Math.round(maxColW);
       root.setProperty('--flank-r-w', cachedFlankRW + 'px');
+      root.setProperty('--header-top', headerTop + 'px');
+      root.setProperty('--header-h', headerH + 'px');
       root.setProperty('--stage-top', stageTop + 'px');
       root.setProperty('--stage-h', Math.round(stageH) + 'px');
       root.setProperty('--right-max-h', rightMaxH + 'px');
-      const cornerTop = vh - 132; // clears shipped 104x104 .corner-mark at bottom:28px
-      const readEstH = vh <= 830 ? 168 : 202;
-      const minClearUpper = stageTop + (vh <= 830 ? 426 : 458);
-      const maxReadTop = cornerTop - 30 - readEstH;
-      const readTop = Math.max(minClearUpper, Math.min(maxReadTop, stageTop + Math.round(stageH * 0.575)));
+      // Rebalanced right flank: centre Table Read cleanly between River Odds/Replay and Private Doorway (wordmark now at top)
+      const upperEnd = stageTop + 383;
+      const doorTopEst = stageTop + stageH - 86;
+      const readEstH = 229;
+      const centeredReadTop = upperEnd + Math.round((doorTopEst - upperEnd - readEstH) * 0.5);
+      const readTop = Math.max(stageTop + 402, Math.min(doorTopEst - 24 - readEstH, centeredReadTop));
       root.setProperty('--read-top', Math.round(readTop) + 'px');
+    } else {
+      desktopDarkShiftY = 0;
     }
     return cardW;
   }
@@ -5037,52 +5369,97 @@
   const gateSubmit = document.getElementById('gateSubmit');
 
   // Cache choreographed sub-elements for zero-allocation 60 fps updates!
+  const lpEls = {
+    root:        document.getElementById('leftProof'),
+    num:         document.querySelector('[data-lp="num"]'),
+    refVal:      document.querySelector('[data-lp="refVal"]'),
+    refBar:      document.querySelector('[data-lp="refBar"]'),
+    straddleVal: document.querySelector('[data-lp="straddleVal"]'),
+    straddleBar: document.querySelector('[data-lp="straddleBar"]')
+  };
+
   const d2Els = {
-    head:      sceneD2El.querySelector('[data-d2="head"]'),
-    spine:     sceneD2El.querySelector('[data-d2="spine"]'),
-    turnBeam:  sceneD2El.querySelector('[data-d2="turnBeam"]'),
-    beats:     ['b1','b2','b3','b4'].map(k => sceneD2El.querySelector(`[data-d2="${k}"]`)),
-    splitL:    sceneD2El.querySelector('[data-d2="splitL"]'),
-    splitR:    sceneD2El.querySelector('[data-d2="splitR"]'),
-    cards:     [0,1,2,3,4].map(i => sceneD2El.querySelector(`[data-d2-card="${i}"]`)),
-    holes:     [0,1].map(i => sceneD2El.querySelector(`[data-d2-hole="${i}"]`)),
-    odds:      sceneD2El.querySelector('[data-d2="odds"]'),
-    barAsks:   sceneD2El.querySelector('[data-d2="barAsks"]'),
-    barWins:   sceneD2El.querySelector('[data-d2="barWins"]'),
-    breakeven: sceneD2El.querySelector('[data-d2="breakeven"]'),
-    replay:    sceneD2El.querySelector('[data-d2="replay"]'),
-    replayBar: sceneD2El.querySelector('[data-d2="replayBar"]'),
-    scrubFill: sceneD2El.querySelector('[data-d2="scrubFill"]'),
-    scrubKnob: sceneD2El.querySelector('[data-d2="scrubKnob"]'),
-    mBeam:     sceneD2El.querySelector('[data-d2="mBeam"]'),
-    mScrub:    sceneD2El.querySelector('[data-d2="mScrubFill"]'),
-    mCards:    [0,1,2,3,4].map(i => sceneD2El.querySelector(`[data-d2-mcard="${i}"]`)),
-    mHoles:    [0,1].map(i => sceneD2El.querySelector(`[data-d2-mhole="${i}"]`)),
-    read:      sceneD2El.querySelector('[data-d2="read"]'),
-    readBar:   sceneD2El.querySelector('[data-d2="readBar"]'),
-    readBars:  [0,1,2].map(i => sceneD2El.querySelector(`[data-d2-readbar="${i}"]`))
+    left:           sceneD2El.querySelector('.sc-desktop .d2-left'),
+    timeline:       sceneD2El.querySelector('#d2Timeline'),
+    spineTrack:     sceneD2El.querySelector('[data-d2="spineTrack"]'),
+    head:           sceneD2El.querySelector('[data-d2="head"]'),
+    tallyWin:       sceneD2El.querySelector('[data-d2="tallyWin"]'),
+    tallyLoss:      sceneD2El.querySelector('[data-d2="tallyLoss"]'),
+    mistakePill:    sceneD2El.querySelector('[data-d2="mistakePill"]'),
+    spine:          sceneD2El.querySelector('[data-d2="spine"]'),
+    wake:           sceneD2El.querySelector('[data-d2="wake"]'),
+    tip:            sceneD2El.querySelector('[data-d2="tip"]'),
+    turnBeam:       sceneD2El.querySelector('[data-d2="turnBeam"]'),
+    beats:          ['b1','b2','b3','b4'].map(k => sceneD2El.querySelector(`[data-d2="${k}"]`)),
+    nodes:          ['b1','b2','b3','b4'].map(k => sceneD2El.querySelector(`[data-d2="${k}"] .d2-node`)),
+    splitL:         sceneD2El.querySelector('[data-d2="splitL"]'),
+    splitR:         sceneD2El.querySelector('[data-d2="splitR"]'),
+    cards:          [0,1,2,3,4].map(i => sceneD2El.querySelector(`[data-d2-card="${i}"]`)),
+    turnTag:        sceneD2El.querySelector('.d2-turn-tag'),
+    holes:          [0,1].map(i => sceneD2El.querySelector(`[data-d2-hole="${i}"]`)),
+    odds:           sceneD2El.querySelector('[data-d2="odds"]'),
+    pctAsks:        sceneD2El.querySelector('[data-d2="pctAsks"]'),
+    pctWins:        sceneD2El.querySelector('[data-d2="pctWins"]'),
+    metaAsks:       sceneD2El.querySelector('[data-d2="metaAsks"]'),
+    metaWins:       sceneD2El.querySelector('[data-d2="metaWins"]'),
+    barAsks:        sceneD2El.querySelector('[data-d2="barAsks"]'),
+    barWins:        sceneD2El.querySelector('[data-d2="barWins"]'),
+    breakeven:      sceneD2El.querySelector('[data-d2="breakeven"]'),
+    replay:         sceneD2El.querySelector('[data-d2="replay"]'),
+    replayBar:      sceneD2El.querySelector('[data-d2="replayBar"]'),
+    replayEventNum: sceneD2El.querySelector('[data-d2="replayEventNum"]'),
+    scrubFill:      sceneD2El.querySelector('[data-d2="scrubFill"]'),
+    scrubWake:      sceneD2El.querySelector('[data-d2="scrubWake"]'),
+    scrubKnob:      sceneD2El.querySelector('[data-d2="scrubKnob"]'),
+    scrubDots:      [0,1,2,3].map(i => sceneD2El.querySelector(`[data-d2-sdot="${i}"]`)),
+    steps:          [0,1,2,3].map(i => sceneD2El.querySelector(`[data-d2-step="${i}"]`)),
+    mBeam:          sceneD2El.querySelector('[data-d2="mBeam"]'),
+    mScrub:         sceneD2El.querySelector('[data-d2="mScrubFill"]'),
+    mCards:         [0,1,2,3,4].map(i => sceneD2El.querySelector(`[data-d2-mcard="${i}"]`)),
+    mHoles:         [0,1].map(i => sceneD2El.querySelector(`[data-d2-mhole="${i}"]`)),
+    read:           sceneD2El.querySelector('[data-d2="read"]'),
+    readBar:        sceneD2El.querySelector('[data-d2="readBar"]'),
+    readBars:       [0,1,2].map(i => sceneD2El.querySelector(`[data-d2-readbar="${i}"]`)),
+    readPcts:       [0,1,2].map(i => sceneD2El.querySelector(`[data-d2-readpct="${i}"]`)),
+    readNote:       sceneD2El.querySelector('[data-d2="readNote"]'),
+    readBacks:      Array.from(sceneD2El.querySelectorAll('[data-d2="readBacks"] .sc-read-card'))
   };
 
   const d3Els = {
+    left:      sceneD3El.querySelector('.sc-desktop .d3-left'),
+    right:     sceneD3El.querySelector('.sc-desktop .d3-right'),
     topRow:    sceneD3El.querySelector('[data-d3="topRow"]'),
+    potNum:    sceneD3El.querySelector('[data-d3="potNum"]'),
     rosa:      sceneD3El.querySelector('[data-d3="rosa"]'),
+    rosaBacks: Array.from(sceneD3El.querySelectorAll('[data-d3="rosaBacks"] .d3-mini-back')),
     board:     [0,1,2,3,4].map(i => sceneD3El.querySelector(`[data-d3-board="${i}"]`)),
     holes:     [0,1].map(i => sceneD3El.querySelector(`[data-d3-hole="${i}"]`)),
     youInfo:   sceneD3El.querySelector('[data-d3="youInfo"]'),
+    stackNum:  sceneD3El.querySelector('[data-d3="stackNum"]'),
     coach:     sceneD3El.querySelector('[data-d3="coach"]'),
     beam:      sceneD3El.querySelector('[data-d3="beam"]'),
     actions:   sceneD3El.querySelector('[data-d3="actions"]'),
     riverCard: sceneD3El.querySelector('[data-d3="riverCard"]'),
     payoff:    sceneD3El.querySelector('[data-d3="payoff"]'),
+    winNum:    sceneD3El.querySelector('[data-d3="winNum"]'),
     math:      sceneD3El.querySelector('[data-d3="math"]'),
     mathBar:   sceneD3El.querySelector('[data-d3="mathBar"]'),
+    mathRows:  Array.from(sceneD3El.querySelectorAll('[data-d3="math"] .d3-math-row')),
+    mathNums:  [0,1,2].map(i => sceneD3El.querySelector(`[data-d3-mathnum="${i}"]`)),
     mBeam:     sceneD3El.querySelector('[data-d3="mBeam"]'),
     mRiver:    sceneD3El.querySelector('[data-d3="mRiverCard"]'),
     mHoles:    [0,1].map(i => sceneD3El.querySelector(`[data-d3-mhole="${i}"]`)),
     read:      sceneD3El.querySelector('[data-d3="read"]'),
     readBar:   sceneD3El.querySelector('[data-d3="readBar"]'),
-    readBars:  [0,1,2].map(i => sceneD3El.querySelector(`[data-d3-readbar="${i}"]`))
+    readBars:  [0,1,2].map(i => sceneD3El.querySelector(`[data-d3-readbar="${i}"]`)),
+    readPcts:  [0,1,2].map(i => sceneD3El.querySelector(`[data-d3-readpct="${i}"]`)),
+    readNote:  sceneD3El.querySelector('[data-d3="readNote"]'),
+    readBacks: Array.from(sceneD3El.querySelectorAll('[data-d3="readBacks"] .sc-read-card'))
   };
+
+  function setTextIfChanged(el, txt) {
+    if (el && el.textContent !== txt) el.textContent = txt;
+  }
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reducedMotion = prefersReducedMotion.matches;
@@ -5127,15 +5504,20 @@
   ];
 
   // Scene Rotation State Machine (D2 first -> 8s still dwell -> 1.15s cross-dissolve -> D3 -> 8s still dwell -> D2 ...)
+  const PROOF_DUR_MS = 1360;
+  const D3_ARRIVAL_MS = 1650;
   let activeScene = 'd2';
   let scenePhase = 'hidden'; // 'hidden' | 'arriving' | 'dwelling' | 'transitioning'
   let sceneFrom = 'd2';
   let sceneTo = 'd3';
   let sceneAnimElapsedMs = 0;
   let sceneDwellElapsedMs = 0;
+  let proofPhase = 'hidden'; // 'hidden' | 'assembling' | 'settled'
+  let proofElapsedMs = 0;
+  let proofIgnited = false;
   let dwellTimer = null;
-  let debugSceneOverride = null; // { scene, choreo, transition, transitionFrom }
-  let lastD2Q = -1, lastD3Q = -1, lastStageClipKey = '', lastWebGLKey = '', lastStageTf = '', lastFrontVis = '', lastBackVis = '', lastD2Vis = '', lastD3Vis = '';
+  let debugSceneOverride = null; // { scene, choreo, transition, transitionFrom, proofMs, phoneLive }
+  let lastD2Q = -1, lastD3Q = -1, lastProofT = -1, lastStageClipKey = '', lastWebGLKey = '', lastStageTf = '', lastFrontVis = '', lastBackVis = '', lastD2Vis = '', lastD3Vis = '';
 
   let isUnlocked = false, activeWave = null, gateIsOpen = false, gateAccepting = false;
   let declineT = -1, coinGlintDelaySec = -1, autoAcceptTimer = null;
@@ -5171,15 +5553,22 @@
     }, R6_CFG.dwellMs);
   }
 
-  function startSceneArrival() {
+  function startSceneArrival(sceneId = 'd2') {
     clearDwellTimer();
-    activeScene = 'd2';
-    sceneFrom = 'd2';
-    sceneTo = 'd2';
+    activeScene = sceneId;
+    sceneFrom = sceneId;
+    sceneTo = sceneId;
     scenePhase = 'arriving';
     sceneAnimElapsedMs = 0;
     sceneDwellElapsedMs = 0;
     lastD2Q = -1; lastD3Q = -1;
+    if (!isPhone && proofPhase === 'hidden') {
+      proofPhase = reducedMotion ? 'settled' : 'assembling';
+      proofElapsedMs = reducedMotion ? PROOF_DUR_MS : 0;
+      proofIgnited = reducedMotion;
+      lastProofT = -1;
+      paintProof(proofElapsedMs, reducedMotion);
+    }
     wakeLoop();
   }
 
@@ -5201,6 +5590,13 @@
     activeScene = 'd2';
     sceneAnimElapsedMs = 0;
     sceneDwellElapsedMs = 0;
+    proofPhase = 'hidden';
+    proofElapsedMs = 0;
+    proofIgnited = false;
+    lastProofT = -1;
+    if (lpEls.straddleBar) {
+      lpEls.straddleBar.classList.remove('is-straddle-live', 'is-straddle-igniting');
+    }
     deconstructedStage.classList.remove('is-active');
     deconstructedStage.style.clipPath = '';
     deconstructedStage.style.webkitClipPath = '';
@@ -5209,179 +5605,507 @@
     lastStageClipKey = '';
   }
 
-  // Exact internal choreography for Direction 2 (Hand 12 — emerald spine draws, streets light, odds bars extend, runout deals)
-  function applyD2Choreo(q) {
-    const qc = clamp(q, 0, 1);
-    if (Math.abs(qc - lastD2Q) < 0.0004) return;
-    lastD2Q = qc;
-
-    const spineP = easeOutCubic(clamp(qc / 0.56, 0, 1));
-    if (d2Els.spine) d2Els.spine.style.transform = `scaleY(${spineP.toFixed(4)})`;
-    if (d2Els.mBeam) d2Els.mBeam.style.transform = `scaleY(${spineP.toFixed(4)})`;
-
-    const headP = easeOutCubic(clamp(qc / 0.30, 0, 1));
-    if (d2Els.head) {
-      d2Els.head.style.opacity = headP.toFixed(3);
-      d2Els.head.style.transform = `translate3d(0, ${((1 - headP) * 8).toFixed(2)}px, 0)`;
+  // Living Hand 2.0 Desktop Spine Geometry: exact 0pt top stub & 0pt bottom tail (Beat 1 center -> Beat 4 center)
+  // Uses untransformed layout offsets (offsetTop) so beat entry transforms never jitter spine span.
+  let d2SpineSpanPx = 220;
+  let d2NodeFracs = [0, 0.34, 0.68, 1.0];
+  function syncDesktopSpineBounds() {
+    if (isPhone || !d2Els.timeline || !d2Els.spineTrack || d2Els.nodes.length < 4) return;
+    if (d2Els.timeline.offsetHeight < 10) return;
+    const centers = [];
+    for (let i = 0; i < 4; i++) {
+      const b = d2Els.beats[i];
+      const n = d2Els.nodes[i];
+      if (!b || !n) return;
+      // .d2-node has translate: -50% -50%, so offsetTop is its exact layout center inside .d2-beat
+      centers.push(b.offsetTop + n.offsetTop);
     }
+    const topY = centers[0];
+    const botY = centers[3];
+    const span = Math.max(1, botY - topY);
+    d2SpineSpanPx = span;
+    d2NodeFracs = centers.map(c => clamp((c - topY) / span, 0, 1));
+    d2Els.spineTrack.style.top = topY.toFixed(2) + 'px';
+    d2Els.spineTrack.style.height = span.toFixed(2) + 'px';
+  }
 
-    const beatStarts = [0.08, 0.19, 0.29, 0.44];
-    for (let i = 0; i < d2Els.beats.length; i++) {
-      const el = d2Els.beats[i];
-      if (!el) continue;
-      const p = easeOutCubic(clamp((qc - beatStarts[i]) / 0.28, 0, 1));
-      el.style.opacity = p.toFixed(3);
-      el.style.transform = `translate3d(${((1 - p) * -10).toFixed(2)}px, ${((1 - p) * 6).toFixed(2)}px, 0)`;
+  // Living Hand 2.0 CardFlip.pose helper (MOTION-STANDARD.md §3.1 / W7 / E9.4)
+  function applyCardFlipPose(el, u, isDecisive, settledLiftY, settledRotZ) {
+    if (!el) return;
+    if (u <= 0) {
+      el.classList.add('is-slot');
+      el.classList.remove('is-card-back');
+      if (isDecisive) el.classList.remove('sc-card--halo');
+      el.style.opacity = '1';
+      el.style.transform = 'translate3d(0, 0, 0)';
+      return;
     }
+    el.classList.remove('is-slot');
+    if (u >= 1) {
+      el.classList.remove('is-card-back');
+      if (isDecisive) el.classList.add('sc-card--halo');
+      el.style.opacity = '1';
+      el.style.transform = `translate3d(0, ${settledLiftY.toFixed(2)}px, 0) rotateZ(${settledRotZ.toFixed(2)}deg)`;
+      return;
+    }
+    const p = motionBezierTurn(u);
+    const bell = Math.sin(Math.PI * p);
+    const liftY = -7 * bell + settledLiftY * p;
+    const sc = 1 + 0.06 * bell;
+    const bankZ = -4 * bell + settledRotZ * p;
+    const tiltX = 8 * bell;
+    let rotY;
+    if (p < 0.5) {
+      el.classList.add('is-card-back');
+      if (isDecisive) el.classList.remove('sc-card--halo');
+      rotY = p * 180;
+    } else {
+      el.classList.remove('is-card-back');
+      if (isDecisive) el.classList.remove('sc-card--halo');
+      rotY = (p - 1) * 180;
+    }
+    el.style.opacity = '1';
+    el.style.transform = `translate3d(0, ${liftY.toFixed(2)}px, 0) rotateX(${tiltX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${bankZ.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+  }
 
-    const turnBeamP = easeOutCubic(clamp((qc - 0.28) / 0.30, 0, 1));
-    if (d2Els.turnBeam) d2Els.turnBeam.style.transform = `scaleY(${turnBeamP.toFixed(4)})`;
-    const splitP = easeOutCubic(clamp((qc - 0.32) / 0.28, 0, 1));
-    if (d2Els.splitL) d2Els.splitL.style.transform = `translate3d(${((1 - splitP) * 8).toFixed(2)}px, 0, 0)`;
-    if (d2Els.splitR) d2Els.splitR.style.transform = `translate3d(${((1 - splitP) * -8).toFixed(2)}px, 0, 0)`;
+  // =========================================================================
+  // UNIFIED SECTION PAINTERS (Motion Round Two — Shared by Desktop & Phone)
+  // Every element carrying a measure, sequence, or verdict visibly arrives:
+  // dealt, drawn, counted, settled — zero grey fades, zero hidden delays,
+  // 0 Hz stillness at rest (except Straddle's living Solver Proof beacon).
+  // =========================================================================
 
-    // Upper-right Odds Calibration Instrument (hairlines + bars extending + break-even threshold dropping)
-    const oddsP = easeOutCubic(clamp((qc - 0.14) / 0.30, 0, 1));
-    if (d2Els.odds) {
-      d2Els.odds.style.opacity = oddsP.toFixed(3);
-      d2Els.odds.style.transform = `translate3d(0, ${((1 - oddsP) * 10).toFixed(2)}px, 0)`;
-    }
-    const barAsksP = easeOutCubic(clamp((qc - 0.22) / 0.38, 0, 1));
-    const barWinsP = easeOutCubic(clamp((qc - 0.28) / 0.38, 0, 1));
-    const beP      = easeOutCubic(clamp((qc - 0.50) / 0.24, 0, 1));
-    if (d2Els.barAsks) d2Els.barAsks.style.transform = `scaleX(${barAsksP.toFixed(4)})`;
-    if (d2Els.barWins) d2Els.barWins.style.transform = `scaleX(${barWinsP.toFixed(4)})`;
-    if (d2Els.breakeven) {
-      d2Els.breakeven.style.opacity = beP.toFixed(3);
-      d2Els.breakeven.style.transform = `scaleY(${beP.toFixed(4)})`;
-    }
+  // 1. Solver Proof: Published solver sweeps all the way across first (0.000% -> 0.108%),
+  //    59x counts in lockstep, then Straddle sliver lands last (0.0000% -> 0.0018%),
+  //    ignites, and holds the single living beacon blink on the settled page.
+  function paintProof(tMs, forceSettled) {
+    const settled = !!forceSettled || reducedMotion || tMs >= PROOF_DUR_MS;
+    const t = settled ? PROOF_DUR_MS : Math.max(0, tMs);
 
-    // Upper-right Replay Scrubber
-    const repP = easeOutCubic(clamp((qc - 0.30) / 0.30, 0, 1));
-    if (d2Els.replay) {
-      d2Els.replay.style.opacity = repP.toFixed(3);
-      d2Els.replay.style.transform = `translate3d(0, ${((1 - repP) * 10).toFixed(2)}px, 0)`;
-    }
-    const repBarP = easeOutCubic(clamp((qc - 0.32) / 0.28, 0, 1));
-    if (d2Els.replayBar) d2Els.replayBar.style.transform = `scaleY(${repBarP.toFixed(4)})`;
-    const scrubP = easeOutCubic(clamp((qc - 0.36) / 0.42, 0, 1));
-    if (d2Els.scrubFill) d2Els.scrubFill.style.transform = `scaleX(${scrubP.toFixed(4)})`;
-    if (d2Els.mScrub)    d2Els.mScrub.style.transform    = `scaleX(${scrubP.toFixed(4)})`;
-    if (d2Els.scrubKnob) {
-      const trackW = (isPhone && d2Els.scrubKnob.parentElement && d2Els.scrubKnob.parentElement.clientWidth) || cachedFlankRW;
-      d2Els.scrubKnob.style.transform = `translate3d(${(scrubP * 0.89 * trackW - 5.5).toFixed(2)}px, -50%, 0)`;
-      d2Els.scrubKnob.style.opacity = clamp(scrubP * 2.5, 0, 1).toFixed(3);
-    }
+    const refP = settled ? 1 : motionBezierSweep(clamp((t - 120) / 700, 0, 1));
+    const numP = settled ? 1 : motionBezierSweep(clamp((t - 140) / 860, 0, 1));
+    const strP = settled ? 1 : motionBezierOut(clamp((t - 880) / 180, 0, 1));
 
-    // Lower-left Hand 12 Five-Card Runout Deal + River 2-of-Diamonds lift (-7px) + A-K Fan
-    for (let i = 0; i < d2Els.cards.length; i++) {
-      const p = easeOutCubic(clamp((qc - (0.34 + i * 0.065)) / 0.26, 0, 1));
-      const liftY = i === 4 ? -7 * easeOutCubic(clamp((qc - 0.62) / 0.26, 0, 1)) : 0;
-      const el = d2Els.cards[i];
-      if (el) {
-        el.style.opacity = p.toFixed(3);
-        el.style.transform = `translate3d(${((1 - p) * -14).toFixed(2)}px, ${(((1 - p) * 12) + liftY).toFixed(2)}px, 0) scale(${(0.92 + 0.08 * p).toFixed(4)})`;
-      }
-      const mel = d2Els.mCards[i];
-      if (mel) {
-        const mLift = i === 4 ? -5 * easeOutCubic(clamp((qc - 0.62) / 0.26, 0, 1)) : 0;
-        mel.style.opacity = p.toFixed(3);
-        mel.style.transform = `translate3d(0, ${(((1 - p) * 8) + mLift).toFixed(2)}px, 0)`;
-      }
-    }
-    const h0 = easeOutCubic(clamp((qc - 0.56) / 0.30, 0, 1));
-    const h1 = easeOutCubic(clamp((qc - 0.62) / 0.30, 0, 1));
-    if (d2Els.holes[0]) { d2Els.holes[0].style.opacity = h0.toFixed(3); d2Els.holes[0].style.transform = `translate3d(0, ${((1-h0)*14).toFixed(2)}px, 0) rotate(${(-3.2 * h0).toFixed(2)}deg)`; }
-    if (d2Els.holes[1]) { d2Els.holes[1].style.opacity = h1.toFixed(3); d2Els.holes[1].style.transform = `translate3d(0, ${((1-h1)*14).toFixed(2)}px, 0) rotate(${(3.2 * h1).toFixed(2)}deg)`; }
-    if (d2Els.mHoles[0]) { d2Els.mHoles[0].style.opacity = h0.toFixed(3); d2Els.mHoles[0].style.transform = `rotate(${(-3.0 * h0).toFixed(2)}deg)`; }
-    if (d2Els.mHoles[1]) { d2Els.mHoles[1].style.opacity = h1.toFixed(3); d2Els.mHoles[1].style.transform = `rotate(${(3.0 * h1).toFixed(2)}deg)`; }
+    if (lpEls.refBar) lpEls.refBar.style.transform = `scaleX(${refP.toFixed(5)})`;
+    if (lpEls.straddleBar) lpEls.straddleBar.style.transform = `scaleX(${strP.toFixed(5)})`;
 
-    // Bottom-right Table Read (GPU-composited translate3d, scaleY, scaleX, opacity only)
-    const readP = easeOutCubic(clamp((qc - 0.42) / 0.30, 0, 1));
-    if (d2Els.read) {
-      d2Els.read.style.opacity = readP.toFixed(3);
-      d2Els.read.style.transform = `translate3d(0, ${((1 - readP) * 10).toFixed(2)}px, 0)`;
-    }
-    const readBarP = easeOutCubic(clamp((qc - 0.46) / 0.28, 0, 1));
-    if (d2Els.readBar) d2Els.readBar.style.transform = `scaleY(${readBarP.toFixed(4)})`;
-    for (let i = 0; i < d2Els.readBars.length; i++) {
-      const bEl = d2Els.readBars[i];
-      if (bEl) {
-        const bp = easeOutCubic(clamp((qc - (0.50 + i * 0.06)) / 0.34, 0, 1));
-        bEl.style.transform = `scaleX(${bp.toFixed(4)})`;
+    setTextIfChanged(lpEls.refVal, settled ? '0.108%' : `${(0.108 * refP).toFixed(3)}%`);
+    setTextIfChanged(lpEls.straddleVal, settled ? '0.0018%' : `${(0.0018 * strP).toFixed(4)}%`);
+    setTextIfChanged(lpEls.num, settled ? '59×' : `${Math.max(1, Math.round(1 + 58 * numP))}×`);
+
+    if (lpEls.straddleBar) {
+      if (reducedMotion || !worldDarkClassOn) {
+        lpEls.straddleBar.classList.remove('is-straddle-igniting', 'is-straddle-live');
+      } else if (settled) {
+        lpEls.straddleBar.classList.remove('is-straddle-igniting');
+        lpEls.straddleBar.classList.add('is-straddle-live');
+      } else {
+        lpEls.straddleBar.classList.remove('is-straddle-live');
+        if (t >= 1010 && !proofIgnited) {
+          proofIgnited = true;
+          lpEls.straddleBar.classList.remove('is-straddle-igniting');
+          void lpEls.straddleBar.offsetWidth;
+          lpEls.straddleBar.classList.add('is-straddle-igniting');
+        } else if (t < 960) {
+          proofIgnited = false;
+          lpEls.straddleBar.classList.remove('is-straddle-igniting');
+        }
       }
     }
   }
 
-  // Exact internal choreography for Direction 3 (Lesson 4 — Turn arc deal, emerald beam slice, 10h river payoff!)
+  // 2. Hand One Decisions: Spine draws Beat 1 -> 2 -> 3 -> decelerating red Mistake dot,
+  //    beats land in playing order, tally counts 1->2->3 then stamps [x 1] & [x Mistake],
+  //    board cards flip 3D street-by-street, and causal Your play / Best play split parts open.
+  function computeHandOneSpine(t, fracs) {
+    const f0 = fracs[0], f1 = fracs[1], f2 = fracs[2], f3 = fracs[3];
+    if (t >= 1340) return f3;
+    if (t >= 1040) return f2 + (f3 - f2) * motionBezierEnter((t - 1040) / 300);
+    if (t >= 880)  return f2;
+    if (t >= 680)  return f1 + (f2 - f1) * motionBezierOut((t - 680) / 200);
+    if (t >= 520)  return f1;
+    if (t >= 320)  return f0 + (f1 - f0) * motionBezierOut((t - 320) / 200);
+    return f0;
+  }
+
+  function paintHandOne(tMs, forceSettled, phoneMode) {
+    const settled = !!forceSettled || reducedMotion || tMs >= 1960;
+    const t = settled ? 1960 : Math.max(0, tMs);
+
+    // Header: full 1.0 contrast from Frame 0, crisp settle (0, -4px) -> (0, 0)
+    if (d2Els.head) {
+      const hs = settled ? 1 : easeOutCubic(clamp(t / 140, 0, 1));
+      d2Els.head.style.opacity = '1';
+      d2Els.head.style.transform = `translate3d(0, ${((1 - hs) * -4).toFixed(2)}px, 0)`;
+    }
+
+    // Desktop spine, travelling tip (11px), and comet wake (56px)
+    const spineFrac = settled ? 1 : computeHandOneSpine(t, d2NodeFracs);
+    if (!phoneMode) {
+      if (d2Els.spine) d2Els.spine.style.transform = `scaleY(${spineFrac.toFixed(5)})`;
+      if (d2Els.mBeam) d2Els.mBeam.style.transform = `scaleY(${spineFrac.toFixed(5)})`;
+      const distPx = spineFrac * d2SpineSpanPx;
+      const remToMistake = d2SpineSpanPx - distPx;
+      if (d2Els.tip && d2Els.wake) {
+        if (settled || t < 320 || t >= 1480) {
+          d2Els.tip.style.opacity = '0';
+          d2Els.wake.style.opacity = '0';
+        } else {
+          const wakeCollapse = t >= 1340 ? (1 - motionBezierOut((t - 1340) / 140)) : 1;
+          const wakeScale = clamp(distPx / 56, 0, 1) * wakeCollapse;
+          const tipVisible = remToMistake > 14 && t < 1340;
+          d2Els.tip.style.opacity = tipVisible ? '1' : '0';
+          d2Els.tip.style.transform = `translate3d(0, ${distPx.toFixed(2)}px, 0)`;
+          d2Els.wake.style.opacity = wakeCollapse > 0.01 ? '1' : '0';
+          d2Els.wake.style.transform = `translate3d(0, ${distPx.toFixed(2)}px, 0) scaleY(${wakeScale.toFixed(5)})`;
+        }
+      }
+    }
+
+    // Beats 1..4: binary full contrast + easeOut3 spatial settle + critically damped dot lock
+    const beatLocks = [80, 520, 880, 1340];
+    for (let i = 0; i < d2Els.beats.length; i++) {
+      const el = d2Els.beats[i];
+      const nodeEl = d2Els.nodes[i];
+      if (!el) continue;
+      const arrived = settled || (i === 0 ? true : t >= beatLocks[i]);
+      el.style.opacity = arrived ? '1' : '0';
+      const settleStart = i === 0 ? 0 : beatLocks[i];
+      const settleU = settled ? 1 : easeOutCubic(clamp((t - settleStart) / (i === 3 ? 160 : 180), 0, 1));
+      el.style.transform = arrived
+        ? `translate3d(${((1 - settleU) * -8).toFixed(2)}px, ${((1 - settleU) * 5).toFixed(2)}px, 0)`
+        : 'translate3d(-8px, 5px, 0)';
+      if (nodeEl && !phoneMode) {
+        const isMistake = i === 3;
+        const lockS = arrived
+          ? (settled ? 1 : (isMistake ? 0.85 + 0.15 * motionDampedSpring(t - beatLocks[i], 0.20) : 0.82 + 0.18 * motionDampedSpring(t - settleStart, 0.18)))
+          : (isMistake ? 0.85 : 0.82);
+        nodeEl.style.opacity = arrived ? '1' : '0';
+        nodeEl.style.transform = `scale(${lockS.toFixed(4)})`;
+      }
+    }
+
+    // Live Decision Tally (1 -> 2 -> 3 good) + Variant A Mistake Pill Stamp ([x 1] & [x Mistake])
+    const goodCount = settled ? 3 : (t >= 880 ? 3 : (t >= 520 ? 2 : 1));
+    setTextIfChanged(d2Els.tallyWin, `✓ ${goodCount} good`);
+    const mistakeArr = settled || t >= 1340;
+    const pillScale = settled ? 1 : (mistakeArr ? 0.86 + 0.14 * motionDampedSpring(t - 1340, 0.20) : 0.86);
+    if (d2Els.tallyLoss) {
+      d2Els.tallyLoss.style.opacity = mistakeArr ? '1' : '0';
+      d2Els.tallyLoss.style.transform = `scale(${pillScale.toFixed(4)})`;
+    }
+    if (d2Els.mistakePill) {
+      d2Els.mistakePill.style.opacity = mistakeArr ? '1' : '0';
+      d2Els.mistakePill.style.transform = `scale(${pillScale.toFixed(4)})`;
+    }
+
+    // Causal two-step Mistake split: YOUR PLAY +80ms (1420ms), BEST PLAY +220ms (1560ms)
+    const lArrived = settled || t >= 1420;
+    const rArrived = settled || t >= 1560;
+    if (d2Els.splitL) {
+      const barL = settled ? 1 : motionBezierOut(clamp((t - 1420) / 160, 0, 1));
+      const slideL = settled ? 1 : motionDampedSpring(t - 1420, 0.24);
+      d2Els.splitL.style.opacity = lArrived ? '1' : '0';
+      d2Els.splitL.style.setProperty('--bar-y', barL.toFixed(4));
+      d2Els.splitL.style.transform = `translate3d(${((1 - slideL) * 8).toFixed(2)}px, 0, 0)`;
+    }
+    if (d2Els.splitR) {
+      const barR = settled ? 1 : motionBezierOut(clamp((t - 1560) / 160, 0, 1));
+      const slideR = settled ? 1 : motionDampedSpring(t - 1560, 0.24);
+      d2Els.splitR.style.opacity = rArrived ? '1' : '0';
+      d2Els.splitR.style.setProperty('--bar-y', barR.toFixed(4));
+      d2Els.splitR.style.transform = `translate3d(${((1 - slideR) * -8).toFixed(2)}px, 0, 0)`;
+    }
+
+    // Street-by-street 3D Board Card Turns (Desktop & Phone!) + crisp hole card fan
+    const holeP = settled ? 1 : motionBezierOut(clamp(t / 180, 0, 1));
+    if (d2Els.holes[0]) { d2Els.holes[0].style.opacity = '1'; d2Els.holes[0].style.transform = `translate3d(${((1 - holeP) * 4).toFixed(2)}px, 0, 0) rotate(${(-3.2 * holeP).toFixed(2)}deg)`; }
+    if (d2Els.holes[1]) { d2Els.holes[1].style.opacity = '1'; d2Els.holes[1].style.transform = `translate3d(${((1 - holeP) * -4).toFixed(2)}px, 0, 0) rotate(${(3.2 * holeP).toFixed(2)}deg)`; }
+    if (d2Els.mHoles[0]) { d2Els.mHoles[0].style.opacity = '1'; d2Els.mHoles[0].style.transform = 'rotate(-3.0deg)'; }
+    if (d2Els.mHoles[1]) { d2Els.mHoles[1].style.opacity = '1'; d2Els.mHoles[1].style.transform = 'rotate(3.0deg)'; }
+
+    const cardStarts = [520, 545, 570, 880, 1340];
+    const cardDurs   = [180, 180, 180, 180, 260];
+    for (let i = 0; i < d2Els.cards.length; i++) {
+      const u = settled ? 1 : clamp((t - cardStarts[i]) / cardDurs[i], 0, 1);
+      applyCardFlipPose(d2Els.cards[i], u, i === 4, i === 4 ? -7 : 0, 0);
+      const mel = d2Els.mCards[i];
+      if (mel) {
+        mel.style.opacity = (settled || t >= cardStarts[i]) ? '1' : '0';
+        mel.style.transform = `translate3d(0, ${(i === 4 && (settled || t >= 1600) ? -5 : 0).toFixed(2)}px, 0)`;
+      }
+    }
+    if (d2Els.turnTag) {
+      d2Els.turnTag.style.opacity = (settled || t >= 1600) ? '1' : '0';
+    }
+  }
+
+  // 3. River Odds: Call-price red bar sweeps ALL THE WAY across first (0.0% -> 22.2%),
+  //    then the green bar sweeps after it (0.0% -> 15.0%), then the dashed break-even line drops.
+  function paintRiverOdds(tMs, forceSettled) {
+    const settled = !!forceSettled || reducedMotion || tMs >= 1420;
+    const t = settled ? 1420 : Math.max(0, tMs);
+
+    if (d2Els.odds) {
+      const os = settled ? 1 : easeOutCubic(clamp(t / 160, 0, 1));
+      d2Els.odds.style.opacity = '1';
+      d2Els.odds.style.transform = `translate3d(0, ${((1 - os) * 5).toFixed(2)}px, 0)`;
+    }
+
+    // Act 1: Red call-price bar loads all the way across (80..640ms)
+    const barAsksP = settled ? 1 : motionBezierSweep(clamp((t - 80) / 560, 0, 1));
+    // Act 2: Green Ace-King bar loads strictly AFTER red finishes (700..1200ms)
+    const barWinsP = settled ? 1 : motionBezierSweep(clamp((t - 700) / 500, 0, 1));
+    // Act 3: Dashed break-even threshold drops (1220..1420ms)
+    const beArrived = settled || t >= 1220;
+    const beP = settled ? 1 : motionBezierOut(clamp((t - 1220) / 200, 0, 1));
+
+    if (d2Els.barAsks) d2Els.barAsks.style.transform = `scaleX(${barAsksP.toFixed(5)})`;
+    if (d2Els.barWins) d2Els.barWins.style.transform = `scaleX(${barWinsP.toFixed(5)})`;
+    if (d2Els.breakeven) {
+      d2Els.breakeven.style.opacity = beArrived ? '1' : '0';
+      d2Els.breakeven.style.transform = `scaleY(${beP.toFixed(5)})`;
+    }
+
+    const asksTxt = settled ? '22.2%' : `${(22.2 * barAsksP).toFixed(1)}%`;
+    const winsTxt = settled ? '15.0%' : `${(15.0 * barWinsP).toFixed(1)}%`;
+    setTextIfChanged(d2Els.pctAsks, asksTxt);
+    setTextIfChanged(d2Els.metaAsks, asksTxt);
+    setTextIfChanged(d2Els.pctWins, winsTxt);
+    setTextIfChanged(d2Els.metaWins, winsTxt);
+  }
+
+  // 4. Replay: Vertical green bar extrudes, horizontal green progress bar sweeps to Event 8 of 9
+  //    (89%) with a 36px horizontal comet wake, lighting street dots & stepper labels as crossed.
+  function paintReplay(tMs, forceSettled) {
+    const settled = !!forceSettled || reducedMotion || tMs >= 1080;
+    const t = settled ? 1080 : Math.max(0, tMs);
+
+    if (d2Els.replay) {
+      const rs = settled ? 1 : easeOutCubic(clamp(t / 160, 0, 1));
+      d2Els.replay.style.opacity = '1';
+      d2Els.replay.style.transform = `translate3d(0, ${((1 - rs) * 5).toFixed(2)}px, 0)`;
+    }
+
+    const repBarP = settled ? 1 : motionBezierOut(clamp(t / 180, 0, 1));
+    if (d2Els.replayBar) d2Els.replayBar.style.transform = `scaleY(${repBarP.toFixed(5)})`;
+
+    const scrubP = settled ? 1 : motionBezierSweep(clamp((t - 100) / 840, 0, 1));
+    const posFrac = scrubP * 0.89;
+    if (d2Els.scrubFill) d2Els.scrubFill.style.transform = `scaleX(${scrubP.toFixed(5)})`;
+    if (d2Els.mScrub)    d2Els.mScrub.style.transform    = `scaleX(${scrubP.toFixed(5)})`;
+
+    const trackW = (d2Els.scrubKnob && d2Els.scrubKnob.parentElement && d2Els.scrubKnob.parentElement.clientWidth) || cachedFlankRW;
+    const knobX = posFrac * trackW;
+    if (d2Els.scrubKnob) {
+      d2Els.scrubKnob.style.transform = `translate3d(${(knobX - 5).toFixed(2)}px, -50%, 0)`;
+      d2Els.scrubKnob.style.opacity = '1';
+    }
+    if (d2Els.scrubWake) {
+      if (settled || t < 100 || t >= 1080) {
+        d2Els.scrubWake.style.opacity = '0';
+      } else {
+        const wakeCollapse = t >= 940 ? (1 - motionBezierOut((t - 940) / 140)) : 1;
+        const wakeScale = clamp(knobX / 36, 0, 1) * wakeCollapse;
+        d2Els.scrubWake.style.opacity = wakeScale > 0.01 ? '1' : '0';
+        d2Els.scrubWake.style.transform = `translate3d(${(knobX - 36).toFixed(2)}px, 0, 0) scaleX(${wakeScale.toFixed(5)})`;
+      }
+    }
+
+    // Progressive street checkpoints (Preflop 0%, Flop 33.3%, Turn 66.7%, River ~74%)
+    const dotThresh = [0.001, 0.3333, 0.6667];
+    for (let i = 0; i < 3; i++) {
+      const reached = settled || posFrac >= dotThresh[i];
+      if (d2Els.scrubDots[i]) d2Els.scrubDots[i].classList.toggle('is-unreached', !reached);
+      if (d2Els.steps[i])     d2Els.steps[i].classList.toggle('is-step-pending', !reached);
+    }
+    if (d2Els.steps[3]) d2Els.steps[3].classList.toggle('is-step-pending', !(settled || posFrac >= 0.72));
+
+    const evNum = settled ? 8 : clamp(Math.round(1 + 7 * scrubP), 1, 8);
+    setTextIfChanged(d2Els.replayEventNum, String(evNum));
+  }
+
+  // 5. Table Read (Both D2 & D3): Brass bar extrudes, mini opponent backs fan, and every read bar
+  //    sweeps sequentially to its exact value while its percentage counts in lockstep.
+  function paintTableRead(pack, targets, tMs, forceSettled, barDur = 500, stagger = 170) {
+    const totalDur = 140 + 2 * stagger + barDur + 120;
+    const settled = !!forceSettled || reducedMotion || tMs >= totalDur;
+    const t = settled ? totalDur : Math.max(0, tMs);
+
+    if (pack.read) {
+      const rds = settled ? 1 : easeOutCubic(clamp(t / 160, 0, 1));
+      pack.read.style.opacity = '1';
+      pack.read.style.transform = `translate3d(0, ${((1 - rds) * 5).toFixed(2)}px, 0)`;
+    }
+    const readBarP = settled ? 1 : motionBezierOut(clamp(t / 180, 0, 1));
+    if (pack.readBar) pack.readBar.style.transform = `scaleY(${readBarP.toFixed(5)})`;
+
+    // Subtle dealt fan on miniature burgundy opponent card backs
+    if (pack.readBacks && pack.readBacks.length >= 2) {
+      const fanP = settled ? 1 : motionBezierOut(clamp(t / 220, 0, 1));
+      pack.readBacks[0].style.transform = `rotate(${(-8 * fanP).toFixed(2)}deg) translateY(0.5px)`;
+      pack.readBacks[1].style.transform = `rotate(${(8 * fanP).toFixed(2)}deg) translateY(0.5px)`;
+    }
+
+    for (let i = 0; i < pack.readBars.length; i++) {
+      const bEl = pack.readBars[i];
+      const pEl = pack.readPcts[i];
+      const bp = settled ? 1 : motionBezierSweep(clamp((t - (140 + i * stagger)) / barDur, 0, 1));
+      if (bEl) bEl.style.transform = `scaleX(${bp.toFixed(5)})`;
+      if (pEl) setTextIfChanged(pEl, settled ? `${targets[i]}%` : `${Math.round(targets[i] * bp)}%`);
+    }
+
+    if (pack.readNote) {
+      const noteStart = 140 + 2 * stagger + barDur - 120;
+      const ns = settled ? 1 : easeOutCubic(clamp((t - noteStart) / 180, 0, 1));
+      pack.readNote.style.opacity = '1';
+      pack.readNote.style.transform = `translate3d(0, ${((1 - ns) * 4).toFixed(2)}px, 0)`;
+    }
+  }
+
+  // 6. Scene D3 (Lesson 4) Turn & River/Math painters (shared by Desktop & Phone)
+  let phoneD3RiverCardP = 0;
+
+  function paintD3Turn(tMs, forceSettled) {
+    const settled = !!forceSettled || reducedMotion || tMs >= 1060;
+    const t = settled ? 1060 : Math.max(0, tMs);
+
+    if (d3Els.topRow) {
+      const ts = settled ? 1 : easeOutCubic(clamp(t / 140, 0, 1));
+      d3Els.topRow.style.opacity = '1';
+      d3Els.topRow.style.transform = `translate3d(0, ${((1 - ts) * 5).toFixed(2)}px, 0)`;
+    }
+    const potP = settled ? 1 : motionBezierOut(clamp((t - 40) / 480, 0, 1));
+    setTextIfChanged(d3Els.potNum, settled ? '1,840' : Math.round(1840 * potP).toLocaleString('en-US'));
+    const stackP = settled ? 1 : motionBezierOut(clamp((t - 100) / 520, 0, 1));
+    setTextIfChanged(d3Els.stackNum, settled ? '6,250' : Math.round(6250 * stackP).toLocaleString('en-US'));
+
+    if (d3Els.rosaBacks && d3Els.rosaBacks.length >= 2) {
+      const rf = settled ? 1 : motionBezierOut(clamp((t - 60) / 220, 0, 1));
+      d3Els.rosaBacks[0].style.transform = `rotate(${(-9 * rf).toFixed(2)}deg) translateY(2px)`;
+      d3Els.rosaBacks[1].style.transform = `rotate(${(9 * rf).toFixed(2)}deg) translateY(2px)`;
+    }
+
+    const boardAngles = [-2.8, -1.0, 0.8, 2.4, 3.6];
+    const boardDrop   = [2, -1, -2, 0, 3];
+    const bStarts     = [40, 75, 110, 210, 300];
+    for (let i = 0; i < d3Els.board.length; i++) {
+      const el = d3Els.board[i];
+      if (!el) continue;
+      const arr = settled || t >= bStarts[i];
+      const p = settled ? 1 : easeOutCubic(clamp((t - bStarts[i]) / 180, 0, 1));
+      el.style.opacity = arr ? '1' : '0';
+      el.style.transform = `translate3d(${((1 - p) * -10).toFixed(2)}px, ${(((1 - p) * 6) + boardDrop[i]).toFixed(2)}px, 0) rotate(${(boardAngles[i] * p).toFixed(2)}deg)`;
+    }
+
+    const holeP = settled ? 1 : motionBezierOut(clamp(t / 180, 0, 1));
+    if (d3Els.holes[0]) { d3Els.holes[0].style.opacity = '1'; d3Els.holes[0].style.transform = `rotate(${(-5.8 * holeP).toFixed(2)}deg)`; }
+    if (d3Els.holes[1]) { d3Els.holes[1].style.opacity = '1'; d3Els.holes[1].style.transform = `translate3d(0, ${(4 * holeP).toFixed(2)}px, 0) rotate(${(5.2 * holeP).toFixed(2)}deg)`; }
+    if (d3Els.mHoles[0]) { d3Els.mHoles[0].style.opacity = '1'; d3Els.mHoles[0].style.transform = 'rotate(-5.5deg)'; }
+    if (d3Els.mHoles[1]) { d3Els.mHoles[1].style.opacity = '1'; d3Els.mHoles[1].style.transform = 'rotate(5.0deg)'; }
+    if (d3Els.youInfo) {
+      const ys = settled ? 1 : easeOutCubic(clamp(t / 160, 0, 1));
+      d3Els.youInfo.style.opacity = '1';
+      d3Els.youInfo.style.transform = `translate3d(0, ${((1 - ys) * 5).toFixed(2)}px, 0)`;
+    }
+
+    const beamP = settled ? 1 : motionBezierOut(clamp((t - 180) / 180, 0, 1));
+    if (d3Els.beam)  d3Els.beam.style.transform  = `scaleY(${beamP.toFixed(5)})`;
+    if (d3Els.mBeam) d3Els.mBeam.style.transform = `scaleY(${beamP.toFixed(5)})`;
+    if (d3Els.coach) {
+      const cs = settled ? 1 : easeOutCubic(clamp((t - 180) / 160, 0, 1));
+      d3Els.coach.style.opacity = '1';
+      d3Els.coach.style.transform = `translate3d(${((1 - cs) * -6).toFixed(2)}px, 0, 0)`;
+    }
+    if (d3Els.actions) {
+      d3Els.actions.style.opacity = '1';
+      d3Els.actions.style.transform = 'translate3d(0, 0, 0)';
+    }
+  }
+
+  function paintD3River(tMs, forceSettled, phoneMode) {
+    const settled = !!forceSettled || reducedMotion || tMs >= 1180;
+    const t = settled ? 1180 : Math.max(0, tMs);
+
+    const rivU = settled ? 1 : clamp((t - 40) / 260, 0, 1);
+    if (phoneMode) {
+      phoneD3RiverCardP = rivU;
+      if (d3Els.riverCard) {
+        d3Els.riverCard.classList.remove('is-slot', 'is-card-back');
+        d3Els.riverCard.classList.add('sc-card--halo');
+        d3Els.riverCard.style.opacity = '1';
+        d3Els.riverCard.style.transform = '';
+      }
+    } else {
+      applyCardFlipPose(d3Els.riverCard, rivU, true, 0, 3.8);
+    }
+    if (d3Els.mRiver) {
+      d3Els.mRiver.style.opacity = '1';
+      d3Els.mRiver.style.transform = 'rotateZ(4.2deg)';
+    }
+
+    if (d3Els.payoff) {
+      const ps = settled ? 1 : easeOutCubic(clamp((t - 180) / 160, 0, 1));
+      d3Els.payoff.style.opacity = '1';
+      d3Els.payoff.style.transform = `translate3d(${((1 - ps) * 6).toFixed(2)}px, 0, 0)`;
+    }
+    const winP = settled ? 1 : motionBezierOut(clamp((t - 220) / 480, 0, 1));
+    setTextIfChanged(d3Els.winNum, settled ? '+1,840' : `+${Math.round(1840 * winP).toLocaleString('en-US')}`);
+
+    const mathStart = 360;
+    const mathBarP = settled ? 1 : motionBezierOut(clamp((t - mathStart) / 180, 0, 1));
+    if (d3Els.mathBar) d3Els.mathBar.style.transform = `scaleY(${mathBarP.toFixed(5)})`;
+    if (d3Els.math) {
+      const ms = settled ? 1 : easeOutCubic(clamp((t - mathStart) / 160, 0, 1));
+      d3Els.math.style.opacity = '1';
+      d3Els.math.style.transform = `translate3d(${((1 - ms) * -6).toFixed(2)}px, 0, 0)`;
+    }
+    const mathTargets = [400, 2240, 1840];
+    for (let i = 0; i < d3Els.mathRows.length; i++) {
+      const row = d3Els.mathRows[i];
+      const rStart = mathStart + 80 + i * 90;
+      const rs = settled ? 1 : easeOutCubic(clamp((t - rStart) / 160, 0, 1));
+      row.style.opacity = '1';
+      row.style.transform = `translate3d(0, ${((1 - rs) * 5).toFixed(2)}px, 0)`;
+      const numP = settled ? 1 : motionBezierOut(clamp((t - rStart) / 360, 0, 1));
+      if (d3Els.mathNums[i]) {
+        const val = settled ? mathTargets[i] : Math.round(mathTargets[i] * numP);
+        const prefix = i === 2 ? '+' : '';
+        setTextIfChanged(d3Els.mathNums[i], prefix + val.toLocaleString('en-US'));
+      }
+    }
+  }
+
+  // Living Hand 2.0 Direction 2 Desktop Master Choreography (Hand One: 2,140 ms reading-order schedule, ZERO blank delays)
+  function applyD2Choreo(q) {
+    if (isPhone) return;
+    const qc = clamp(q, 0, 1);
+    if (Math.abs(qc - lastD2Q) < 0.0004) return;
+    lastD2Q = qc;
+    syncDesktopSpineBounds();
+
+    const settled = qc >= 0.999 || reducedMotion;
+    const t = settled ? R6_CFG.arrivalMs : qc * R6_CFG.arrivalMs;
+
+    paintHandOne(t, settled, false);
+    paintRiverOdds(t - 160, settled);
+    paintReplay(t - 820, settled);
+    paintTableRead(d2Els, [58, 27, 15], t - 1140, settled, 460, 140);
+  }
+
+  // Living Hand 2.0 Direction 3 Desktop Master Choreography (Lesson 4: 1,650 ms reading-order schedule)
   function applyD3Choreo(q) {
+    if (isPhone) return;
     const qc = clamp(q, 0, 1);
     if (Math.abs(qc - lastD3Q) < 0.0004) return;
     lastD3Q = qc;
 
-    const topP = easeOutCubic(clamp(qc / 0.28, 0, 1));
-    if (d3Els.topRow) { d3Els.topRow.style.opacity = topP.toFixed(3); d3Els.topRow.style.transform = `translate3d(0, ${((1-topP)*8).toFixed(2)}px, 0)`; }
+    const settled = qc >= 0.999 || reducedMotion;
+    const t = settled ? D3_ARRIVAL_MS : qc * D3_ARRIVAL_MS;
 
-    const boardAngles = [-2.8, -1.0, 0.8, 2.4, 3.6];
-    const boardDrop   = [2, -1, -2, 0, 3];
-    for (let i = 0; i < d3Els.board.length; i++) {
-      const el = d3Els.board[i];
-      if (!el) continue;
-      const p = easeOutCubic(clamp((qc - (0.05 + i * 0.055)) / 0.26, 0, 1));
-      el.style.opacity = p.toFixed(3);
-      el.style.transform = `translate3d(${((1-p)*-18).toFixed(2)}px, ${(((1-p)*14) + boardDrop[i]).toFixed(2)}px, 0) rotate(${(boardAngles[i] * p).toFixed(2)}deg) scale(${(0.90 + 0.10*p).toFixed(4)})`;
-    }
-
-    const ha = easeOutCubic(clamp((qc - 0.14) / 0.34, 0, 1));
-    const hj = easeOutCubic(clamp((qc - 0.20) / 0.34, 0, 1));
-    if (d3Els.holes[0]) { d3Els.holes[0].style.opacity = ha.toFixed(3); d3Els.holes[0].style.transform = `translate3d(${((1-ha)*-22).toFixed(2)}px, ${((1-ha)*18).toFixed(2)}px, 0) rotate(${(-5.8 * ha).toFixed(2)}deg)`; }
-    if (d3Els.holes[1]) { d3Els.holes[1].style.opacity = hj.toFixed(3); d3Els.holes[1].style.transform = `translate3d(${((1-hj)*-14).toFixed(2)}px, ${(((1-hj)*18) + 4).toFixed(2)}px, 0) rotate(${(5.2 * hj).toFixed(2)}deg)`; }
-    if (d3Els.mHoles[0]) { d3Els.mHoles[0].style.opacity = ha.toFixed(3); d3Els.mHoles[0].style.transform = `rotate(${(-5.5 * ha).toFixed(2)}deg)`; }
-    if (d3Els.mHoles[1]) { d3Els.mHoles[1].style.opacity = hj.toFixed(3); d3Els.mHoles[1].style.transform = `rotate(${(5.0 * hj).toFixed(2)}deg)`; }
-    if (d3Els.youInfo) { d3Els.youInfo.style.opacity = hj.toFixed(3); d3Els.youInfo.style.transform = `translate3d(0, ${((1-hj)*10).toFixed(2)}px, 0)`; }
-
-    // Lower-left Open-Ground Emerald Beam Slice + Coaching Voice + Glass Pills
-    const beamP = easeOutCubic(clamp((qc - 0.18) / 0.32, 0, 1));
-    if (d3Els.beam)  d3Els.beam.style.transform  = `scaleY(${beamP.toFixed(4)})`;
-    if (d3Els.mBeam) d3Els.mBeam.style.transform = `scaleY(${beamP.toFixed(4)})`;
-    const coachP = easeOutCubic(clamp((qc - 0.24) / 0.32, 0, 1));
-    if (d3Els.coach) { d3Els.coach.style.opacity = coachP.toFixed(3); d3Els.coach.style.transform = `translate3d(${((1-coachP)*-10).toFixed(2)}px, 0, 0)`; }
-    const actP = easeOutCubic(clamp((qc - 0.34) / 0.30, 0, 1));
-    if (d3Els.actions) { d3Els.actions.style.opacity = actP.toFixed(3); d3Els.actions.style.transform = `translate3d(0, ${((1-actP)*14).toFixed(2)}px, 0)`; }
-
-    // Dramatic Second Beat: Macro 10-of-Hearts River Payoff + Rule 3.5 Open-Ground Math
-    const rivP = easeOutCubic(clamp((qc - 0.36) / 0.42, 0, 1));
-    if (d3Els.riverCard) {
-      d3Els.riverCard.style.opacity = rivP.toFixed(3);
-      d3Els.riverCard.style.transform = `rotateY(${((-26 * (1 - rivP))).toFixed(2)}deg) rotateZ(${(3.8 * rivP).toFixed(2)}deg) scale(${(0.92 + 0.08 * rivP).toFixed(4)})`;
-    }
-    if (d3Els.mRiver) {
-      d3Els.mRiver.style.opacity = rivP.toFixed(3);
-      d3Els.mRiver.style.transform = `rotateZ(${(4.2 * rivP).toFixed(2)}deg) scale(${(0.92 + 0.08 * rivP).toFixed(4)})`;
-    }
-    const payP = easeOutCubic(clamp((qc - 0.46) / 0.32, 0, 1));
-    if (d3Els.payoff) { d3Els.payoff.style.opacity = payP.toFixed(3); d3Els.payoff.style.transform = `translate3d(${((1-payP)*12).toFixed(2)}px, 0, 0)`; }
-
-    const mathBarP = easeOutCubic(clamp((qc - 0.50) / 0.32, 0, 1));
-    if (d3Els.mathBar) d3Els.mathBar.style.transform = `scaleY(${mathBarP.toFixed(4)})`;
-    const mathP = easeOutCubic(clamp((qc - 0.54) / 0.34, 0, 1));
-    if (d3Els.math) { d3Els.math.style.opacity = mathP.toFixed(3); d3Els.math.style.transform = `translate3d(0, ${((1-mathP)*10).toFixed(2)}px, 0)`; }
-
-    // Bottom-right Table Read (GPU-composited translate3d, scaleY, scaleX, opacity only)
-    const readP = easeOutCubic(clamp((qc - 0.56) / 0.30, 0, 1));
-    if (d3Els.read) {
-      d3Els.read.style.opacity = readP.toFixed(3);
-      d3Els.read.style.transform = `translate3d(0, ${((1 - readP) * 10).toFixed(2)}px, 0)`;
-    }
-    const readBarP = easeOutCubic(clamp((qc - 0.60) / 0.28, 0, 1));
-    if (d3Els.readBar) d3Els.readBar.style.transform = `scaleY(${readBarP.toFixed(4)})`;
-    for (let i = 0; i < d3Els.readBars.length; i++) {
-      const bEl = d3Els.readBars[i];
-      if (bEl) {
-        const bp = easeOutCubic(clamp((qc - (0.62 + i * 0.055)) / 0.32, 0, 1));
-        bEl.style.transform = `scaleX(${bp.toFixed(4)})`;
-      }
-    }
+    paintD3Turn(t, settled);
+    paintD3River(t - 280, settled, false);
+    paintTableRead(d3Els, [52, 30, 18], t - 640, settled, 460, 140);
   }
 
   // Exact wavefront polygon mask matching tableFS's liquid obsidian frontier (lagged -0.018 inside black!)
@@ -5437,7 +6161,12 @@
         sceneD2El.style.visibility = 'visible';
         sceneD2El.style.opacity = '1';
         sceneD2El.style.transform = 'none';
-        applyD2Choreo(1);
+        if (isPhone) {
+          settleAllPhoneSections();
+        } else {
+          paintProof(PROOF_DUR_MS, true);
+          applyD2Choreo(1);
+        }
         sceneD3El.style.visibility = 'hidden';
         sceneD3El.style.opacity = '0';
       } else {
@@ -5488,7 +6217,8 @@
         const inP   = smoothstep(0.42, 1.0, p);
         const outOp = (1 - outP) * wakeOpacity;
         const inOp  = inP * wakeOpacity;
-        const inQ   = clamp((p - 0.42) / 0.58, 0, 1);
+        const inDur = from === 'd2' ? D3_ARRIVAL_MS : R6_CFG.arrivalMs;
+        const inQ   = clamp(((p - 0.42) * R6_CFG.transitionMs) / inDur, 0, 1);
         const outTf = `translate3d(0, ${(-6 * outP).toFixed(2)}px, 0) scale(${(1 - 0.010 * outP).toFixed(4)})`;
         const inTf  = `translate3d(0, ${(7 * (1 - inOp)).toFixed(2)}px, 0) scale(${(0.99 + 0.01 * inOp).toFixed(4)})`;
         if (from === 'd2') { d2Op = outOp; d2Tf = outTf; d2Q = 1; d3Op = inOp; d3Tf = inTf; d3Q = inQ; }
@@ -5500,10 +6230,10 @@
         else             { d3Op = wakeOpacity; d3Q = ch; d2Op = 0; }
       }
     } else if (scenePhase === 'arriving') {
-      const p = clamp(sceneAnimElapsedMs / R6_CFG.arrivalMs, 0, 1);
-      d2Op = wakeOpacity * smoothstep(0.0, 0.22, p);
-      d2Q = p;
-      d3Op = 0;
+      const dur = activeScene === 'd3' ? D3_ARRIVAL_MS : R6_CFG.arrivalMs;
+      const p = clamp(sceneAnimElapsedMs / dur, 0, 1);
+      if (activeScene === 'd2') { d2Op = wakeOpacity; d2Q = p; d3Op = 0; }
+      else                      { d3Op = wakeOpacity; d3Q = p; d2Op = 0; }
     } else if (scenePhase === 'transitioning') {
       const p = clamp(sceneAnimElapsedMs / R6_CFG.transitionMs, 0, 1);
       // Eased cross-dissolve (900-1400ms): one scene always clearly dominant except at brief midpoint!
@@ -5511,7 +6241,8 @@
       const inP  = smoothstep(0.42, 1.0, p);
       const outOp = (1 - outP) * wakeOpacity;
       const inOp  = inP * wakeOpacity;
-      const inQ   = clamp((p - 0.42) / 0.58, 0, 1);
+      const inDur = sceneTo === 'd3' ? D3_ARRIVAL_MS : R6_CFG.arrivalMs;
+      const inQ   = clamp(((p - 0.42) * R6_CFG.transitionMs) / inDur, 0, 1);
       const outTf = `translate3d(0, ${(-6 * outP).toFixed(2)}px, 0) scale(${(1 - 0.010 * outP).toFixed(4)})`;
       const inTf  = `translate3d(0, ${(7 * (1 - inP)).toFixed(2)}px, 0) scale(${(0.99 + 0.01 * inP).toFixed(4)})`;
       if (sceneFrom === 'd2') {
@@ -5527,12 +6258,38 @@
       else                      { d3Op = wakeOpacity; d3Q = 1; d2Op = 0; }
     }
 
+    // Desktop global Solver Proof (assembles once on first dark reveal, then Straddle beacon blinks)
+    if (!isPhone && worldDarkClassOn) {
+      if (debugSceneOverride) {
+        const pt = debugSceneOverride.proofMs !== undefined
+          ? debugSceneOverride.proofMs
+          : ((debugSceneOverride.scene || 'd2') === 'd2' && debugSceneOverride.choreo !== undefined && debugSceneOverride.choreo < 1
+              ? debugSceneOverride.choreo * R6_CFG.arrivalMs
+              : PROOF_DUR_MS);
+        const pSettled = pt >= PROOF_DUR_MS;
+        if (Math.abs(pt - lastProofT) > 0.5) {
+          lastProofT = pt;
+          paintProof(pt, pSettled);
+        }
+      } else if (proofPhase === 'assembling') {
+        if (Math.abs(proofElapsedMs - lastProofT) > 0.5) {
+          lastProofT = proofElapsedMs;
+          paintProof(proofElapsedMs, false);
+        }
+      } else if (proofPhase === 'settled') {
+        if (lastProofT !== PROOF_DUR_MS || (lpEls.straddleBar && !lpEls.straddleBar.classList.contains('is-straddle-live'))) {
+          lastProofT = PROOF_DUR_MS;
+          paintProof(PROOF_DUR_MS, true);
+        }
+      }
+    }
+
     if (d2Op > 0.002) {
       if (isPhone && sceneD2El.style.display === 'none') sceneD2El.style.display = '';
       if (lastD2Vis !== 'v') { sceneD2El.style.visibility = 'visible'; lastD2Vis = 'v'; }
       sceneD2El.style.opacity = isPhone ? '1' : d2Op.toFixed(4);
       sceneD2El.style.transform = isPhone ? 'none' : d2Tf;
-      applyD2Choreo(isPhone ? 1 : d2Q);
+      if (!isPhone) applyD2Choreo(d2Q);
     } else if (lastD2Vis !== 'h' || (isPhone && sceneD2El.style.display !== 'none')) {
       sceneD2El.style.visibility = 'hidden';
       sceneD2El.style.opacity = '0';
@@ -5545,7 +6302,7 @@
       if (lastD3Vis !== 'v') { sceneD3El.style.visibility = 'visible'; lastD3Vis = 'v'; }
       sceneD3El.style.opacity = isPhone ? '1' : d3Op.toFixed(4);
       sceneD3El.style.transform = isPhone ? 'none' : d3Tf;
-      applyD3Choreo(isPhone ? 1 : d3Q);
+      if (!isPhone) applyD3Choreo(d3Q);
     } else if (lastD3Vis !== 'h' || (isPhone && sceneD3El.style.display !== 'none')) {
       sceneD3El.style.visibility = 'hidden';
       sceneD3El.style.opacity = '0';
@@ -5561,21 +6318,42 @@
     if (reducedMotion || manualDebugOverride || debugSceneOverride) return;
     if (!isBackFacing || !isShowingBack(logicalTargetFlip)) return;
 
+    if (isPhone) {
+      if (phoneContentReady && typeof stepPhoneSections === 'function') {
+        stepPhoneSections(dtMs);
+      }
+      return;
+    }
+
+    // Desktop: gate assembly clock until the liquid obsidian wavefront actually opens the flanks
+    if (spWorldDark.x < 0.45) return;
+
+    if (proofPhase === 'assembling') {
+      proofElapsedMs += dtMs;
+      if (proofElapsedMs >= PROOF_DUR_MS) {
+        proofElapsedMs = PROOF_DUR_MS;
+        proofPhase = 'settled';
+        lastProofT = PROOF_DUR_MS;
+        paintProof(PROOF_DUR_MS, true);
+      }
+    }
+
     if (scenePhase === 'arriving') {
+      const dur = activeScene === 'd3' ? D3_ARRIVAL_MS : R6_CFG.arrivalMs;
       sceneAnimElapsedMs += dtMs;
-      if (sceneAnimElapsedMs >= R6_CFG.arrivalMs) {
-        sceneAnimElapsedMs = R6_CFG.arrivalMs;
+      if (sceneAnimElapsedMs >= dur) {
+        sceneAnimElapsedMs = dur;
         scenePhase = 'dwelling';
-        activeScene = 'd2';
         armDwellTimer();
       }
     } else if (scenePhase === 'transitioning') {
       sceneAnimElapsedMs += dtMs;
       if (sceneAnimElapsedMs >= R6_CFG.transitionMs) {
-        sceneAnimElapsedMs = R6_CFG.transitionMs;
+        const carryMs = (1 - 0.42) * R6_CFG.transitionMs;
         activeScene = sceneTo;
-        scenePhase = 'dwelling';
-        armDwellTimer();
+        scenePhase = 'arriving';
+        sceneAnimElapsedMs = carryMs;
+        lastD2Q = -1; lastD3Q = -1;
       }
     }
   }
@@ -5587,6 +6365,12 @@
     document.body.classList.toggle('is-phone-content-ready', next);
     if (next) {
       phoneMeasuredScene = '';
+      if (reducedMotion || (manualDebugOverride && !(debugSceneOverride && debugSceneOverride.phoneLive))) {
+        settleAllPhoneSections();
+      } else {
+        initPhoneSectionsForScene(activeScene, false);
+        checkPhoneSectionArrivals();
+      }
       measurePhoneSpine();
       drawPhoneSpine();
       startPhoneHalos();
@@ -5601,6 +6385,18 @@
     if (!dark) {
       phoneContentReady = false;
       document.body.classList.remove('is-phone-content-ready');
+      proofPhase = 'hidden';
+      proofElapsedMs = 0;
+      proofIgnited = false;
+      lastProofT = -1;
+      if (lpEls.straddleBar) lpEls.straddleBar.classList.remove('is-straddle-live', 'is-straddle-igniting');
+      if (typeof resetPhoneSections === 'function') resetPhoneSections(true);
+    } else if (!isPhone && proofPhase === 'hidden') {
+      proofPhase = reducedMotion ? 'settled' : 'assembling';
+      proofElapsedMs = reducedMotion ? PROOF_DUR_MS : 0;
+      proofIgnited = reducedMotion;
+      lastProofT = -1;
+      paintProof(proofElapsedMs, reducedMotion);
     }
     document.body.classList.toggle('is-world-dark', dark);
     if (isPhone) {
@@ -6140,12 +6936,14 @@
       declineYaw = osc * env * 5.8; declineX = osc * env * 8.0;
     }
 
+    let wDark = clamp(spWorldDark.x, 0, 1);
     const totalScale = (0.985 + 0.015 * arr) * (1 - spPress.x * 0.014) * spKbdScale.x;
     const emergeLift = Math.sin(clamp(arr, 0, 1) * Math.PI) * 20.0;
     const maxSafeLoft = Math.min(205, Math.max(120, camD * (1.0 - (cardH + 14) / Math.max(compH, cardH + 20))));
     const zLift = Math.min(sinF * 165 + spLoft.x * 0.22, maxSafeLoft) + spHover.x * 9 - spPress.x * 5.5 + emergeLift;
     const slideTotal = spSlideX.x + declineX;
-    const offsetY = spKbdY.x + (1 - arr) * 10;
+    const desktopHeaderY = !isPhone ? desktopDarkShiftY * wDark : 0;
+    const offsetY = spKbdY.x + (1 - arr) * 10 + desktopHeaderY;
     const pitch = spTiltX.x + spPitchFlourish.x + (1 - arr) * 3.8 + spKeyPulse.x * 0.45;
     const rollZ = spRollZ.x;
     const yawTotal = flipDeg + spTiltY.x + declineYaw;
@@ -6159,7 +6957,6 @@
       hasAwakenedCoin = true; triggerCoinAwakening();
     }
 
-    let wDark = clamp(spWorldDark.x, 0, 1);
     if (!isPhone) {
       setWorldDarkDOM(wDark > 0.45);
     } else if (!worldDarkClassOn) {
@@ -6357,10 +7154,16 @@
     isBackFacing = back;
     spPhoneSeatX.snap(0); spPhoneSeatY.snap(0);
     setWorldDarkDOM(back);
-    if (isPhone) setPhoneContentReady(back);
-    stage.style.transform = gateIsOpen ? 'translate3d(0, -33px, 0)' : '';
+    const desktopHeaderY = (!isPhone && back) ? desktopDarkShiftY : 0;
+    stage.style.transform = gateIsOpen
+      ? 'translate3d(0, -33px, 0)'
+      : (desktopHeaderY ? `translate3d(0, ${desktopHeaderY}px, 0)` : '');
     card.style.transform = ''; frontFace.style.visibility = ''; backFace.style.visibility = '';
     renderScenes(window.innerWidth, window.innerHeight, back ? 1 : 0);
+    if (isPhone) {
+      setPhoneContentReady(back);
+      if (back) { phoneMeasuredScene = ''; measurePhoneSpine(); drawPhoneSpine(); }
+    }
     updateAccessibility(back);
   }
 
@@ -6380,16 +7183,19 @@
     }
     renderFrame(false);
     // Fix 5 (Strict Stillness): rAF loop STOPS completely during every settled dwell (ZERO idle GPU frames!)
-    const sceneAnimating = !reducedMotion && !manualDebugOverride && (scenePhase === 'arriving' || scenePhase === 'transitioning');
+    const sceneAnimating = !isPhone && !reducedMotion && !manualDebugOverride && (scenePhase === 'arriving' || scenePhase === 'transitioning');
+    const proofAnimating = !isPhone && !reducedMotion && !manualDebugOverride && proofPhase === 'assembling';
+    const phoneAssembling = isPhone && !reducedMotion && !manualDebugOverride && hasAssemblingPhoneSection();
     const phoneRevealing = isPhone && worldDarkClassOn && !phoneContentReady;
-    const busy = sceneAnimating || phoneRevealing || pointerActive || declineT >= 0 || coinGlintDelaySec >= 0 || !allSprings.every(sp => sp.isSettled());
+    const busy = sceneAnimating || proofAnimating || phoneAssembling || phoneRevealing || pointerActive || declineT >= 0 || coinGlintDelaySec >= 0 || !allSprings.every(sp => sp.isSettled());
     if (!busy) { rafId = null; lastTime = 0; }
     else rafId = requestAnimationFrame(tick);
   }
   function wakeLoop() { if (reducedMotion) { if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; lastTime = 0; } applyReducedState(); return; } if (rafId === null) { lastTime = 0; rafId = requestAnimationFrame(tick); } }
-  window.addEventListener('resize', () => { snapCardSize(); if (sceneGL) sceneGL.resize(); updateKeyboardViewport(); lastWebGLKey = ''; lastD2Q = -1; lastD3Q = -1; if (typeof syncPhoneResize === 'function') syncPhoneResize(); renderFrame(true); });
+  window.addEventListener('resize', () => { snapCardSize(); if (sceneGL) sceneGL.resize(); updateKeyboardViewport(); lastWebGLKey = ''; lastD2Q = -1; lastD3Q = -1; lastProofT = -1; if (typeof syncPhoneResize === 'function') syncPhoneResize(); renderFrame(true); });
   window.addEventListener('scroll', () => {
     if (!isPhone) return;
+    if (typeof onPhoneScrollMotion === 'function') onPhoneScrollMotion();
     if (typeof drawPhoneSpine === 'function') drawPhoneSpine();
     if (sceneGL) renderFrame(false);
   }, { passive: true });
@@ -6483,33 +7289,203 @@
     }
   }
 
+  // =========================================================================
+  // PHONE SECTION ASSEMBLY ENGINE (Motion Round Two)
+  // Each section assembles ONCE in reading order as it arrives in the viewport;
+  // copy & tracks are never hidden behind a delay; fast scrollers meet finished
+  // sections; settled sections rest at 0 Hz (except Straddle's living beacon).
+  // =========================================================================
+  const phoneSections = {
+    proof:   { scene: 'both', el: lpEls.root,    triggerEl: lpEls.root,      durMs: PROOF_DUR_MS, state: 'idle', elapsedMs: 0, paint: (t, s) => paintProof(t, s) },
+    handOne: { scene: 'd2',   el: d2Els.left,    triggerEl: d2Els.timeline,  durMs: 1960,         state: 'idle', elapsedMs: 0, paint: (t, s) => paintHandOne(t, s, true) },
+    odds:    { scene: 'd2',   el: d2Els.odds,    triggerEl: d2Els.odds,      durMs: 1420,         state: 'idle', elapsedMs: 0, paint: (t, s) => paintRiverOdds(t, s) },
+    replay:  { scene: 'd2',   el: d2Els.replay,  triggerEl: d2Els.replay,    durMs: 1080,         state: 'idle', elapsedMs: 0, paint: (t, s) => paintReplay(t, s) },
+    readD2:  { scene: 'd2',   el: d2Els.read,    triggerEl: d2Els.read,      durMs: 1160,         state: 'idle', elapsedMs: 0, paint: (t, s) => paintTableRead(d2Els, [58, 27, 15], t, s, 500, 170) },
+    d3Turn:  { scene: 'd3',   el: d3Els.left,    triggerEl: d3Els.left,      durMs: 1060,         state: 'idle', elapsedMs: 0, paint: (t, s) => paintD3Turn(t, s) },
+    d3River: { scene: 'd3',   el: d3Els.right,   triggerEl: d3Els.right,     durMs: 1180,         state: 'idle', elapsedMs: 0, paint: (t, s) => paintD3River(t, s, true) },
+    readD3:  { scene: 'd3',   el: d3Els.read,    triggerEl: d3Els.read,      durMs: 1160,         state: 'idle', elapsedMs: 0, paint: (t, s) => paintTableRead(d3Els, [52, 30, 18], t, s, 500, 170) }
+  };
+
+  let phoneScrollSamples = [];
+  let phoneFastScrolling = false;
+
+  function hasAssemblingPhoneSection() {
+    for (const key in phoneSections) {
+      if (phoneSections[key].state === 'assembling' && !phoneSections[key].frozen) return true;
+    }
+    return false;
+  }
+
+  function resetPhoneSections(includeProof) {
+    for (const key in phoneSections) {
+      if (!includeProof && key === 'proof') continue;
+      const sec = phoneSections[key];
+      sec.state = 'idle';
+      sec.elapsedMs = 0;
+      sec.frozen = false;
+    }
+    phoneD3RiverCardP = 0;
+    phoneScrollSamples = [];
+    phoneFastScrolling = false;
+  }
+
+  function initPhoneSectionsForScene(scene, keepProof) {
+    for (const key in phoneSections) {
+      const sec = phoneSections[key];
+      if (key === 'proof' && keepProof && sec.state === 'settled') continue;
+      if (sec.scene === scene || sec.scene === 'both') {
+        if (sec.state === 'idle') {
+          sec.elapsedMs = 0;
+          sec.paint(0, false);
+        }
+      }
+    }
+  }
+
+  function settleAllPhoneSections() {
+    for (const key in phoneSections) {
+      const sec = phoneSections[key];
+      sec.state = 'settled';
+      sec.elapsedMs = sec.durMs;
+      sec.paint(sec.durMs, true);
+    }
+  }
+
+  function checkPhoneSectionArrivals() {
+    if (!isPhone || !worldDarkClassOn || !phoneContentReady) return;
+    if (reducedMotion) { settleAllPhoneSections(); return; }
+    const vh = document.documentElement.clientHeight || window.innerHeight;
+    let startedAny = false;
+
+    for (const key in phoneSections) {
+      const sec = phoneSections[key];
+      if (sec.scene !== 'both' && sec.scene !== activeScene) continue;
+      if (!sec.el) continue;
+      const r = sec.el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue;
+
+      // Section scrolled cleanly above viewport -> fast-settle so returning / fast scrollers always meet finished sections
+      if (r.bottom < 24) {
+        if (sec.state !== 'settled') {
+          sec.state = 'settled';
+          sec.elapsedMs = sec.durMs;
+          sec.paint(sec.durMs, true);
+        }
+        continue;
+      }
+
+      if (sec.state === 'assembling') {
+        if (r.bottom < vh * 0.14) {
+          sec.state = 'settled';
+          sec.elapsedMs = sec.durMs;
+          sec.paint(sec.durMs, true);
+        }
+        continue;
+      }
+
+      if (sec.state !== 'idle') continue;
+
+      // Determine whether this section has genuinely arrived into readable view
+      let arrived = false;
+      if (key === 'handOne' && sec.triggerEl) {
+        const tr = sec.triggerEl.getBoundingClientRect();
+        arrived = tr.top < vh * 0.82 || r.top < vh * 0.42;
+      } else {
+        const visPx = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+        arrived = r.top < vh * 0.80 && visPx >= Math.min(r.height * 0.34, 96);
+      }
+
+      if (arrived) {
+        // Fast scroller flying past upper portion of section: finish immediately!
+        if (phoneFastScrolling && r.top < vh * 0.30) {
+          sec.state = 'settled';
+          sec.elapsedMs = sec.durMs;
+          sec.paint(sec.durMs, true);
+        } else {
+          sec.state = 'assembling';
+          sec.elapsedMs = 0;
+          sec.paint(0, false);
+          startedAny = true;
+        }
+      }
+    }
+    if (startedAny) wakeLoop();
+  }
+
+  function stepPhoneSections(dtMs) {
+    let spineDirty = false;
+    for (const key in phoneSections) {
+      const sec = phoneSections[key];
+      if (sec.state !== 'assembling' || sec.frozen) continue;
+      sec.elapsedMs += dtMs;
+      if (sec.elapsedMs >= sec.durMs) {
+        sec.elapsedMs = sec.durMs;
+        sec.state = 'settled';
+        sec.paint(sec.durMs, true);
+      } else {
+        sec.paint(sec.elapsedMs, false);
+      }
+      if (key === 'handOne' || key === 'd3River') spineDirty = true;
+    }
+    if (spineDirty) drawPhoneSpine();
+  }
+
+  function onPhoneScrollMotion() {
+    if (!isPhone || !worldDarkClassOn || !phoneContentReady || manualDebugOverride) return;
+    const now = performance.now();
+    const sy = window.scrollY || document.documentElement.scrollTop || 0;
+    phoneScrollSamples.push({ t: now, y: sy });
+    while (phoneScrollSamples.length > 2 && now - phoneScrollSamples[0].t > 140) {
+      phoneScrollSamples.shift();
+    }
+    if (phoneScrollSamples.length >= 3) {
+      const first = phoneScrollSamples[0];
+      const last = phoneScrollSamples[phoneScrollSamples.length - 1];
+      const dtSec = Math.max((last.t - first.t) / 1000, 0.016);
+      const vel = Math.abs(last.y - first.y) / dtSec;
+      phoneFastScrolling = vel > 2400;
+    } else {
+      phoneFastScrolling = false;
+    }
+    checkPhoneSectionArrivals();
+  }
+
   function phoneStationDefs(scene) {
     const proofEl = document.getElementById('leftProof');
     const doorEl = document.getElementById('quadrantDoor');
     if (scene === 'd3') {
       return [
-        { key: 'turn',  el: sceneD3El.querySelector('.sc-desktop .d3-left > div:first-child'), major: true,  offset: 12 },
-        { key: 'coach', el: sceneD3El.querySelector('.sc-desktop .d3-coach-wrap'), major: false, offset: 28, beam: d3Els.beam },
-        { key: 'river', el: sceneD3El.querySelector('.sc-desktop .d3-right'), major: true,  offset: 24, isRiver: true },
-        { key: 'math',  el: sceneD3El.querySelector('.sc-desktop .d3-math'), major: false, offset: 12, beam: d3Els.mathBar },
-        { key: 'read',  el: sceneD3El.querySelector('.sc-desktop .sc-read'), major: false, offset: 28, beam: d3Els.readBar },
-        { key: 'proof', el: proofEl, major: true,  offset: 26 },
-        { key: 'door',  el: doorEl,  major: true,  offset: 28 }
+        { key: 'turn',  el: sceneD3El.querySelector('.sc-desktop .d3-left > div:first-child'), offset: 12 },
+        { key: 'coach', el: sceneD3El.querySelector('.sc-desktop .d3-coach-wrap'), offset: 28 },
+        { key: 'river', el: sceneD3El.querySelector('.sc-desktop .d3-right'), offset: 24, isRiver: true },
+        { key: 'math',  el: sceneD3El.querySelector('.sc-desktop .d3-math'), offset: 12 },
+        { key: 'read',  el: sceneD3El.querySelector('.sc-desktop .sc-read'), offset: 28 },
+        { key: 'proof', el: proofEl, offset: 26 },
+        { key: 'door',  el: doorEl,  offset: 28 }
       ];
     }
     return [
-      { key: 'proof', el: proofEl, major: true,  offset: 26 },
-      { key: 'head',  el: sceneD2El.querySelector('.sc-desktop .d2-head'), major: false, offset: 12 },
-      { key: 'dock',  el: sceneD2El.querySelector('.sc-desktop .d2-dock'), major: false, offset: 14 },
-      { key: 'b1',    el: sceneD2El.querySelector('.sc-desktop [data-d2="b1"]'), major: false, offset: 10 },
-      { key: 'b2',    el: sceneD2El.querySelector('.sc-desktop [data-d2="b2"]'), major: false, offset: 10 },
-      { key: 'b3',    el: sceneD2El.querySelector('.sc-desktop [data-d2="b3"]'), major: false, offset: 10 },
-      { key: 'b4',    el: sceneD2El.querySelector('.sc-desktop [data-d2="b4"]'), major: true,  offset: 14, beam: d2Els.turnBeam },
-      { key: 'odds',  el: sceneD2El.querySelector('.sc-desktop .d2-odds'), major: false, offset: 24 },
-      { key: 'replay',el: sceneD2El.querySelector('.sc-desktop .d2-replay'), major: false, offset: 26, beam: d2Els.replayBar },
-      { key: 'read',  el: sceneD2El.querySelector('.sc-desktop .sc-read'), major: false, offset: 28, beam: d2Els.readBar },
-      { key: 'door',  el: doorEl,  major: true,  offset: 28 }
+      { key: 'proof', el: proofEl, offset: 26 },
+      { key: 'head',  el: sceneD2El.querySelector('.sc-desktop .d2-head'), offset: 12 },
+      { key: 'dock',  el: sceneD2El.querySelector('.sc-desktop .d2-dock'), offset: 14 },
+      { key: 'b1',    el: sceneD2El.querySelector('.sc-desktop [data-d2="b1"]'), offset: 10 },
+      { key: 'b2',    el: sceneD2El.querySelector('.sc-desktop [data-d2="b2"]'), offset: 10 },
+      { key: 'b3',    el: sceneD2El.querySelector('.sc-desktop [data-d2="b3"]'), offset: 10 },
+      { key: 'b4',    el: sceneD2El.querySelector('.sc-desktop [data-d2="b4"]'), isMistake: true, offset: 14 },
+      { key: 'odds',  el: sceneD2El.querySelector('.sc-desktop .d2-odds'), offset: 24 },
+      { key: 'replay',el: sceneD2El.querySelector('.sc-desktop .d2-replay'), offset: 26 },
+      { key: 'read',  el: sceneD2El.querySelector('.sc-desktop .sc-read'), offset: 28 },
+      { key: 'door',  el: doorEl,  offset: 28 }
     ];
+  }
+
+  function layoutDocTop(el) {
+    let y = 0, cur = el;
+    while (cur) {
+      y += cur.offsetTop || 0;
+      cur = cur.offsetParent;
+    }
+    return y;
   }
 
   function measurePhoneSpine() {
@@ -6518,24 +7494,20 @@
     for (const s of phoneStations) { if (s.stop) s.stop.remove(); }
     phoneStations = [];
 
-    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-    const frameRect = compositionFrame.getBoundingClientRect();
-    const frameTop = frameRect.top + scrollTop;
+    const frameTop = layoutDocTop(compositionFrame);
     phoneViewH = document.documentElement.clientHeight || window.innerHeight;
     phoneScrollLimit = Math.max(1, document.documentElement.scrollHeight - phoneViewH);
 
     const defs = phoneStationDefs(activeScene);
     for (const def of defs) {
       if (!def.el) continue;
-      const r = def.el.getBoundingClientRect();
-      if (r.width === 0 && r.height === 0) continue;
-      const y = r.top + scrollTop + (def.offset || 12);
+      if (def.el.offsetWidth === 0 && def.el.offsetHeight === 0) continue;
+      const y = layoutDocTop(def.el) + (def.offset || 12);
       const stop = document.createElement('i');
-      stop.className = 'p-stop' + (def.major ? ' is-major' : '');
+      stop.className = 'p-stop' + (def.isMistake ? ' is-mistake' : '');
       stop.dataset.station = def.key;
       phoneCourse.insertBefore(stop, phoneTip);
-      const beamLen = def.beam ? Math.max(24, def.beam.offsetHeight || 60) : 0;
-      phoneStations.push({ ...def, y, stop, beamLen });
+      phoneStations.push({ ...def, y, stop });
     }
     if (phoneStations.length < 2) return;
     phoneSpineStart = phoneStations[0].y;
@@ -6571,252 +7543,93 @@
     if (phoneStations.length < 2) return;
     const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
     const span = Math.max(1, phoneSpineEnd - phoneSpineStart);
-    let pos;
-    if (reducedMotion) {
-      pos = phoneSpineEnd;
-    } else {
-      pos = computePhoneScrollPos(scrollTop);
+    const scrollPos = computePhoneScrollPos(scrollTop);
+
+    let pos = reducedMotion ? phoneSpineEnd : scrollPos;
+    let handOneWakeCollapse = 1;
+    let handOneRestAtMistake = false;
+    let handOneDrivingBeats = false;
+    const hoSec = phoneSections.handOne;
+
+    // Coordinate the unified left spine seamlessly with Hand One Decisions' Living Hand assembly
+    if (!reducedMotion && activeScene === 'd2') {
+      const b1St = phoneStations.find(s => s.key === 'b1');
+      const b2St = phoneStations.find(s => s.key === 'b2');
+      const b3St = phoneStations.find(s => s.key === 'b3');
+      const b4St = phoneStations.find(s => s.key === 'b4');
+      if (b1St && b2St && b3St && b4St) {
+        if (hoSec.state === 'idle') {
+          pos = Math.min(scrollPos, b1St.y - 2);
+        } else if (hoSec.state === 'assembling') {
+          handOneDrivingBeats = true;
+          const t = hoSec.elapsedMs;
+          const hoY = computeHandOneSpine(t, [b1St.y, b2St.y, b3St.y, b4St.y]);
+          pos = hoY;
+          if (t >= 1340) {
+            handOneWakeCollapse = 1 - motionBezierOut(clamp((t - 1340) / 140, 0, 1));
+            if (t >= 1480) handOneRestAtMistake = true;
+          }
+        } else if (hoSec.state === 'settled') {
+          if (scrollPos <= b4St.y + 4) {
+            pos = b4St.y;
+            handOneRestAtMistake = true;
+          } else {
+            pos = scrollPos;
+          }
+        }
+      }
     }
+
     const distance = clamp(pos - phoneSpineStart, 0, span);
     const frac = distance / span;
 
     phoneStroke.style.transform = `scaleY(${frac.toFixed(6)})`;
-    const tipShift = `translate3d(0, ${distance.toFixed(4)}px, 0)`;
-    phoneTip.style.transform = tipShift;
-    const wakeScale = clamp(distance / 112, 0, 1);
-    phoneWake.style.transform = `${tipShift} scaleY(${wakeScale.toFixed(6)})`;
 
+    const beatLockMap = { b1: 0, b2: 520, b3: 880, b4: 1340 };
     let riverStationY = null;
+    let nearMistakeRing = false;
     for (let i = 0; i < phoneStations.length; i++) {
       const s = phoneStations[i];
       const d = pos - s.y;
-      s.stop.style.opacity = d >= -0.01 ? '1' : '0';
-      if (s.beam) {
-        const bf = reducedMotion ? 1 : clamp((d + 28) / Math.max(24, s.beamLen), 0, 1);
-        s.beam.style.transform = `scaleY(${bf.toFixed(5)})`;
+      let locked = reducedMotion || d >= -0.01;
+      if (handOneDrivingBeats && Object.prototype.hasOwnProperty.call(beatLockMap, s.key)) {
+        locked = hoSec.elapsedMs >= beatLockMap[s.key];
       }
+      s.stop.style.opacity = locked ? '1' : '0';
+      s.stop.classList.toggle('is-locked', locked);
+      if (s.isMistake && Math.abs(d) < 14) nearMistakeRing = true;
       if (s.isRiver) riverStationY = s.y;
     }
 
+    // Living Hand 2.0 Tip & Wake: 14px target-ring absorption + clean collapse & total disappearance at settled rest (W2 / §5.1 / §5.2)
+    const tipActive = !reducedMotion && !handOneRestAtMistake && distance > 2 && distance < (span - 2) && !nearMistakeRing && (!handOneDrivingBeats || (hoSec.elapsedMs >= 320 && hoSec.elapsedMs < 1340));
+    const wakeActive = !reducedMotion && !handOneRestAtMistake && distance > 2 && distance < (span - 2) && (!handOneDrivingBeats || (hoSec.elapsedMs >= 320 && hoSec.elapsedMs < 1480));
+    const tipShift = `translate3d(0, ${distance.toFixed(4)}px, 0)`;
+    phoneTip.style.transform = tipShift;
+    phoneTip.style.opacity = tipActive ? '1' : '0';
+    const wakeScale = wakeActive ? clamp(distance / 48, 0, 1) * handOneWakeCollapse : 0;
+    phoneWake.style.transform = `${tipShift} scaleY(${wakeScale.toFixed(6)})`;
+    phoneWake.style.opacity = (wakeActive && wakeScale > 0.01) ? '1' : '0';
+
+    // Living Hand 2.0 Scroll- & Arrival-Coupled 3D River Card Turn with CardFlip.pose lift/bank/tilt (§3.1 / W7 / E9.4)
     if (activeScene === 'd3' && phoneFlipWrap && riverStationY !== null) {
-      const flipP = reducedMotion ? 1 : smoothstep(riverStationY - 40, riverStationY + 60, pos);
+      const scrollFlipP = smoothstep(riverStationY - 40, riverStationY + 60, pos);
+      const rawP = reducedMotion ? 1 : Math.max(scrollFlipP, phoneD3RiverCardP);
+      const flipP = reducedMotion ? 1 : motionBezierTurn(rawP);
+      const bell = reducedMotion ? 0 : Math.sin(Math.PI * flipP);
       const deg = (1 - flipP) * 180;
-      phoneFlipWrap.style.transform = `rotateY(${deg.toFixed(2)}deg)`;
+      const liftY = -7 * bell;
+      const sc = 1 + 0.06 * bell;
+      const bankZ = -4 * bell;
+      const tiltX = 8 * bell;
+      phoneFlipWrap.style.transform = `translate3d(0, ${liftY.toFixed(2)}px, 0) rotateX(${tiltX.toFixed(2)}deg) rotateY(${deg.toFixed(2)}deg) rotateZ(${bankZ.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
     }
   }
 
-  // Ambient Breathing Halos (Concept 2 — strictly decorative ambient rings behind focal objects, never gating content)
-  const PHONE_HALO_PERIOD = 5.6;
-  const PHONE_HALO_OFFSET = 2.55;
-  const PHONE_HALO_PALETTES = {
-    gold:  ['rgba(236, 208, 146,', 'rgba(214, 188, 132,', 'rgba(95, 222, 170,'],
-    mint:  ['rgba(95, 222, 170,',  'rgba(232, 208, 146,', 'rgba(62, 198, 146,'],
-    proof: ['rgba(240, 220, 170,', 'rgba(186, 202, 194,', 'rgba(224, 188, 128,']
-  };
-  let phoneHaloItems = [], phoneHaloRaf = null, phoneHaloT0 = 0;
-
-  function phoneBreathAmp(u) {
-    if (u < 0.40) return Math.pow(smoothstep(0.0, 0.40, u), 1.1);
-    if (u < 0.56) return 1.0;
-    if (u < 0.88) return Math.pow(1.0 - smoothstep(0.56, 0.88, u), 1.3);
-    return 0.0;
-  }
-
-  function ensurePhoneHalos(active) {
-    if (active && phoneHaloItems.length === 0) {
-      const mounts = [
-        { parent: stage, palette: 'gold', size: 376, offset: 0.0, isCardHalo: true },
-        { parent: sceneD3El.querySelector('.sc-desktop .d3-right'), palette: 'mint', size: 332, offset: 0.45, isCardHalo: false },
-        { parent: sceneD2El.querySelector('.sc-desktop .d2-dock'), palette: 'mint', size: 320, offset: 0.45, isCardHalo: false },
-        { parent: document.getElementById('leftProof'), palette: 'proof', size: 332, offset: 0.90, isCardHalo: false }
-      ];
-      for (const m of mounts) {
-        if (!m.parent) continue;
-        const cv = document.createElement('canvas');
-        cv.className = 'p-halo-canvas';
-        cv.width = m.size; cv.height = m.size;
-        cv.setAttribute('aria-hidden', 'true');
-        m.parent.insertBefore(cv, m.parent.firstChild);
-        phoneHaloItems.push({ cv, ctx: cv.getContext('2d'), parent: m.parent, palette: m.palette, offset: m.offset, isCardHalo: m.isCardHalo });
-      }
-    } else if (!active && phoneHaloItems.length > 0) {
-      for (const it of phoneHaloItems) it.cv.remove();
-      phoneHaloItems = [];
-    }
-  }
-
-  function roundedRectPath(ctx, x, y, w, h, rx, ry) {
-    ctx.beginPath();
-    ctx.moveTo(x + rx, y);
-    ctx.lineTo(x + w - rx, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + ry);
-    ctx.lineTo(x + w, y + h - ry);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - rx, y + h);
-    ctx.lineTo(x + rx, y + h);
-    ctx.quadraticCurveTo(x, y + h, x, y + h - ry);
-    ctx.lineTo(x, y + ry);
-    ctx.quadraticCurveTo(x, y, x + rx, y);
-    ctx.closePath();
-  }
-
-  function drawPhoneHaloCanvas(it, tSec) {
-    const cv = it.cv, ctx = it.ctx;
-    if (!ctx) return;
-    const r = cv.getBoundingClientRect();
-    if (r.width === 0 || r.height === 0 || r.bottom < -40 || r.top > window.innerHeight + 40) return;
-    const w = cv.width, h = cv.height, cx = w * 0.5, cy = h * 0.5, sc = w / 390;
-    ctx.clearRect(0, 0, w, h);
-    const t = tSec + PHONE_HALO_OFFSET + it.offset;
-    const cycle = Math.floor(t / PHONE_HALO_PERIOD);
-    const u = (t / PHONE_HALO_PERIOD) - cycle;
-    const form = ((cycle % 3) + 3) % 3;
-    const amp = phoneBreathAmp(u);
-    if (amp <= 0.006) return;
-    const colPrefix = (PHONE_HALO_PALETTES[it.palette] || PHONE_HALO_PALETTES.gold)[form];
-    const rScale = (0.84 + 0.22 * (u < 0.56 ? smoothstep(0, 0.50, u) : (1.0 + 0.12 * smoothstep(0.56, 0.88, u)))) * sc;
-
-    // Floor-matched atmospheric register so open-ground text stays crisp and never reads through glare
-    const strokeAlpha = it.isCardHalo ? (amp * 0.16) : (amp * 0.055);
-    const gradInner   = it.isCardHalo ? (amp * 0.11) : (amp * 0.075);
-    const gradMid     = it.isCardHalo ? (amp * 0.05) : (amp * 0.032);
-
-    ctx.save();
-    if (!it.isCardHalo && it.parent) {
-      // Clip halo cleanly inside its parent section bounds so it never bleeds over sibling headings
-      const pr = it.parent.getBoundingClientRect();
-      if (pr.width > 0 && pr.height > 0) {
-        const sx = w / r.width, sy = h / r.height;
-        const cl = Math.max(0, (pr.left - r.left) * sx);
-        const ct = Math.max(0, (pr.top - r.top) * sy);
-        const cr = Math.min(w, (pr.right - r.left) * sx);
-        const cb = Math.min(h, (pr.bottom - r.top) * sy);
-        if (cr <= cl || cb <= ct) { ctx.restore(); return; }
-        ctx.beginPath();
-        ctx.rect(cl, ct, cr - cl, cb - ct);
-        ctx.clip();
-      }
-    }
-
-    const grad = ctx.createRadialGradient(cx, cy, 10 * sc, cx, cy, 180 * rScale);
-    grad.addColorStop(0, colPrefix + gradInner.toFixed(3) + ')');
-    grad.addColorStop(0.55, colPrefix + gradMid.toFixed(3) + ')');
-    grad.addColorStop(1, colPrefix + '0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate((u - 0.45) * 0.22 * (form === 1 ? -1 : 1));
-    ctx.strokeStyle = colPrefix + strokeAlpha.toFixed(3) + ')';
-    if (form === 0) {
-      for (const rad of [96, 134, 162]) {
-        ctx.lineWidth = rad === 134 ? 1.15 : 0.75;
-        ctx.beginPath(); ctx.arc(0, 0, rad * rScale, 0, Math.PI * 2); ctx.stroke();
-      }
-      ctx.lineWidth = 0.8;
-      for (let i = 0; i < 36; i++) {
-        const a = (i / 36) * Math.PI * 2;
-        const r1 = (i % 3 === 0 ? 124 : 129) * rScale, r2 = 140 * rScale;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
-        ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
-        ctx.stroke();
-      }
-    } else if (form === 1) {
-      for (let k = 0; k < 2; k++) {
-        ctx.lineWidth = k === 0 ? 1.1 : 0.85;
-        ctx.beginPath();
-        for (let i = 0; i <= 120; i++) {
-          const a = (i / 120) * Math.PI * 2;
-          const rad = (128 + 16 * Math.sin(a * 16 + k * Math.PI)) * rScale;
-          const x = Math.cos(a) * rad, y = Math.sin(a) * rad;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.closePath(); ctx.stroke();
-      }
-    } else {
-      for (const [rad, rot] of [[116, 0], [148, Math.PI / 8]]) {
-        ctx.lineWidth = 1.05;
-        ctx.beginPath();
-        for (let i = 0; i <= 8; i++) {
-          const a = rot + (i / 8) * Math.PI * 2;
-          const x = Math.cos(a) * rad * rScale, y = Math.sin(a) * rad * rScale;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
-      ctx.lineWidth = 0.65;
-      for (let i = 0; i < 16; i++) {
-        const a = (i / 16) * Math.PI * 2;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a) * 86 * rScale, Math.sin(a) * 86 * rScale);
-        ctx.lineTo(Math.cos(a) * 168 * rScale, Math.sin(a) * 168 * rScale);
-        ctx.stroke();
-      }
-    }
-    ctx.restore();
-
-    // Exclude the opaque 3D card face from #stage's halo so the weave/halo NEVER paints over QR card art
-    if (it.isCardHalo && it.parent) {
-      const sr = it.parent.getBoundingClientRect();
-      if (sr.width > 0 && sr.height > 0) {
-        const sx = w / r.width, sy = h / r.height;
-        const pad = 2;
-        const bx = (sr.left - r.left) * sx - pad;
-        const by = (sr.top - r.top) * sy - pad;
-        const bw = sr.width * sx + pad * 2;
-        const bh = sr.height * sy + pad * 2;
-        ctx.globalCompositeOperation = 'destination-out';
-        roundedRectPath(ctx, bx, by, bw, bh, bw * 0.055, bh * 0.04125);
-        ctx.fillStyle = '#000';
-        ctx.fill();
-        ctx.globalCompositeOperation = 'source-over';
-      }
-    }
-    ctx.restore();
-  }
-
-  function stepPhoneHalos(now) {
-    if (!isPhone || !worldDarkClassOn || !phoneContentReady || reducedMotion) {
-      phoneHaloRaf = null;
-      return;
-    }
-    if (!phoneHaloT0) phoneHaloT0 = now;
-    const sec = (now - phoneHaloT0) / 1000;
-    for (let i = 0; i < phoneHaloItems.length; i++) {
-      drawPhoneHaloCanvas(phoneHaloItems[i], sec);
-    }
-    const slotEl = d3Els.board[4];
-    if (slotEl && activeScene === 'd3') {
-      const uSlot = ((sec + PHONE_HALO_OFFSET) / PHONE_HALO_PERIOD) % 1;
-      const aSlot = phoneBreathAmp(uSlot);
-      slotEl.style.boxShadow = `0 0 ${(12 + aSlot * 22).toFixed(1)}px rgba(95, 222, 170, ${(0.14 + aSlot * 0.30).toFixed(3)})`;
-      slotEl.style.borderColor = `rgba(95, 222, 170, ${(0.42 + aSlot * 0.48).toFixed(3)})`;
-    }
-    phoneHaloRaf = requestAnimationFrame(stepPhoneHalos);
-  }
-
-  function startPhoneHalos() {
-    if (!isPhone || !worldDarkClassOn || !phoneContentReady) return;
-    ensurePhoneHalos(true);
-    if (reducedMotion) {
-      for (const it of phoneHaloItems) drawPhoneHaloCanvas(it, 0);
-      return;
-    }
-    if (phoneHaloRaf === null) {
-      phoneHaloT0 = 0;
-      phoneHaloRaf = requestAnimationFrame(stepPhoneHalos);
-    }
-  }
-
-  function stopPhoneHalos() {
-    if (phoneHaloRaf !== null) {
-      cancelAnimationFrame(phoneHaloRaf);
-      phoneHaloRaf = null;
-    }
-    const slotEl = d3Els.board[4];
-    if (slotEl) { slotEl.style.boxShadow = ''; slotEl.style.borderColor = ''; }
-  }
+  // Living Hand 2.0 Law 6 / W10 / E9.6: Ambient 5.6s breathing halos retired to preserve 0 Hz settled stillness.
+  function ensurePhoneHalos() {}
+  function startPhoneHalos() {}
+  function stopPhoneHalos() {}
 
   function bindPhoneButtons() {
     if (phoneButtonsBound) return;
@@ -6830,7 +7643,6 @@
         measurePhoneSpine();
         const riverSt = phoneStations.find(s => s.isRiver);
         if (!riverSt) return;
-        // Find scrollY where pos crosses cleanly past riverStationY + 90 so the river turns face up
         const targetPos = riverSt.y + 96;
         let lo = 0, hi = phoneScrollLimit;
         for (let it = 0; it < 14; it++) {
@@ -6844,7 +7656,13 @@
       hintBtn.addEventListener('click', () => {
         if (!isPhone || activeScene !== 'd3') return;
         const coach = sceneD3El.querySelector('.sc-desktop .d3-coach');
-        if (coach) coach.classList.toggle('is-hint-lit');
+        if (!coach) return;
+        coach.classList.toggle('is-hint-lit');
+        if (!reducedMotion) {
+          coach.classList.remove('is-hint-sweeping');
+          void coach.offsetWidth;
+          coach.classList.add('is-hint-sweeping');
+        }
       });
     }
     if (practiceBtn) {
@@ -6966,14 +7784,18 @@
     if (opts.transition !== undefined) {
       debugSceneOverride = {
         transition: opts.transition,
-        transitionFrom: opts.transitionFrom || 'd2'
+        transitionFrom: opts.transitionFrom || 'd2',
+        proofMs: opts.proofMs,
+        phoneLive: !!opts.phoneLive
       };
       activeScene = opts.transition >= 0.5 ? (debugSceneOverride.transitionFrom === 'd2' ? 'd3' : 'd2') : debugSceneOverride.transitionFrom;
       scenePhase = 'transitioning';
-    } else if (opts.scene !== undefined || opts.sceneChoreo !== undefined) {
+    } else if (opts.scene !== undefined || opts.sceneChoreo !== undefined || opts.proofMs !== undefined || opts.phoneLive) {
       debugSceneOverride = {
         scene: opts.scene || 'd2',
-        choreo: opts.sceneChoreo !== undefined ? opts.sceneChoreo : 1
+        choreo: opts.sceneChoreo !== undefined ? opts.sceneChoreo : 1,
+        proofMs: opts.proofMs,
+        phoneLive: !!opts.phoneLive
       };
       activeScene = debugSceneOverride.scene;
       scenePhase = debugSceneOverride.choreo < 1 ? 'arriving' : 'dwelling';
@@ -6981,6 +7803,10 @@
       debugSceneOverride = null;
       activeScene = 'd2';
       scenePhase = wd > 0.05 ? 'dwelling' : 'hidden';
+      if (!isPhone && wd > 0.45) {
+        proofPhase = 'settled';
+        proofElapsedMs = PROOF_DUR_MS;
+      }
     }
 
     if (opts.gate) {
@@ -6997,8 +7823,19 @@
       gateSlip.setAttribute('aria-hidden', 'true');
       spGate.snap(0); spKbdY.snap(0); spKbdScale.snap(1); declineT = -1;
     }
-    lastD2Q = -1; lastD3Q = -1; lastWebGLKey = '';
+    lastD2Q = -1; lastD3Q = -1; lastProofT = -1; lastWebGLKey = '';
     renderFrame(true);
+    if (isPhone && wd > 0.45 && phoneContentReady) {
+      if (opts.phoneLive) {
+        resetPhoneSections(true);
+        initPhoneSectionsForScene(activeScene, false);
+        checkPhoneSectionArrivals();
+      } else {
+        settleAllPhoneSections();
+      }
+      measurePhoneSpine();
+      drawPhoneSpine();
+    }
   }
 
   let frontReadyDone = false, backReadyDone = false;
@@ -7165,6 +8002,12 @@
       if (isPhone && worldDarkClassOn) {
         document.body.classList.toggle('is-phone-scene-d3', id === 'd3');
         phoneMeasuredScene = '';
+        if (!reducedMotion && !manualDebugOverride) {
+          initPhoneSectionsForScene(id, true);
+          checkPhoneSectionArrivals();
+        } else {
+          settleAllPhoneSections();
+        }
       }
       renderFrame(false);
       if (isPhone && worldDarkClassOn) {
@@ -7173,15 +8016,45 @@
       }
       armDwellTimer();
     },
+    getMotionState: () => {
+      const ps = {};
+      for (const k in phoneSections) {
+        ps[k] = { state: phoneSections[k].state, elapsedMs: Number(phoneSections[k].elapsedMs.toFixed(1)), durMs: phoneSections[k].durMs };
+      }
+      return {
+        isPhone, reducedMotion, activeScene, scenePhase,
+        sceneAnimElapsedMs: Number(sceneAnimElapsedMs.toFixed(1)),
+        proofPhase, proofElapsedMs: Number(proofElapsedMs.toFixed(1)),
+        straddleLive: !!(lpEls.straddleBar && lpEls.straddleBar.classList.contains('is-straddle-live')),
+        rafActive: rafId !== null,
+        phoneSections: ps
+      };
+    },
+    setPhoneSectionProgress: (key, ms, freeze = false) => {
+      const sec = phoneSections[key];
+      if (!sec) return;
+      const t = clamp(ms, 0, sec.durMs);
+      const done = t >= sec.durMs;
+      sec.state = done ? 'settled' : (t <= 0 ? 'idle' : 'assembling');
+      sec.elapsedMs = t;
+      sec.frozen = !!freeze && !done;
+      sec.paint(t, done);
+      if (isPhone && worldDarkClassOn) {
+        measurePhoneSpine();
+        drawPhoneSpine();
+      }
+    },
     startSceneTransition,
     resumeLive: () => {
       manualDebugOverride = false;
       debugSceneOverride = null;
       document.documentElement.classList.remove('is-debug-instant');
       if (isBackFacing && scenePhase === 'dwelling') armDwellTimer();
-      const sceneAnimating = !reducedMotion && (scenePhase === 'arriving' || scenePhase === 'transitioning');
+      const sceneAnimating = !isPhone && !reducedMotion && (scenePhase === 'arriving' || scenePhase === 'transitioning');
+      const proofAnimating = !isPhone && !reducedMotion && proofPhase === 'assembling';
+      const phoneAssembling = isPhone && !reducedMotion && hasAssemblingPhoneSection();
       const phoneRevealing = isPhone && worldDarkClassOn && !phoneContentReady;
-      const busy = sceneAnimating || phoneRevealing || pointerActive || declineT >= 0 || coinGlintDelaySec >= 0 || !allSprings.every(sp => sp.isSettled());
+      const busy = sceneAnimating || proofAnimating || phoneAssembling || phoneRevealing || pointerActive || declineT >= 0 || coinGlintDelaySec >= 0 || !allSprings.every(sp => sp.isSettled());
       if (busy) wakeLoop();
       else if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; lastTime = 0; }
     },
@@ -7200,15 +8073,26 @@
         if (coinGlintDelaySec >= 0) { coinGlintDelaySec -= dt; if (coinGlintDelaySec <= 0) { coinGlintDelaySec = -1; spCoinGlint.snap(0); spCoinGlint.set(1, 4.0, 0.98); } }
         const backStep = isShowingBack(spFlip.x);
         if (backStep !== isBackFacing) { isBackFacing = backStep; updateAccessibility(backStep); }
+        if (backStep && !hasAwakenedCoin && Math.abs(spFlip.x - logicalTargetFlip) < 10) {
+          hasAwakenedCoin = true; triggerCoinAwakening();
+        }
+        if (!isPhone && spWorldDark.x > 0.45 && !worldDarkClassOn) {
+          setWorldDarkDOM(true);
+        }
         if (isPhone && !worldDarkClassOn && isShowingBack(logicalTargetFlip) && spWorldDark.x >= 0.97 && Math.abs(spFlip.x - logicalTargetFlip) < 2.5) {
           renderFrame(false);
         }
+        if (isPhone && worldDarkClassOn && !phoneContentReady && Math.hypot(spPhoneSeatX.x, spPhoneSeatY.x) < 1.8) {
+          renderFrame(false);
+        }
         if (!reducedMotion && isBackFacing && isShowingBack(logicalTargetFlip)) {
-          if (scenePhase === 'arriving' || scenePhase === 'transitioning') {
+          if (isPhone) {
+            stepSceneTimeline(dtMs);
+          } else if (scenePhase === 'arriving' || scenePhase === 'transitioning' || proofPhase === 'assembling') {
             stepSceneTimeline(dtMs);
           } else if (scenePhase === 'dwelling') {
             sceneDwellElapsedMs += dtMs;
-            if (!isPhone && sceneDwellElapsedMs >= R6_CFG.dwellMs) {
+            if (sceneDwellElapsedMs >= R6_CFG.dwellMs) {
               sceneDwellElapsedMs = 0;
               sceneFrom = activeScene;
               sceneTo = activeScene === 'd2' ? 'd3' : 'd2';
@@ -7219,9 +8103,11 @@
         }
       }
       renderFrame(false);
-      const sceneAnimating = !reducedMotion && (scenePhase === 'arriving' || scenePhase === 'transitioning');
+      const sceneAnimating = !isPhone && !reducedMotion && (scenePhase === 'arriving' || scenePhase === 'transitioning');
+      const proofAnimating = !isPhone && !reducedMotion && proofPhase === 'assembling';
+      const phoneAssembling = isPhone && !reducedMotion && hasAssemblingPhoneSection();
       const phoneRevealing = isPhone && worldDarkClassOn && !phoneContentReady;
-      const busy = sceneAnimating || phoneRevealing || pointerActive || declineT >= 0 || coinGlintDelaySec >= 0 || !allSprings.every(sp => sp.isSettled());
+      const busy = sceneAnimating || proofAnimating || phoneAssembling || phoneRevealing || pointerActive || declineT >= 0 || coinGlintDelaySec >= 0 || !allSprings.every(sp => sp.isSettled());
       if (!busy && rafId !== null) { cancelAnimationFrame(rafId); rafId = null; lastTime = 0; }
       manualDebugOverride = prevOverride;
     },
