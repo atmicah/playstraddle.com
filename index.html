@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="en" class="is-booting">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>&#9824;</title>
+<meta name="theme-color" content="#F4F2EC">
+<!-- Ace favicon kept for this round; single self-contained tag with zero runtime dependencies -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F4F2EC'/%3E%3Ccircle cx='32' cy='32' r='25.5' fill='none' stroke='%23B89A60' stroke-width='2.1'/%3E%3Ccircle cx='32' cy='32' r='21.5' fill='none' stroke='%23C8AA6B' stroke-width='0.9' opacity='0.72'/%3E%3Cpath d='M32 14.5C35.8 18.8 47.4 28.4 47.4 36.2C47.4 41.3 43.3 45.1 38.4 45.1C35.3 45.1 33.1 43.6 32 41.6C30.9 43.6 28.7 45.1 25.6 45.1C20.7 45.1 16.6 41.3 16.6 36.2C16.6 28.4 28.2 18.8 32 14.5Z' fill='%230B120F'/%3E%3Cpath d='M31.3 40.9C30.9 44.5 29.1 47.4 26.6 49.3Q32 48.3 37.4 49.3C34.9 47.4 33.1 44.5 32.7 40.9Z' fill='%230B120F'/%3E%3Cpolygon points='32,27.2 35.1,32.4 32,37.6 28.9,32.4' fill='%23E8D29D'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --cotton: #F4F2EC;
+    --cotton-bright: #F8F6F0;
+    --cotton-edge: #E9E4D8;
+    --mark-size: min(88vw, 86dvh);
+    --perspective: 2400px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    overflow: hidden;
+    background-color: var(--cotton);
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+  }
+
+  body {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(
+        76% 72% at 46% 42%,
+        var(--cotton-bright) 0%,
+        var(--cotton) 56%,
+        var(--cotton-edge) 100%
+      );
+  }
+
+  /* Fallback archival cotton ground when WebGL2 is inactive (Reduced Motion / No-WebGL2) */
+  .cotton-fallback {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(
+        46% 46% at 50% 50%,
+        rgba(255, 253, 247, 0.42) 0%,
+        rgba(248, 245, 238, 0.14) 55%,
+        rgba(244, 242, 236, 0) 100%
+      );
+  }
+  body.has-ground-webgl .cotton-fallback {
+    display: none;
+  }
+
+  /* Hold first paint on pure cotton ground until SVG geometry and WebGL ground are composed */
+  html.is-booting .viewport-stage,
+  html.is-booting .ground-canvas {
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+  /* Seamless full-viewport WebGL2 archival cotton ground with atelier daylight */
+  .ground-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Full-viewport centered mark stage — no card, no frame, no panel, nothing clickable */
+  .viewport-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding:
+      env(safe-area-inset-top)
+      env(safe-area-inset-right)
+      env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+    perspective: var(--perspective);
+    -webkit-perspective: var(--perspective);
+    perspective-origin: 50% 50%;
+    pointer-events: none;
+    transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mark-rig {
+    position: relative;
+    width: var(--mark-size);
+    height: var(--mark-size);
+    display: grid;
+    place-items: center;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  .mark-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .plx-layer {
+    will-change: transform;
+  }
+
+  /* Portrait phones: expand mark cleanly across width while holding confident gallery margins */
+  @media (orientation: portrait) {
+    :root {
+      --mark-size: min(92vw, 84dvh);
+    }
+  }
+
+  /* Compact landscape phones */
+  @media (max-height: 500px) and (orientation: landscape) {
+    :root {
+      --mark-size: min(86vw, 88dvh);
+    }
+  }
+
+  /* REDUCED MOTION: complete still mark immediately, zero animation, 0 Hz stillness */
+  @media (prefers-reduced-motion: reduce) {
+    .ground-canvas {
+      display: none !important;
+    }
+    body.has-ground-webgl .cotton-fallback {
+      display: block !important;
+    }
+    .viewport-stage,
+    .mark-rig,
+    .mark-svg,
+    .plx-layer {
+      transform: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+    .mark-rig {
+      transform-style: flat !important;
+      -webkit-transform-style: flat !important;
+    }
+    #gAceShadow {
+      display: none !important;
+    }
+    #gAceBody {
+      filter: drop-shadow(3px 8px 14px rgba(54, 44, 28, 0.13));
+    }
+  }
+
+  html.force-reduced-motion .ground-canvas {
+    display: none !important;
+  }
+  html.force-reduced-motion body.has-ground-webgl .cotton-fallback {
+    display: block !important;
+  }
+  html.force-reduced-motion .viewport-stage,
+  html.force-reduced-motion .mark-rig,
+  html.force-reduced-motion .mark-svg,
+  html.force-reduced-motion .plx-layer {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  html.force-reduced-motion .mark-rig {
+    transform-style: flat !important;
+    -webkit-transform-style: flat !important;
+  }
+  html.force-reduced-motion #gAceShadow {
+    display: none !important;
+  }
+  html.force-reduced-motion #gAceBody {
+    filter: drop-shadow(3px 8px 14px rgba(54, 44, 28, 0.13));
+  }
+</style>
+<noscript>
+  <style>
+    html.is-booting .viewport-stage { opacity: 1 !important; visibility: visible !important; }
+    .ground-canvas { display: none !important; }
+    .cotton-fallback { display: block !important; }
+  </style>
+</noscript>
+</head>
+<body>
+
+<div class="cotton-fallback" aria-hidden="true"></div>
+<canvas class="ground-canvas" id="groundCanvas" aria-hidden="true"></canvas>
+
+<main class="viewport-stage" id="viewportStage">
+  <div class="mark-rig" id="markRig">
+    <svg class="mark-svg" id="markSvg" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ace of Spades in a circle"></svg>
+  </div>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 0. MATH, LIVING HAND 2.0 CURVES & CRITICALLY DAMPED SPRING ENGINE
+  // =========================================================================
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstep = (e0, e1, x) => {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
+  function solveCubicBezier(x1, y1, x2, y2, x) {
+    const xc = clamp(x, 0, 1);
+    if (xc <= 0) return 0;
+    if (xc >= 1) return 1;
+    let t = xc;
+    for (let i = 0; i < 6; i++) {
+      const mt = 1 - t;
+      const bx = 3 * mt * mt * t * x1 + 3 * mt * t * t * x2 + t * t * t;
+      const dx = 3 * mt * mt * x1 + 6 * mt * t * (x2 - x1) + 3 * t * t * (1 - x2);
+      if (Math.abs(dx) < 1e-6) break;
+      t = clamp(t - (bx - xc) / dx, 0, 1);
+    }
+    const mt = 1 - t;
+    return clamp(3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t * t * t, 0, 1);
+  }
+  const motionBezierOut   = (u) => solveCubicBezier(0.22, 1.00, 0.36, 1.00, u);
+  const motionBezierSweep = (u) => solveCubicBezier(0.25, 0.80, 0.30, 1.00, u);
+  const motionBezierEnter = (u) => solveCubicBezier(0.05, 0.70, 0.10, 1.00, u);
+
+  function motionDampedSpring(tMs, responseSec) {
+    if (tMs <= 0) return 0;
+    const w = (2 * Math.PI) / responseSec;
+    const x = w * (tMs / 1000);
+    const v = 1 - (1 + x) * Math.exp(-x);
+    return v > 0.9992 ? 1 : v;
+  }
+
+  class Spring {
+    constructor(initial = 0, omega = 12, zeta = 0.96) {
+      this.x = initial;
+      this.v = 0;
+      this.target = initial;
+      this.omega = omega;
+      this.zeta = zeta;
+    }
+    set(target, omega, zeta) {
+      this.target = target;
+      if (omega !== undefined) this.omega = omega;
+      if (zeta !== undefined) this.zeta = zeta;
+    }
+    snap(val) {
+      this.x = val;
+      this.target = val;
+      this.v = 0;
+    }
+    step(dt) {
+      const sub = dt > 0.012 ? 3 : 2;
+      const h = dt / sub;
+      const k = this.omega * this.omega;
+      const c = 2 * this.zeta * this.omega;
+      for (let i = 0; i < sub; i++) {
+        const a = -k * (this.x - this.target) - c * this.v;
+        this.v += a * h;
+        this.x += this.v * h;
+      }
+      if (Math.abs(this.x - this.target) < 0.0004 && Math.abs(this.v) < 0.0004) {
+        this.x = this.target;
+        this.v = 0;
+      }
+      return this.x;
+    }
+  }
+
+  // =========================================================================
+  // 1. PRECISION VECTOR BUILDER — THE ACE IN THE CIRCLE (1000 x 1000)
+  //    Exact Face of Record geometry scaled 1.88x from (600, 392) -> (500, 500)
+  //    with optically tuned stroke weights and zero per-frame SVG blur filters.
+  // =========================================================================
+  const CX = 500;
+  const CY = 500;
+  const SCALE = 1.88;
+  const tx = (x) => (CX + (x - 600) * SCALE).toFixed(2);
+  const ty = (y) => (CY + (y - 392) * SCALE).toFixed(2);
+  const sr = (r) => (r * SCALE);
+
+  const STAR_CX = CX;
+  const STAR_CY = CY + 3 * SCALE; // 505.64 (exact optical heart of the Ace)
+
+  function buildGuillocheRose(cx, cy, rBase, amp, lobes, phase, steps = 540) {
+    let d = '';
+    for (let i = 0; i <= steps; i++) {
+      const t = (i / steps) * Math.PI * 2;
+      const r = rBase + amp * Math.sin(lobes * t + phase);
+      const x = cx + r * Math.cos(t);
+      const y = cy + r * Math.sin(t);
+      d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+    }
+    return d + 'Z';
+  }
+
+  function diamondPts(cx, cy, rx, ry) {
+    return `${cx.toFixed(2)},${(cy - ry).toFixed(2)} ${(cx + rx).toFixed(2)},${cy.toFixed(2)} ${cx.toFixed(2)},${(cy + ry).toFixed(2)} ${(cx - rx).toFixed(2)},${cy.toFixed(2)}`;
+  }
+
+  function buildMarkSVG() {
+    const rGhost = sr(249.0);     // 468.12
+    const rOuter = sr(234.5);     // 440.86
+    const rLace  = sr(224.0);     // 421.12
+    const aLace  = sr(8.6);       // 16.17
+    const rInner = sr(213.5);     // 401.38
+
+    // 72 precision watchmaker compass micro-ticks (clearing the 4 cardinal diamonds)
+    let ringTicks = '';
+    for (let i = 0; i < 72; i++) {
+      if (i % 18 === 0) continue;
+      const a = (i / 72) * Math.PI * 2;
+      const r1 = sr(i % 3 === 0 ? 236.5 : 239.0);
+      const r2 = sr(243.5);
+      ringTicks += `<line x1="${(CX + r1 * Math.cos(a)).toFixed(2)}" y1="${(CY + r1 * Math.sin(a)).toFixed(2)}" x2="${(CX + r2 * Math.cos(a)).toFixed(2)}" y2="${(CY + r2 * Math.sin(a)).toFixed(2)}"/>`;
+    }
+
+    // Interwoven 54-lobe engine-turned guilloche lace band (locked in exact pi phase)
+    const laceA = buildGuillocheRose(CX, CY, rLace, aLace, 54, 0.0, 540);
+    const laceB = buildGuillocheRose(CX, CY, rLace, aLace, 54, Math.PI, 540);
+
+    // Exact Face of Record Obsidian Ace of Spades silhouette
+    const spadeBodyPath = `
+      M ${tx(600)} ${ty(236)}
+      C ${tx(634)} ${ty(273)} ${tx(687)} ${ty(323)} ${tx(719)} ${ty(370)}
+      C ${tx(736)} ${ty(395)} ${tx(742)} ${ty(420)} ${tx(742)} ${ty(442)}
+      C ${tx(742)} ${ty(486)} ${tx(707)} ${ty(520)} ${tx(663)} ${ty(520)}
+      C ${tx(635)} ${ty(520)} ${tx(612)} ${ty(504)} ${tx(600)} ${ty(481)}
+      C ${tx(588)} ${ty(504)} ${tx(565)} ${ty(520)} ${tx(537)} ${ty(520)}
+      C ${tx(493)} ${ty(520)} ${tx(458)} ${ty(486)} ${tx(458)} ${ty(442)}
+      C ${tx(458)} ${ty(420)} ${tx(464)} ${ty(395)} ${tx(481)} ${ty(370)}
+      C ${tx(513)} ${ty(323)} ${tx(566)} ${ty(273)} ${tx(600)} ${ty(236)} Z
+    `;
+    const spadeFootPath = `
+      M ${tx(594.5)} ${ty(475)}
+      C ${tx(591)} ${ty(508)} ${tx(575)} ${ty(533)} ${tx(552)} ${ty(549)}
+      Q ${tx(600)} ${ty(541.5)} ${tx(648)} ${ty(549)}
+      C ${tx(625)} ${ty(533)} ${tx(609)} ${ty(508)} ${tx(605.5)} ${ty(475)} Z
+    `;
+    // Fine inner gold pinstripe contour tracing cleanly inside the obsidian silhouette
+    const spadeContourPath = `
+      M ${tx(600)} ${ty(256.5)}
+      C ${tx(631)} ${ty(290.5)} ${tx(678)} ${ty(335)} ${tx(707)} ${ty(377.5)}
+      C ${tx(722)} ${ty(399.5)} ${tx(727.5)} ${ty(421.5)} ${tx(727.5)} ${ty(441.5)}
+      C ${tx(727.5)} ${ty(476.5)} ${tx(699)} ${ty(505)} ${tx(663)} ${ty(505)}
+      C ${tx(636)} ${ty(505)} ${tx(614)} ${ty(490)} ${tx(600)} ${ty(467)}
+      C ${tx(586)} ${ty(490)} ${tx(564)} ${ty(505)} ${tx(537)} ${ty(505)}
+      C ${tx(501)} ${ty(505)} ${tx(472.5)} ${ty(476.5)} ${tx(472.5)} ${ty(441.5)}
+      C ${tx(472.5)} ${ty(421.5)} ${tx(478)} ${ty(399.5)} ${tx(493)} ${ty(377.5)}
+      C ${tx(522)} ${ty(335)} ${tx(569)} ${ty(290.5)} ${tx(600)} ${ty(256.5)} Z
+    `;
+
+    // Compass star scaled dimensions (local to STAR_CX, STAR_CY)
+    const vRay = (60 * SCALE).toFixed(2);       // 112.80
+    const hRay = (46 * SCALE).toFixed(2);       // 86.48
+    const nHalf = (1.95 * SCALE).toFixed(2);    // 3.67
+    const dX = (26 * SCALE).toFixed(2);         // 48.88
+    const dY = (31 * SCALE).toFixed(2);         // 58.28
+    const fRx = (23.5 * SCALE).toFixed(2);      // 44.18
+    const fRy = (36 * SCALE).toFixed(2);        // 67.68
+    const jRx = (11 * SCALE).toFixed(2);        // 20.68
+    const jRy = (18 * SCALE).toFixed(2);        // 33.84
+
+    // Cardinal diamond dimensions
+    const cdSm = 6.3 * SCALE;                   // 11.84
+    const cdLg = 8.2 * SCALE;                   // 15.42
+
+    return `
+      <defs>
+        <!-- Exact Ace silhouette clip for interior specular light sweep & dome satin -->
+        <clipPath id="spadeClip">
+          <path d="${spadeBodyPath}"/>
+          <path d="${spadeFootPath}"/>
+        </clipPath>
+
+        <!-- Dynamic Metallic Gold Gradients for Circle on Light Cotton (burnished 18k contrast at every angle!) -->
+        <linearGradient id="goldFoil" gradientUnits="userSpaceOnUse" x1="120" y1="100" x2="880" y2="900">
+          <stop offset="0%"   stop-color="#765823"/>
+          <stop offset="22%"  stop-color="#AD8843"/>
+          <stop offset="44%"  stop-color="#DEC07A"/>
+          <stop offset="52%"  stop-color="#EBD18F"/>
+          <stop offset="64%"  stop-color="#BF9A52"/>
+          <stop offset="84%"  stop-color="#967538"/>
+          <stop offset="100%" stop-color="#6B4F1F"/>
+        </linearGradient>
+
+        <linearGradient id="goldSoft" gradientUnits="userSpaceOnUse" x1="120" y1="100" x2="880" y2="900">
+          <stop offset="0%"   stop-color="#8F7037" stop-opacity="0.68"/>
+          <stop offset="46%"  stop-color="#D4B36A" stop-opacity="0.96"/>
+          <stop offset="56%"  stop-color="#E2C47D" stop-opacity="0.98"/>
+          <stop offset="100%" stop-color="#7A5D2B" stop-opacity="0.64"/>
+        </linearGradient>
+
+        <!-- Rich burnished gold for 4 cardinal compass diamonds (never washes out on ivory cotton!) -->
+        <linearGradient id="goldBright" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="900" y2="900">
+          <stop offset="0%"   stop-color="#8C6B2F"/>
+          <stop offset="36%"  stop-color="#CFA95E"/>
+          <stop offset="50%"  stop-color="#E3C479"/>
+          <stop offset="66%"  stop-color="#B99349"/>
+          <stop offset="100%" stop-color="#785A26"/>
+        </linearGradient>
+
+        <!-- High-luminance gold foil for pinstripe inlay inside jet-black obsidian -->
+        <linearGradient id="goldInlay" gradientUnits="userSpaceOnUse" x1="220" y1="200" x2="780" y2="800">
+          <stop offset="0%"   stop-color="#947438"/>
+          <stop offset="28%"  stop-color="#C8A660"/>
+          <stop offset="48%"  stop-color="#F3E1AF"/>
+          <stop offset="56%"  stop-color="#FFF4D0"/>
+          <stop offset="72%"  stop-color="#CFAF69"/>
+          <stop offset="100%" stop-color="#85662E"/>
+        </linearGradient>
+
+        <!-- Room-locked counter-rotated gradients for the continuously turning 54-lobe lace -->
+        <linearGradient id="goldLaceFoil" gradientUnits="userSpaceOnUse" x1="120" y1="100" x2="880" y2="900">
+          <stop offset="0%"   stop-color="#7A5C26"/>
+          <stop offset="26%"  stop-color="#B18C47"/>
+          <stop offset="46%"  stop-color="#DFC17B"/>
+          <stop offset="54%"  stop-color="#EBD18E"/>
+          <stop offset="68%"  stop-color="#B7924B"/>
+          <stop offset="100%" stop-color="#6F5321"/>
+        </linearGradient>
+
+        <linearGradient id="goldLaceSoft" gradientUnits="userSpaceOnUse" x1="120" y1="100" x2="880" y2="900">
+          <stop offset="0%"   stop-color="#917238" stop-opacity="0.74"/>
+          <stop offset="48%"  stop-color="#D7B76E" stop-opacity="0.98"/>
+          <stop offset="100%" stop-color="#795D2A" stop-opacity="0.70"/>
+        </linearGradient>
+
+        <!-- Warm amber-gold traveling specular crest for the circle on cotton (never bleaches white!) -->
+        <radialGradient id="goldSpecRing" gradientUnits="userSpaceOnUse" cx="280" cy="220" r="245">
+          <stop offset="0%"   stop-color="#F4DE9E" stop-opacity="0.90"/>
+          <stop offset="32%"  stop-color="#D9B566" stop-opacity="0.58"/>
+          <stop offset="70%"  stop-color="#B89146" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#A6823C" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Bright champagne specular hotspot for pinstripe inlay on jet-black obsidian -->
+        <radialGradient id="goldSpecInlay" gradientUnits="userSpaceOnUse" cx="280" cy="220" r="250">
+          <stop offset="0%"   stop-color="#FFFDF0" stop-opacity="0.98"/>
+          <stop offset="30%"  stop-color="#F7E4AE" stop-opacity="0.66"/>
+          <stop offset="68%"  stop-color="#CFAF69" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#B89A60" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Deep Sculpted Obsidian Lacquer Materiality (rich ink-black obsidian, never flat gray) -->
+        <linearGradient id="spadeObsidian" gradientUnits="userSpaceOnUse" x1="280" y1="220" x2="720" y2="780">
+          <stop offset="0%"   stop-color="#1D2621"/>
+          <stop offset="26%"  stop-color="#0C120F"/>
+          <stop offset="68%"  stop-color="#060A08"/>
+          <stop offset="100%" stop-color="#030504"/>
+        </linearGradient>
+
+        <!-- Soft curved onyx dome specular inside the Ace lobes -->
+        <radialGradient id="spadeDomeSheen" gradientUnits="userSpaceOnUse" cx="420" cy="400" r="300">
+          <stop offset="0%"   stop-color="#FFF6DC" stop-opacity="0.105"/>
+          <stop offset="36%"  stop-color="#B8C9C0" stop-opacity="0.042"/>
+          <stop offset="72%"  stop-color="#1D2823" stop-opacity="0.01"/>
+          <stop offset="100%" stop-color="#040706" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Broad silky atelier light ribbon drifting across polished obsidian -->
+        <linearGradient id="spadeLightRibbon" gradientUnits="userSpaceOnUse" x1="220" y1="220" x2="780" y2="780">
+          <stop offset="0%"   stop-color="#FFF8E2" stop-opacity="0"/>
+          <stop offset="40%"  stop-color="#F6E9C4" stop-opacity="0"/>
+          <stop offset="48%"  stop-color="#FFF4D2" stop-opacity="0.062"/>
+          <stop offset="52%"  stop-color="#FFFDF0" stop-opacity="0.098"/>
+          <stop offset="56%"  stop-color="#F0DCA4" stop-opacity="0.045"/>
+          <stop offset="66%"  stop-color="#FFF8E2" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#FFF8E2" stop-opacity="0"/>
+        </linearGradient>
+
+        <!-- Directional warm-brass grazing rim catchlight along obsidian edge -->
+        <linearGradient id="spadeRimGrad" gradientUnits="userSpaceOnUse" x1="250" y1="220" x2="750" y2="780">
+          <stop offset="0%"   stop-color="#F2E0B0" stop-opacity="0.56"/>
+          <stop offset="28%"  stop-color="#C8A662" stop-opacity="0.22"/>
+          <stop offset="58%"  stop-color="#26312C" stop-opacity="0.04"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+        </linearGradient>
+
+        <!-- Local-coordinate gradients for central Compass Star & Two-Facet Gold Diamond -->
+        <linearGradient id="starGold" gradientUnits="userSpaceOnUse" x1="-90" y1="-110" x2="90" y2="110">
+          <stop offset="0%"   stop-color="#C29F5B"/>
+          <stop offset="42%"  stop-color="#F8E7B8"/>
+          <stop offset="52%"  stop-color="#FFFBE8"/>
+          <stop offset="72%"  stop-color="#D4B26C"/>
+          <stop offset="100%" stop-color="#917235"/>
+        </linearGradient>
+
+        <linearGradient id="starDiag" gradientUnits="userSpaceOnUse" x1="-55" y1="-65" x2="55" y2="65">
+          <stop offset="0%"   stop-color="#B59454" stop-opacity="0.68"/>
+          <stop offset="50%"  stop-color="#F5E3B1" stop-opacity="0.98"/>
+          <stop offset="100%" stop-color="#8D6E34" stop-opacity="0.62"/>
+        </linearGradient>
+
+        <radialGradient id="heartGlow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="90">
+          <stop offset="0%"   stop-color="#F8E5B0" stop-opacity="0.28"/>
+          <stop offset="46%"  stop-color="#D6B56D" stop-opacity="0.10"/>
+          <stop offset="100%" stop-color="#B89A60" stop-opacity="0"/>
+        </radialGradient>
+
+        <linearGradient id="diamondFacetL" gradientUnits="userSpaceOnUse" x1="-22" y1="-34" x2="0" y2="34">
+          <stop id="dfL0" offset="0%"   stop-color="#FFF9E3"/>
+          <stop id="dfL1" offset="100%" stop-color="#E2C37E"/>
+        </linearGradient>
+
+        <linearGradient id="diamondFacetR" gradientUnits="userSpaceOnUse" x1="0" y1="-34" x2="22" y2="34">
+          <stop id="dfR0" offset="0%"   stop-color="#CFAF6C"/>
+          <stop id="dfR1" offset="100%" stop-color="#8C6E34"/>
+        </linearGradient>
+      </defs>
+
+      <!-- PLANE 1: THE CIRCLE (Watchmaker Compass Ring + Turning 54-Lobe Guilloche Lace) -->
+      <g id="gRingParallax" class="plx-layer">
+        <g id="gRingBreath" transform="translate(${CX}, ${CY})">
+          <g transform="translate(${-CX}, ${-CY})">
+            <!-- Whisper outer aura circle -->
+            <circle id="ringGhost" cx="${CX}" cy="${CY}" r="${rGhost.toFixed(2)}" fill="none" stroke="url(#goldSoft)" stroke-width="1.20" opacity="0.34"/>
+            <!-- 72 fine watchmaker compass micro-ticks -->
+            <g id="gRingTicks" stroke="url(#goldSoft)" stroke-width="1.55" stroke-linecap="round" opacity="0.62">${ringTicks}</g>
+            <!-- Main outer compass ring + live specular crest overlay -->
+            <circle id="ringOuter" cx="${CX}" cy="${CY}" r="${rOuter.toFixed(2)}" fill="none" stroke="url(#goldFoil)" stroke-width="2.45" transform="rotate(-90 ${CX} ${CY})"/>
+            <circle id="ringOuterSpec" cx="${CX}" cy="${CY}" r="${rOuter.toFixed(2)}" fill="none" stroke="url(#goldSpecRing)" stroke-width="2.55" opacity="0.72"/>
+            <!-- Interwoven 54-lobe engine-turned guilloche lace (silently turning in locked braid) -->
+            <g id="gRingLace" transform="rotate(0 ${CX} ${CY})">
+              <path id="lacePathA" d="${laceA}" fill="none" stroke="url(#goldLaceFoil)" stroke-width="1.78" opacity="0.92"/>
+              <path id="lacePathB" d="${laceB}" fill="none" stroke="url(#goldLaceSoft)" stroke-width="1.66" opacity="0.84"/>
+            </g>
+            <!-- Inner hairline compass ring + specular crest -->
+            <circle id="ringInner" cx="${CX}" cy="${CY}" r="${rInner.toFixed(2)}" fill="none" stroke="url(#goldFoil)" stroke-width="1.95" transform="rotate(-90 ${CX} ${CY})"/>
+            <circle id="ringInnerSpec" cx="${CX}" cy="${CY}" r="${rInner.toFixed(2)}" fill="none" stroke="url(#goldSpecRing)" stroke-width="2.05" opacity="0.58"/>
+            <!-- Four cardinal compass diamonds anchored at N, E, S, W with crisp antique edge -->
+            <g id="gRingDiamonds" stroke="#85662D" stroke-width="0.65" stroke-linejoin="miter">
+              <polygon points="${diamondPts(CX, CY - rOuter, cdSm, cdLg)}" fill="url(#goldBright)"/>
+              <polygon points="${diamondPts(CX + rOuter, CY, cdLg, cdSm)}" fill="url(#goldBright)"/>
+              <polygon points="${diamondPts(CX, CY + rOuter, cdSm, cdLg)}" fill="url(#goldBright)"/>
+              <polygon points="${diamondPts(CX - rOuter, CY, cdLg, cdSm)}" fill="url(#goldBright)"/>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- PLANE 2: THE OBSIDIAN ACE OF SPADES (Sculpted Onyx + Moving Atelier Light + Gold Inlay) -->
+      <g id="gAceParallax" class="plx-layer">
+        <!-- Feather-soft layered contact shadow kiss (zero CPU blur; pairs with WebGL2 smooth spade SDF) -->
+        <g id="gAceShadow" transform="translate(3, 5)">
+          <path d="${spadeBodyPath}" fill="none" stroke="#3B3122" stroke-width="16" stroke-linejoin="round" stroke-opacity="0.012"/>
+          <path d="${spadeFootPath}" fill="none" stroke="#3B3122" stroke-width="14" stroke-linejoin="round" stroke-opacity="0.012"/>
+          <path d="${spadeBodyPath}" fill="none" stroke="#3B3122" stroke-width="8"  stroke-linejoin="round" stroke-opacity="0.022"/>
+          <path d="${spadeFootPath}" fill="none" stroke="#3B3122" stroke-width="7"  stroke-linejoin="round" stroke-opacity="0.022"/>
+          <path d="${spadeBodyPath}" fill="#3B3122" fill-opacity="0.050"/>
+          <path d="${spadeFootPath}" fill="#3B3122" fill-opacity="0.050"/>
+        </g>
+
+        <g id="gAceBody">
+          <path d="${spadeBodyPath}" fill="url(#spadeObsidian)"/>
+          <path d="${spadeFootPath}" fill="url(#spadeObsidian)"/>
+          <!-- Interior specular dome + broad drifting light ribbon clipped strictly to Ace silhouette -->
+          <g clip-path="url(#spadeClip)">
+            <rect x="200" y="180" width="600" height="640" fill="url(#spadeDomeSheen)"/>
+            <rect id="spadeRibbonRect" x="120" y="120" width="760" height="760" fill="url(#spadeLightRibbon)"/>
+          </g>
+          <!-- Subtle grazing rim catchlight along lit edge of obsidian -->
+          <path d="${spadeBodyPath}" fill="none" stroke="url(#spadeRimGrad)" stroke-width="1.65" stroke-linejoin="round"/>
+          <!-- Fine inner gold pinstripe contour + traveling champagne highlight -->
+          <path id="spadeContour" d="${spadeContourPath}" fill="none" stroke="url(#goldInlay)" stroke-width="3.05" stroke-linejoin="round"/>
+          <path id="spadeContourSpec" d="${spadeContourPath}" fill="none" stroke="url(#goldSpecInlay)" stroke-width="3.15" stroke-linejoin="round" opacity="0.72"/>
+        </g>
+
+        <!-- PLANE 3: FLOATING RADIANT COMPASS STAR & TWO-FACET GOLD HEART DIAMOND -->
+        <g id="gAceStarParallax" class="plx-layer">
+          <g id="gAceStar" transform="translate(${STAR_CX.toFixed(2)}, ${STAR_CY.toFixed(2)})">
+            <circle id="starGlowEl" cx="0" cy="0" r="88" fill="url(#heartGlow)" opacity="0.60"/>
+            <!-- 4 sculpted tapered needle compass rays -->
+            <polygon points="0,-${vRay} ${nHalf},0 0,${vRay} -${nHalf},0" fill="url(#starGold)"/>
+            <polygon points="-${hRay},0 0,-${nHalf} ${hRay},0 0,${nHalf}" fill="url(#starGold)"/>
+            <!-- 4 delicate diagonal accent rays -->
+            <line x1="-${dX}" y1="-${dY}" x2="${dX}" y2="${dY}" stroke="url(#starDiag)" stroke-width="1.75" stroke-linecap="round"/>
+            <line x1="${dX}" y1="-${dY}" x2="-${dX}" y2="${dY}" stroke="url(#starDiag)" stroke-width="1.75" stroke-linecap="round"/>
+            <!-- Outer faceted diamond frame -->
+            <polygon points="0,-${fRy} ${fRx},0 0,${fRy} -${fRx},0" fill="#070B09" stroke="url(#starGold)" stroke-width="2.55"/>
+            <!-- Inner solid two-facet gold diamond jewel (dynamic left/right facet luminance!) -->
+            <polygon points="0,-${jRy} ${jRx},0 0,${jRy} 0,0" fill="url(#diamondFacetR)"/>
+            <polygon points="0,-${jRy} -${jRx},0 0,${jRy} 0,0" fill="url(#diamondFacetL)"/>
+            <polygon points="0,-${jRy} ${jRx},0 0,${jRy} -${jRx},0" fill="none" stroke="#FFF6D6" stroke-width="1.10" opacity="0.90"/>
+          </g>
+        </g>
+      </g>
+    `;
+  }
+
+  const markSvg = document.getElementById('markSvg');
+  markSvg.innerHTML = buildMarkSVG();
+
+  // =========================================================================
+  // 2. WEBGL2 SEAMLESS ARCHIVAL COTTON GROUND + LIVING ATELIER DAYLIGHT
+  //    Full-viewport warm archival cotton with linen weave, living daylight drift,
+  //    quiet atmospheric corners, warm gilded circle bounce, and analytical
+  //    spade-shaped soft ambient occlusion (zero card edge, zero CPU blur!).
+  // =========================================================================
+  function compileShader(gl, type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      gl.deleteShader(s);
+      return null;
+    }
+    return s;
+  }
+
+  function linkProgram(gl, vsSrc, fsSrc) {
+    const vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc);
+    const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) return null;
+    const p = gl.createProgram();
+    gl.attachShader(p, vs);
+    gl.attachShader(p, fs);
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      gl.deleteProgram(p);
+      return null;
+    }
+    return p;
+  }
+
+  function initGroundWebGL() {
+    const canvas = document.getElementById('groundCanvas');
+    const gl = canvas.getContext('webgl2', {
+      alpha: false,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      premultipliedAlpha: false,
+      preserveDrawingBuffer: true
+    });
+    if (!gl) return null;
+
+    const vsSrc = `#version 300 es
+      in vec2 aPos;
+      out vec2 vUv;
+      void main() {
+        vUv = aPos * 0.5 + 0.5;
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }
+    `;
+
+    const fsSrc = `#version 300 es
+      precision highp float;
+      in vec2 vUv;
+      out vec4 fragColor;
+
+      uniform vec2 uResCss;
+      uniform float uMarkSize;
+      uniform vec2 uLightPtr;    // Combined ambient + pointer light (-1..1, +Y down)
+      uniform float uBreath;     // Circle breath wave (-1..1)
+      uniform float uArrive;     // Entrance progress (0..1)
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(234.34, 435.345));
+        p += dot(p, p + 34.23);
+        return fract(p.x * p.y);
+      }
+
+      float smin(float a, float b, float k) {
+        float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+        return mix(b, a, h) - k * h * (1.0 - h);
+      }
+
+      // Smooth analytical Ace-of-Spades silhouette SDF in normalized mark units (-0.5..+0.5, +Y up)
+      float sdSpadeSoft(vec2 p) {
+        vec2 q = vec2(abs(p.x), p.y);
+        // Rounded lower twin lobes
+        float lobe = length(q - vec2(0.118, -0.072)) - 0.132;
+        // Upper tapered teardrop / apex body
+        vec2 apexP = vec2(q.x * 1.18, (q.y - 0.055) * 0.88);
+        float apex = length(apexP - vec2(0.0, 0.06)) - max(0.02, 0.165 - max(apexP.y, -0.08) * 0.55);
+        // Slim pedestal foot
+        vec2 footP = vec2(q.x / 0.085, (q.y + 0.255) / 0.048);
+        float foot = (length(footP) - 1.0) * 0.05;
+        return smin(smin(lobe, apex, 0.06), foot, 0.04);
+      }
+
+      void main() {
+        vec2 worldXY = (vUv - 0.5) * uResCss;
+        vec2 px = vUv * uResCss * 2.0;
+
+        // Warm archival cotton base (#F4F2EC)
+        vec3 cottonBase = vec3(244.0 / 255.0, 242.0 / 255.0, 236.0 / 255.0);
+
+        // Antialiased archival linen micro-weave + organic paper fiber grain
+        vec2 lCoord = worldXY * 0.34;
+        float aaFade = clamp(1.0 - max(fwidth(lCoord.x), fwidth(lCoord.y)) * 1.4, 0.0, 1.0);
+        float weave = (cos(lCoord.x * 6.28318) * 0.55 + cos(lCoord.y * 6.28318) * 0.45) * 0.0036 * aaFade;
+        float fiber = (hash21(floor(px * 0.85)) - 0.5) * 0.0044;
+
+        // Living Atelier Daylight Pool (slow ambient orbit + pointer tracking)
+        vec2 lightFocus = vec2(
+          uLightPtr.x * (uResCss.x * 0.26),
+         -uLightPtr.y * (uResCss.y * 0.26)
+        );
+        vec2 dLight = (worldXY - lightFocus) / (max(uResCss.x, uResCss.y) * 0.70);
+        float dayPool = exp(-dot(dLight, dLight) * 0.86);
+
+        // Quiet mysterious edge vignette (smooth atmospheric falloff, never a frame)
+        vec2 vNorm = (vUv - 0.5) * 2.0;
+        float edgeDist2 = dot(vNorm, vNorm);
+        float quietVignette = 1.0 - smoothstep(0.32, 2.30, edgeDist2) * 0.056;
+
+        vec3 col = cottonBase * (0.976 + 0.038 * dayPool) * quietVignette
+                 + vec3(weave + fiber * 0.90, weave + fiber * 0.88, weave * 0.84 + fiber * 0.80);
+
+        // Subtle warm atelier aura cradling the centered Ace & Circle
+        float rMark = uMarkSize * 0.5;
+        float r = length(worldXY);
+        float rNorm = r / max(rMark, 1.0);
+        float centerAura = exp(-(rNorm * rNorm) * 1.12) * (0.017 + 0.006 * uBreath) * uArrive;
+        col += vec3(0.99, 0.96, 0.88) * centerAura;
+
+        // Whisper-soft warm gilded bounce directly along the lit arc of the guilloche circle
+        float ringR = uMarkSize * 0.425 * (1.0 + 0.014 * uBreath);
+        float dRing = abs(r - ringR);
+        vec2 dirToPt = worldXY / max(r, 0.001);
+        vec2 lDir = normalize(vec2(uLightPtr.x, -uLightPtr.y) + vec2(1e-4, 0.0));
+        float litArc = 0.38 + 0.62 * max(dot(dirToPt, lDir), 0.0);
+        float goldBounce = exp(-pow(dRing / max(uMarkSize * 0.044, 10.0), 2.0)) * litArc * 0.028 * uArrive;
+        col = mix(col, vec3(0.99, 0.93, 0.78), goldBounce);
+
+        // Analytical soft umber relief shadow cast directly onto the cotton fibers behind the Ace
+        vec2 shOffset = vec2(-uLightPtr.x * 0.022, uLightPtr.y * 0.022 - 0.012);
+        vec2 pMark = (worldXY / max(uMarkSize, 1.0)) - shOffset;
+        float dSpade = sdSpadeSoft(pMark);
+        float shBroad = smoothstep(0.095, -0.025, dSpade) * 0.068 * uArrive;
+        float shCore  = smoothstep(0.028, -0.012, dSpade) * 0.045 * uArrive;
+        col = mix(col, col * vec3(0.46, 0.41, 0.34), clamp(shBroad + shCore, 0.0, 0.14));
+
+        // 1-LSB dither to prevent subtle 8-bit cotton banding
+        col += (hash21(px + 13.7) - 0.5) / 255.0;
+        fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+      }
+    `;
+
+    const prog = linkProgram(gl, vsSrc, fsSrc);
+    if (!prog) return null;
+
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const vbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.bindVertexArray(null);
+
+    const u = {};
+    for (const k of ['uResCss', 'uMarkSize', 'uLightPtr', 'uBreath', 'uArrive']) {
+      u[k] = gl.getUniformLocation(prog, k);
+    }
+
+    let lastW = 0, lastH = 0;
+    function resize(vw, vh) {
+      // Cap background cotton canvas cleanly (~1440px max axis) for effortless 60-120Hz fluidity;
+      // the foreground SVG mark always renders natively at full Retina vector resolution!
+      const rawDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const maxAxis = Math.max(vw * rawDpr, vh * rawDpr, 1);
+      const scale = maxAxis > 1440 ? (1440 / maxAxis) : 1.0;
+      const cw = Math.max(1, Math.round(vw * rawDpr * scale));
+      const ch = Math.max(1, Math.round(vh * rawDpr * scale));
+      if (cw === lastW && ch === lastH) return;
+      lastW = cw; lastH = ch;
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+
+    return {
+      resize,
+      draw(st) {
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(prog);
+        gl.bindVertexArray(vao);
+        gl.uniform2f(u.uResCss, st.vw, st.vh);
+        gl.uniform1f(u.uMarkSize, st.markSize);
+        gl.uniform2f(u.uLightPtr, st.lightX, st.lightY);
+        gl.uniform1f(u.uBreath, st.breath);
+        gl.uniform1f(u.uArrive, st.arrive);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.bindVertexArray(null);
+      }
+    };
+  }
+
+  // =========================================================================
+  // 3. DOM REFERENCES, STROKE MEASUREMENTS & VIEWPORT SIZING
+  // =========================================================================
+  const markRig = document.getElementById('markRig');
+
+  const svgEls = {
+    goldFoil:         document.getElementById('goldFoil'),
+    goldSoft:         document.getElementById('goldSoft'),
+    goldBright:       document.getElementById('goldBright'),
+    goldInlay:        document.getElementById('goldInlay'),
+    goldLaceFoil:     document.getElementById('goldLaceFoil'),
+    goldLaceSoft:     document.getElementById('goldLaceSoft'),
+    goldSpecRing:     document.getElementById('goldSpecRing'),
+    goldSpecInlay:    document.getElementById('goldSpecInlay'),
+    spadeObsidian:    document.getElementById('spadeObsidian'),
+    spadeDomeSheen:   document.getElementById('spadeDomeSheen'),
+    spadeLightRibbon: document.getElementById('spadeLightRibbon'),
+    spadeRimGrad:     document.getElementById('spadeRimGrad'),
+    starGold:         document.getElementById('starGold'),
+    starDiag:         document.getElementById('starDiag'),
+    dfL0:             document.getElementById('dfL0'),
+    dfL1:             document.getElementById('dfL1'),
+    dfR0:             document.getElementById('dfR0'),
+    dfR1:             document.getElementById('dfR1'),
+    ringParallax:     document.getElementById('gRingParallax'),
+    ringBreath:       document.getElementById('gRingBreath'),
+    ringGhost:        document.getElementById('ringGhost'),
+    ringTicks:        document.getElementById('gRingTicks'),
+    ringOuter:        document.getElementById('ringOuter'),
+    ringOuterSpec:    document.getElementById('ringOuterSpec'),
+    ringInner:        document.getElementById('ringInner'),
+    ringInnerSpec:    document.getElementById('ringInnerSpec'),
+    ringLace:         document.getElementById('gRingLace'),
+    lacePathA:        document.getElementById('lacePathA'),
+    lacePathB:        document.getElementById('lacePathB'),
+    ringDiamonds:     document.getElementById('gRingDiamonds'),
+    aceParallax:      document.getElementById('gAceParallax'),
+    aceShadow:        document.getElementById('gAceShadow'),
+    aceBody:          document.getElementById('gAceBody'),
+    spadeContour:     document.getElementById('spadeContour'),
+    spadeContourSpec: document.getElementById('spadeContourSpec'),
+    aceStarParallax:  document.getElementById('gAceStarParallax'),
+    aceStar:          document.getElementById('gAceStar'),
+    starGlowEl:       document.getElementById('starGlowEl')
+  };
+
+  // Precompute exact SVG stroke path lengths for Living Hand entrance draw
+  const pathLens = {};
+  for (const key of ['ringOuter', 'ringInner', 'spadeContour']) {
+    const el = svgEls[key];
+    if (el && typeof el.getTotalLength === 'function') {
+      const len = el.getTotalLength();
+      pathLens[key] = len;
+      el.style.strokeDasharray = len.toFixed(2);
+    }
+  }
+
+  let vw = window.innerWidth;
+  let vh = window.innerHeight;
+  let markSize = 720;
+
+  function measureLayout() {
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    const r = markRig.getBoundingClientRect();
+    markSize = Math.max(120, r.width || Math.min(vw, vh) * 0.86);
+    const persp = Math.max(1600, Math.round(markSize * 3.15));
+    document.documentElement.style.setProperty('--perspective', persp + 'px');
+  }
+
+  measureLayout();
+
+  // =========================================================================
+  // 4. REDUCED MOTION DETECTION & WEBGL GROUND BOOT
+  // =========================================================================
+  const params = new URLSearchParams(window.location.search);
+  const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let forceReduced = params.get('reducedMotion') === '1' || document.documentElement.classList.contains('force-reduced-motion');
+  let reducedMotion = mqReduce.matches || forceReduced;
+  if (forceReduced) document.documentElement.classList.add('force-reduced-motion');
+
+  const groundGL = !reducedMotion ? initGroundWebGL() : null;
+  if (groundGL) {
+    document.body.classList.add('has-ground-webgl');
+    groundGL.resize(vw, vh);
+  }
+
+  // =========================================================================
+  // 5. MOTION STATE, CRITICALLY DAMPED SPRINGS & LIVING HAND ENTRANCE
+  // =========================================================================
+  const ENTRANCE_DUR_MS = 1480;
+
+  // Critically damped springs: smooth, physical, zero playful bounce, zero lag
+  const spTiltX        = new Spring(0, 11.5, 0.98);
+  const spTiltY        = new Spring(0, 11.5, 0.98);
+  const spRollZ        = new Spring(0, 9.5,  0.96);
+  const spPtrInfluence = new Spring(0, 6.5,  0.98);
+  const spLightX       = new Spring(-0.38, 10.5, 0.98);
+  const spLightY       = new Spring(-0.42, 10.5, 0.98);
+  const spLaceTorque   = new Spring(0, 5.5,  0.98);
+
+  const allSprings = [
+    spTiltX, spTiltY, spRollZ,
+    spPtrInfluence, spLightX, spLightY, spLaceTorque
+  ];
+
+  let bootRevealed = false;
+  let entranceElapsedMs = 0;
+  let entranceDone = false;
+  let ambientSec = 0;
+  let laceAngleDeg = 0;
+  let lastPtrX = 0, lastPtrY = 0, lastPtrT = 0;
+  let manualClockOverride = false;
+
+  function setDrawProgress(key, p) {
+    const el = svgEls[key];
+    const len = pathLens[key];
+    if (!el || !len) return;
+    const pc = clamp(p, 0, 1);
+    el.style.strokeDashoffset = (len * (1 - pc)).toFixed(2);
+    el.style.opacity = pc <= 0.002 ? '0' : '1';
+  }
+
+  function mixHex(cA, cB, t) {
+    const tc = clamp(t, 0, 1);
+    const r = Math.round(lerp((cA >> 16) & 255, (cB >> 16) & 255, tc));
+    const g = Math.round(lerp((cA >> 8) & 255,  (cB >> 8) & 255,  tc));
+    const b = Math.round(lerp(cA & 255,         cB & 255,         tc));
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+
+  function paintEntrance(tMs, forceSettled) {
+    const settled = !!forceSettled || reducedMotion || tMs >= ENTRANCE_DUR_MS;
+    const t = settled ? ENTRANCE_DUR_MS : Math.max(0, tMs);
+
+    // 1. Compass rings trace closed smoothly (0..620ms)
+    const ringOutP = settled ? 1 : motionBezierSweep(clamp(t / 580, 0, 1));
+    const ringInP  = settled ? 1 : motionBezierSweep(clamp((t - 60) / 540, 0, 1));
+    setDrawProgress('ringOuter', ringOutP);
+    setDrawProgress('ringInner', ringInP);
+    svgEls.ringOuterSpec.style.opacity = settled ? '0.72' : (0.72 * smoothstep(540, 820, t)).toFixed(3);
+    svgEls.ringInnerSpec.style.opacity = settled ? '0.58' : (0.58 * smoothstep(560, 840, t)).toFixed(3);
+
+    // 2. 54-lobe interwoven guilloche lace, 72 ticks, outer aura & 4 cardinal diamonds (180..840ms)
+    const laceP = settled ? 1 : motionBezierOut(clamp((t - 180) / 540, 0, 1));
+    svgEls.lacePathA.style.opacity = (0.92 * laceP).toFixed(3);
+    svgEls.lacePathB.style.opacity = (0.84 * laceP).toFixed(3);
+    svgEls.ringTicks.style.opacity = (0.62 * laceP).toFixed(3);
+    svgEls.ringGhost.style.opacity = (0.34 * laceP).toFixed(3);
+
+    const diaP = settled ? 1 : motionDampedSpring(t - 440, 0.28);
+    svgEls.ringDiamonds.style.opacity = diaP.toFixed(3);
+
+    // 3. Sculpted Obsidian Ace seats with quiet authority -> inner gold pinstripe traces (140..940ms)
+    const aceP = settled ? 1 : motionBezierEnter(clamp((t - 140) / 520, 0, 1));
+    const aceOp = settled ? 1 : smoothstep(100, 380, t);
+    svgEls.aceBody.style.opacity = aceOp.toFixed(3);
+    svgEls.aceShadow.style.opacity = aceOp.toFixed(3);
+    if (settled) {
+      svgEls.aceBody.removeAttribute('transform');
+    } else {
+      const sAce = 0.945 + 0.055 * aceP;
+      const yAce = (1 - aceP) * 14;
+      svgEls.aceBody.setAttribute('transform', `translate(${CX} ${(CY + yAce).toFixed(2)}) scale(${sAce.toFixed(4)}) translate(${-CX} ${-CY})`);
+    }
+
+    const contourP = settled ? 1 : motionBezierSweep(clamp((t - 400) / 500, 0, 1));
+    setDrawProgress('spadeContour', contourP);
+    svgEls.spadeContourSpec.style.opacity = settled ? '0.68' : (0.68 * smoothstep(820, 1120, t)).toFixed(3);
+
+    // 4. Floating radiant 8-ray compass star & faceted heart diamond lock in (580..1120ms)
+    const starP = settled ? 1 : motionDampedSpring(t - 580, 0.32);
+    svgEls.aceStar.style.opacity = settled ? '1' : smoothstep(560, 780, t).toFixed(3);
+    if (!settled) {
+      const sStar = 0.74 + 0.26 * starP;
+      svgEls.aceStar.setAttribute('transform', `translate(${STAR_CX.toFixed(2)}, ${STAR_CY.toFixed(2)}) scale(${sStar.toFixed(4)})`);
+    }
+
+    return settled ? 1 : motionDampedSpring(t, 0.52);
+  }
+
+  // Update ALL metallic gold, counter-rotated lace, obsidian lacquer, caustic ribbon, & diamond facet gradients
+  function updateLightField(lx, ly, laceDeg, ribbonPhase, starPulse) {
+    const mag = Math.hypot(lx, ly);
+    const nx = mag > 0.001 ? lx / Math.max(mag, 0.75) : -0.45;
+    const ny = mag > 0.001 ? ly / Math.max(mag, 0.75) : -0.50;
+
+    // 1. Stationary compass rings & spade pinstripe metallic gold foil
+    const dx = nx * 430;
+    const dy = ny * 430;
+    const x1 = clamp(CX + dx, 40, 960).toFixed(1);
+    const y1 = clamp(CY + dy, 40, 960).toFixed(1);
+    const x2 = clamp(CX - dx, 40, 960).toFixed(1);
+    const y2 = clamp(CY - dy, 40, 960).toFixed(1);
+
+    svgEls.goldFoil.setAttribute('x1', x1);
+    svgEls.goldFoil.setAttribute('y1', y1);
+    svgEls.goldFoil.setAttribute('x2', x2);
+    svgEls.goldFoil.setAttribute('y2', y2);
+
+    svgEls.goldSoft.setAttribute('x1', x1);
+    svgEls.goldSoft.setAttribute('y1', y1);
+    svgEls.goldSoft.setAttribute('x2', x2);
+    svgEls.goldSoft.setAttribute('y2', y2);
+
+    const bx1 = clamp(CX + dx * 1.08, 20, 980).toFixed(1);
+    const by1 = clamp(CY + dy * 1.08, 20, 980).toFixed(1);
+    const bx2 = clamp(CX - dx * 1.08, 20, 980).toFixed(1);
+    const by2 = clamp(CY - dy * 1.08, 20, 980).toFixed(1);
+    svgEls.goldBright.setAttribute('x1', bx1);
+    svgEls.goldBright.setAttribute('y1', by1);
+    svgEls.goldBright.setAttribute('x2', bx2);
+    svgEls.goldBright.setAttribute('y2', by2);
+
+    svgEls.goldInlay.setAttribute('x1', x1);
+    svgEls.goldInlay.setAttribute('y1', y1);
+    svgEls.goldInlay.setAttribute('x2', x2);
+    svgEls.goldInlay.setAttribute('y2', y2);
+
+    // 2. Counter-rotated metallic gold foil for the turning 54-lobe guilloche lace
+    //    (Room light stays locked while gold lobes glide smoothly through the beam!)
+    const invRad = (-laceDeg * Math.PI) / 180;
+    const cosR = Math.cos(invRad);
+    const sinR = Math.sin(invRad);
+    const rlx = nx * cosR - ny * sinR;
+    const rly = nx * sinR + ny * cosR;
+    const ldx = rlx * 430;
+    const ldy = rly * 430;
+    const lx1 = clamp(CX + ldx, 40, 960).toFixed(1);
+    const ly1 = clamp(CY + ldy, 40, 960).toFixed(1);
+    const lx2 = clamp(CX - ldx, 40, 960).toFixed(1);
+    const ly2 = clamp(CY - ldy, 40, 960).toFixed(1);
+
+    svgEls.goldLaceFoil.setAttribute('x1', lx1);
+    svgEls.goldLaceFoil.setAttribute('y1', ly1);
+    svgEls.goldLaceFoil.setAttribute('x2', lx2);
+    svgEls.goldLaceFoil.setAttribute('y2', ly2);
+
+    svgEls.goldLaceSoft.setAttribute('x1', lx1);
+    svgEls.goldLaceSoft.setAttribute('y1', ly1);
+    svgEls.goldLaceSoft.setAttribute('x2', lx2);
+    svgEls.goldLaceSoft.setAttribute('y2', ly2);
+
+    // 3. Traveling specular hotspots: burnished gold-amber on circle, bright champagne on obsidian pinstripe
+    const specAng = Math.atan2(ny, nx);
+    svgEls.goldSpecRing.setAttribute('cx', (CX + Math.cos(specAng) * 430).toFixed(1));
+    svgEls.goldSpecRing.setAttribute('cy', (CY + Math.sin(specAng) * 430).toFixed(1));
+    svgEls.goldSpecInlay.setAttribute('cx', (CX + Math.cos(specAng) * 265).toFixed(1));
+    svgEls.goldSpecInlay.setAttribute('cy', (CY + Math.sin(specAng) * 285).toFixed(1));
+
+    // 4. Sculpted Obsidian Ace: base velvet gradient, curved onyx dome specular & grazing rim catchlight
+    svgEls.spadeObsidian.setAttribute('x1', (CX + nx * 270).toFixed(1));
+    svgEls.spadeObsidian.setAttribute('y1', (CY + ny * 290).toFixed(1));
+    svgEls.spadeObsidian.setAttribute('x2', (CX - nx * 270).toFixed(1));
+    svgEls.spadeObsidian.setAttribute('y2', (CY - ny * 290).toFixed(1));
+
+    svgEls.spadeDomeSheen.setAttribute('cx', (CX + nx * 165).toFixed(1));
+    svgEls.spadeDomeSheen.setAttribute('cy', (CY + ny * 175).toFixed(1));
+
+    svgEls.spadeRimGrad.setAttribute('x1', (CX + nx * 280).toFixed(1));
+    svgEls.spadeRimGrad.setAttribute('y1', (CY + ny * 300).toFixed(1));
+    svgEls.spadeRimGrad.setAttribute('x2', (CX - nx * 280).toFixed(1));
+    svgEls.spadeRimGrad.setAttribute('y2', (CY - ny * 300).toFixed(1));
+
+    // 5. Broad silky atelier caustic ribbon sweeping across polished obsidian
+    const sweepShift = Math.sin(ribbonPhase) * 250 + nx * 170 + ny * 95;
+    svgEls.spadeLightRibbon.setAttribute('x1', (220 + sweepShift).toFixed(1));
+    svgEls.spadeLightRibbon.setAttribute('y1', (190 + sweepShift * 0.72).toFixed(1));
+    svgEls.spadeLightRibbon.setAttribute('x2', (780 + sweepShift).toFixed(1));
+    svgEls.spadeLightRibbon.setAttribute('y2', (750 + sweepShift * 0.72).toFixed(1));
+
+    // 6. Central Compass Star local metallic gradients & dynamic two-facet heart diamond
+    svgEls.starGold.setAttribute('x1', (nx * 105).toFixed(1));
+    svgEls.starGold.setAttribute('y1', (ny * 118).toFixed(1));
+    svgEls.starGold.setAttribute('x2', (-nx * 105).toFixed(1));
+    svgEls.starGold.setAttribute('y2', (-ny * 118).toFixed(1));
+
+    svgEls.starDiag.setAttribute('x1', (nx * 60).toFixed(1));
+    svgEls.starDiag.setAttribute('y1', (ny * 68).toFixed(1));
+    svgEls.starDiag.setAttribute('x2', (-nx * 60).toFixed(1));
+    svgEls.starDiag.setAttribute('y2', (-ny * 68).toFixed(1));
+
+    const balance = clamp(0.5 + nx * 0.58, 0, 1);
+    const boost = starPulse * 0.14;
+    svgEls.dfL0.setAttribute('stop-color', mixHex(0xFFFBE6, 0xD0AD65, clamp(balance - boost, 0, 1)));
+    svgEls.dfL1.setAttribute('stop-color', mixHex(0xE6C67E, 0x8D6E33, clamp(balance - boost, 0, 1)));
+    svgEls.dfR0.setAttribute('stop-color', mixHex(0xC8A55E, 0xFFFBE6, clamp(balance + boost, 0, 1)));
+    svgEls.dfR1.setAttribute('stop-color', mixHex(0x83642B, 0xE6C67E, clamp(balance + boost, 0, 1)));
+  }
+
+  // =========================================================================
+  // 6. PASSIVE FINE-POINTER RESPONSE (MOUSE / PEN ONLY — NOTHING CLICKABLE!)
+  //    Zero click/press handlers, zero cursor tricks, zero touch traps, zero gyro.
+  // =========================================================================
+  window.addEventListener('pointermove', (e) => {
+    if (reducedMotion || (e.pointerType !== 'mouse' && e.pointerType !== 'pen')) return;
+
+    const nx = clamp((e.clientX / Math.max(vw, 1)) * 2 - 1, -1, 1);
+    const ny = clamp((e.clientY / Math.max(vh, 1)) * 2 - 1, -1, 1);
+
+    const now = performance.now();
+    const dtMove = Math.max((now - lastPtrT) / 1000, 0.008);
+    const vx = lastPtrT > 0 ? clamp((e.clientX - lastPtrX) / dtMove, -1400, 1400) : 0;
+    const vy = lastPtrT > 0 ? clamp((e.clientY - lastPtrY) / dtMove, -1400, 1400) : 0;
+
+    const rx = e.clientX - vw * 0.5;
+    const ry = e.clientY - vh * 0.5;
+    const rLen = Math.max(Math.hypot(rx, ry), 80);
+    const tangentialVel = (rx * vy - ry * vx) / rLen;
+
+    lastPtrX = e.clientX;
+    lastPtrY = e.clientY;
+    lastPtrT = now;
+
+    spPtrInfluence.set(1, 7.5, 0.98);
+    spLightX.set(nx, 11.0, 0.98);
+    spLightY.set(ny, 11.0, 0.98);
+
+    spTiltY.set(clamp(nx * 6.0 + clamp(vx * 0.0014, -1.3, 1.3), -6.8, 6.8), 11.5, 0.98);
+    spTiltX.set(clamp(-ny * 5.0 + clamp(-vy * 0.0012, -1.1, 1.1), -5.6, 5.6), 11.5, 0.98);
+    spRollZ.set(clamp(vx * 0.0007, -1.0, 1.0), 9.5, 0.96);
+
+    spLaceTorque.set(clamp(tangentialVel * 0.0024, -2.6, 2.6), 6.0, 0.98);
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', () => {
+    if (reducedMotion) return;
+    spPtrInfluence.set(0, 4.5, 0.98);
+    spTiltX.set(0, 7.5, 0.98);
+    spTiltY.set(0, 7.5, 0.98);
+    spRollZ.set(0, 7.5, 0.96);
+    spLaceTorque.set(0, 4.5, 0.98);
+    lastPtrT = 0;
+  });
+
+  // =========================================================================
+  // 7. UNIFIED HOROLOGICAL RENDER LOOP (TRUE WALL-CLOCK TIMING)
+  // =========================================================================
+  let rafId = null;
+  let lastFrameNow = 0;
+  let lastSnapshot = {};
+
+  function applyReducedStaticState() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+      lastFrameNow = 0;
+    }
+    entranceElapsedMs = ENTRANCE_DUR_MS;
+    entranceDone = true;
+    paintEntrance(ENTRANCE_DUR_MS, true);
+    updateLightField(-0.44, -0.48, 0, 0.25, 0.25);
+
+    markRig.style.transform = '';
+    svgEls.ringParallax.removeAttribute('transform');
+    svgEls.ringBreath.setAttribute('transform', `translate(${CX}, ${CY})`);
+    svgEls.ringLace.setAttribute('transform', `rotate(0 ${CX} ${CY})`);
+    svgEls.ringTicks.style.opacity = '0.62';
+    svgEls.aceParallax.removeAttribute('transform');
+    svgEls.aceShadow.setAttribute('transform', 'translate(5, 8)');
+    svgEls.aceStarParallax.removeAttribute('transform');
+    svgEls.aceStar.setAttribute('transform', `translate(${STAR_CX.toFixed(2)}, ${STAR_CY.toFixed(2)})`);
+    svgEls.starGlowEl.style.opacity = '0.60';
+
+    lastSnapshot = {
+      reducedMotion: true,
+      rafActive: false,
+      entranceDone: true,
+      yawDeg: 0,
+      pitchDeg: 0,
+      ringBreathScale: 1,
+      laceAngleDeg: 0,
+      starScale: 1,
+      lightX: -0.44,
+      lightY: -0.48,
+      groundWebGL: false
+    };
+  }
+
+  function renderFrame() {
+    if (reducedMotion) {
+      applyReducedStaticState();
+      return;
+    }
+
+    const arr = paintEntrance(entranceElapsedMs, entranceDone);
+    const t = ambientSec;
+
+    const ambGain = smoothstep(0.50, 2.00, t);
+
+    // 1. Atelier Daylight Orbit (19.0 s elliptical light sweep across cotton, gold & obsidian)
+    const dayTheta = (t / 19.0) * Math.PI * 2 - 2.25;
+    const ambLightX = Math.cos(dayTheta) * 0.72 * ambGain + (-0.44) * (1 - ambGain);
+    const ambLightY = Math.sin(dayTheta) * 0.58 * ambGain + (-0.48) * (1 - ambGain);
+
+    // 2. Circle Breath (11.4 s unhurried expansion/contraction + tick luminance breath)
+    const breathWave = Math.sin((t / 11.4) * Math.PI * 2);
+    const ringScale = 1.0 + 0.015 * breathWave * ambGain;
+    const tickOp = 0.54 + 0.16 * (0.5 + 0.5 * breathWave) * ambGain;
+    const ghostOp = 0.28 + 0.12 * (0.5 + 0.5 * breathWave) * ambGain;
+
+    // 3. Heart Compass Star Specular Pulse (14.6 s warm asymmetric swell)
+    const starPulse = Math.pow(0.5 + 0.5 * Math.sin((t / 14.6) * Math.PI * 2 - 0.9), 2.3) * ambGain;
+    const starScale = 1.0 + 0.028 * starPulse;
+    const starGlowOp = 0.46 + 0.34 * starPulse;
+
+    // 4. Obsidian Atelier Light Ribbon Drift (16.8 s continuous glide)
+    const ribbonPhase = (t / 16.8) * Math.PI * 2 + 0.4;
+
+    // 5. Monumental Micro-Buoyancy (17.2 s yaw / 13.4 s pitch — carries idle desktop & touch phones!)
+    const ptrMix = clamp(spPtrInfluence.x, 0, 1);
+    const ambWeight = 1.0 - ptrMix * 0.88;
+    const ambYaw   = Math.sin((t / 17.2) * Math.PI * 2) * 1.45 * ambGain * ambWeight;
+    const ambPitch = Math.cos((t / 13.4) * Math.PI * 2) * 1.10 * ambGain * ambWeight;
+
+    const yaw   = spTiltY.x + ambYaw;
+    const pitch = spTiltX.x + ambPitch + (1 - arr) * 2.2;
+    const rollZ = spRollZ.x;
+
+    const lightX = lerp(ambLightX, spLightX.x, ptrMix);
+    const lightY = lerp(ambLightY, spLightY.x, ptrMix);
+
+    const enterScale = 0.975 + 0.025 * arr;
+    markRig.style.transform = `rotateZ(${rollZ.toFixed(3)}deg) rotateX(${pitch.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg) scale(${enterScale.toFixed(4)})`;
+
+    updateLightField(lightX, lightY, laceAngleDeg, ribbonPhase, starPulse);
+
+    // Three-Plane Internal Depth Parallax inside 1000x1000 vector space
+    const pxUnit = yaw * 2.15;
+    const pyUnit = -pitch * 2.15;
+
+    // Plane 1: Circle (0.55x parallax + 11.4s breath + continuous glacial guilloche turn)
+    svgEls.ringParallax.setAttribute('transform', `translate(${(pxUnit * 0.55).toFixed(2)}, ${(pyUnit * 0.55).toFixed(2)})`);
+    svgEls.ringBreath.setAttribute('transform', `translate(${CX}, ${CY}) scale(${ringScale.toFixed(5)})`);
+    svgEls.ringLace.setAttribute('transform', `rotate(${laceAngleDeg.toFixed(3)} ${CX} ${CY})`);
+    if (entranceDone) {
+      svgEls.ringTicks.style.opacity = tickOp.toFixed(3);
+      svgEls.ringGhost.style.opacity = ghostOp.toFixed(3);
+    }
+
+    // Plane 2: Obsidian Ace of Spades (1.00x parallax + feather-soft contact shadow kiss)
+    svgEls.aceParallax.setAttribute('transform', `translate(${(pxUnit * 1.00).toFixed(2)}, ${(pyUnit * 1.00).toFixed(2)})`);
+    const shX = (-lightX * 6.5 - yaw * 0.45).toFixed(2);
+    const shY = (-lightY * 6.5 + 3.5 + pitch * 0.45).toFixed(2);
+    svgEls.aceShadow.setAttribute('transform', `translate(${shX}, ${shY})`);
+
+    // Plane 3: Floating Radiant Compass Star & Faceted Diamond (+0.70x relative = 1.70x total depth!)
+    svgEls.aceStarParallax.setAttribute('transform', `translate(${(pxUnit * 0.70).toFixed(2)}, ${(pyUnit * 0.70).toFixed(2)})`);
+    if (entranceDone) {
+      svgEls.aceStar.setAttribute('transform', `translate(${STAR_CX.toFixed(2)}, ${STAR_CY.toFixed(2)}) scale(${starScale.toFixed(4)})`);
+    }
+    svgEls.starGlowEl.style.opacity = starGlowOp.toFixed(3);
+
+    // Render full-viewport WebGL2 seamless archival cotton ground
+    if (groundGL) {
+      groundGL.draw({
+        vw,
+        vh,
+        markSize,
+        lightX,
+        lightY,
+        breath: breathWave * ambGain,
+        arrive: arr
+      });
+    }
+
+    lastSnapshot = {
+      reducedMotion: false,
+      rafActive: rafId !== null,
+      entranceDone,
+      entranceElapsedMs: Math.round(entranceElapsedMs),
+      ambientSec: Number(ambientSec.toFixed(3)),
+      yawDeg: Number(yaw.toFixed(3)),
+      pitchDeg: Number(pitch.toFixed(3)),
+      rollZDeg: Number(rollZ.toFixed(3)),
+      ringBreathScale: Number(ringScale.toFixed(5)),
+      laceAngleDeg: Number(laceAngleDeg.toFixed(3)),
+      starScale: Number(starScale.toFixed(4)),
+      lightX: Number(lightX.toFixed(3)),
+      lightY: Number(lightY.toFixed(3)),
+      ptrInfluence: Number(ptrMix.toFixed(3)),
+      groundWebGL: !!groundGL
+    };
+  }
+
+  function stepSimulation(wallDtSec) {
+    // Sub-step physics springs at <=16ms slices; keep entrance & ambient true to real wall clock
+    const physDt = Math.min(wallDtSec, 0.25);
+    const slices = Math.min(16, Math.max(1, Math.ceil(physDt / 0.016)));
+    const sliceDt = physDt / slices;
+    for (let s = 0; s < slices; s++) {
+      for (let i = 0; i < allSprings.length; i++) {
+        allSprings[i].step(sliceDt);
+      }
+      if (lastPtrT > 0 && (performance.now() - lastPtrT) > 85) {
+        spLaceTorque.set(0, 4.2, 0.98);
+      }
+    }
+
+    const clockDt = Math.min(wallDtSec, 0.75);
+    if (!entranceDone) {
+      entranceElapsedMs += clockDt * 1000;
+      if (entranceElapsedMs >= ENTRANCE_DUR_MS) {
+        entranceElapsedMs = ENTRANCE_DUR_MS;
+        entranceDone = true;
+      }
+    }
+    ambientSec += clockDt;
+
+    // Glacial horological turn of the 54-lobe guilloche lace (+0.55 deg/s baseline + subtle pointer torque)
+    const turnGain = smoothstep(0.35, 1.65, ambientSec);
+    laceAngleDeg = (laceAngleDeg + (0.55 * turnGain + spLaceTorque.x) * clockDt) % 360;
+  }
+
+  function tick(now) {
+    if (reducedMotion) {
+      applyReducedStaticState();
+      return;
+    }
+    if (!lastFrameNow) lastFrameNow = now;
+    const dt = Math.max(0, (now - lastFrameNow) / 1000);
+    lastFrameNow = now;
+
+    if (!manualClockOverride) {
+      stepSimulation(dt);
+    }
+    renderFrame();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startLoop() {
+    if (reducedMotion) {
+      applyReducedStaticState();
+      return;
+    }
+    if (rafId === null) {
+      lastFrameNow = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        lastFrameNow = 0;
+      }
+    } else if (bootRevealed && !reducedMotion) {
+      startLoop();
+    }
+  });
+
+  mqReduce.addEventListener('change', (e) => {
+    reducedMotion = e.matches || forceReduced;
+    if (reducedMotion) {
+      applyReducedStaticState();
+    } else if (bootRevealed) {
+      startLoop();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    measureLayout();
+    if (groundGL) groundGL.resize(vw, vh);
+    renderFrame();
+  });
+
+  // =========================================================================
+  // 8. CLEAN FIRST-FRAME REVEAL & READ-ONLY VERIFICATION HANDLE
+  // =========================================================================
+  function revealPage() {
+    if (bootRevealed) return;
+    bootRevealed = true;
+    measureLayout();
+    if (groundGL) groundGL.resize(vw, vh);
+
+    if (reducedMotion) {
+      applyReducedStaticState();
+      document.documentElement.classList.remove('is-booting');
+    } else {
+      renderFrame();
+      requestAnimationFrame(() => {
+        document.documentElement.classList.remove('is-booting');
+        startLoop();
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', revealPage, { once: true });
+  } else {
+    revealPage();
+  }
+
+  window.__aceMark = Object.freeze({
+    getState: () => ({ ...lastSnapshot, markSize: Math.round(markSize), vw, vh }),
+    setAuditPose(opts = {}) {
+      manualClockOverride = true;
+      if (opts.reduced !== undefined) {
+        forceReduced = !!opts.reduced;
+        reducedMotion = mqReduce.matches || forceReduced;
+        document.documentElement.classList.toggle('force-reduced-motion', forceReduced);
+      }
+      if (opts.entranceMs !== undefined) {
+        entranceElapsedMs = clamp(opts.entranceMs, 0, ENTRANCE_DUR_MS);
+        entranceDone = entranceElapsedMs >= ENTRANCE_DUR_MS;
+      }
+      if (opts.ambientSec !== undefined) {
+        ambientSec = Math.max(0, opts.ambientSec);
+      }
+      if (opts.laceAngleDeg !== undefined) {
+        laceAngleDeg = opts.laceAngleDeg % 360;
+      }
+      if (opts.pointer) {
+        const { nx = 0, ny = 0 } = opts.pointer;
+        spPtrInfluence.snap(1);
+        spTiltY.snap(clamp(nx * 6.0, -6.8, 6.8));
+        spTiltX.snap(clamp(-ny * 5.0, -5.6, 5.6));
+        spRollZ.snap(clamp(nx * 0.65, -1.0, 1.0));
+        spLightX.snap(clamp(nx, -1, 1));
+        spLightY.snap(clamp(ny, -1, 1));
+      } else if (opts.clearPointer) {
+        spPtrInfluence.snap(0);
+        spTiltX.snap(0);
+        spTiltY.snap(0);
+        spRollZ.snap(0);
+        spLaceTorque.snap(0);
+      }
+      measureLayout();
+      if (groundGL) groundGL.resize(vw, vh);
+      renderFrame();
+      return this.getState();
+    },
+    resumeLive() {
+      manualClockOverride = false;
+      startLoop();
+    }
+  });
+})();
+</script>
+</body>
+</html>
